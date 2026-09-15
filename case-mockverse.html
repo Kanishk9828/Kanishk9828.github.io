@@ -1,0 +1,202 @@
+<meta charset="utf-8">
+<title>MockVerse</title>
+<meta name="description" content="Case study: an LLM-powered mock API server with schema inference and RBAC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;450;500;600;700&display=swap">
+<style>
+  :root{
+    --bg-1:#EEF0F8;--bg-2:#E7E8F3;--bg-3:#ECE7F1;
+    --surface:#FFFFFF;--surface-soft:#F6F7FC;
+    --line:#E6E8F1;--line-2:#D8DBEA;
+    --text:#252A3A;--muted:#646C83;--faint:#98A0B4;
+    --indigo:#6E77E0;--indigo-deep:#565FCB;--coral:#F2916F;--mint:#57C4A8;--lilac:#B9A7EE;
+    --maxw:1080px;--pad:clamp(18px,4.5vw,48px);
+    --shadow-sm:0 2px 8px -3px rgba(50,60,110,.14);
+    --shadow:0 20px 46px -28px rgba(50,60,110,.4);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--text);background:linear-gradient(168deg,var(--bg-1),var(--bg-2) 55%,var(--bg-3));
+    background-attachment:fixed;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16.5px;line-height:1.6;
+    font-weight:450;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo-deep);display:inline-flex;align-items:center;gap:11px;margin:0 0 16px}
+  .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--indigo),var(--lilac))}
+
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(243,244,250,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(216,219,234,.7)}
+  .nav-in{max-width:var(--maxw);margin:0 auto;padding:13px var(--pad);display:flex;align-items:center;gap:14px}
+  .nav a{text-decoration:none}
+  .back{font-size:14px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+  .back:hover{color:var(--indigo-deep)}
+  .nav .gh{margin-left:auto;font-size:14px;font-weight:600;color:var(--text);border:1px solid var(--line-2);background:var(--surface);padding:8px 15px;border-radius:11px;transition:.2s}
+  .nav .gh:hover{border-color:var(--indigo);color:var(--indigo-deep)}
+
+  .hero{padding-top:clamp(40px,7vw,72px);padding-bottom:clamp(28px,5vw,48px)}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:500;letter-spacing:-.03em;margin-top:6px}
+  .hero .sub{max-width:60ch;color:var(--muted);font-size:clamp(1.05rem,1.7vw,1.22rem);margin:20px 0 0}
+  .hero .sub b{color:var(--text);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tag{font-size:12.5px;font-weight:500;color:var(--indigo-deep);border:1px solid var(--line-2);background:var(--surface);padding:6px 12px;border-radius:999px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{font-size:14.5px;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:12px;display:inline-flex;align-items:center;gap:9px;transition:transform .16s,box-shadow .22s}
+  .btn.primary{background:linear-gradient(135deg,var(--indigo),var(--indigo-deep));color:#fff;box-shadow:0 12px 26px -12px rgba(86,95,203,.7)}
+  .btn.primary:hover{transform:translateY(-1px)}
+  .btn.ghost{background:var(--surface);border:1px solid var(--line-2);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--indigo);color:var(--indigo-deep)}
+
+  section{padding-block:clamp(30px,5vw,52px)}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-family:"Fraunces",serif;font-weight:500;font-size:1.55rem;letter-spacing:-.02em;line-height:1.05}
+  .stat .l{margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:500}
+  @media(max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+
+  .prose{max-width:68ch}
+  .prose h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px}
+  .prose p{color:var(--muted);margin:0 0 16px}
+  .prose p b{color:var(--text);font-weight:600}
+
+  .diagram{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3.5vw,38px);box-shadow:var(--shadow)}
+  .diagram .cap{font-size:12.5px;color:var(--faint);font-weight:500;margin-top:20px;text-align:center}
+  .arch{display:flex;flex-direction:column;gap:20px}
+  .arch .tier{display:flex;align-items:stretch;justify-content:center;gap:10px;flex-wrap:wrap}
+  .node{background:var(--surface-soft);border:1px solid var(--line-2);border-left:4px solid var(--indigo);border-radius:12px;padding:13px 17px;font-weight:600;font-size:.94rem;color:var(--text);display:flex;flex-direction:column;gap:2px;min-width:118px}
+  .node small{font-weight:500;font-size:.74rem;color:var(--muted)}
+  .node.i{border-left-color:var(--indigo)}.node.c{border-left-color:var(--coral)}.node.m{border-left-color:var(--mint)}.node.l{border-left-color:var(--lilac)}.node.a{border-left-color:#E0A24C}
+  .arch .arrow{display:flex;align-items:center;color:var(--indigo);font-size:1.3rem;font-weight:700}
+  .arch .sub-label{text-align:center;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:-6px}
+  .arch .sub .node{background:#fff;border-left-width:3px;font-size:.86rem;min-width:104px}
+  @media(max-width:600px){.arch .tier{flex-direction:column;align-items:center}.arch .arrow{transform:rotate(90deg)}.arch .sub{flex-direction:row;flex-wrap:wrap}.arch .sub .arrow{display:none}}
+
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  .svc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm)}
+  .svc .h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .svc .dot{width:11px;height:11px;border-radius:50%}
+  .svc h3{font-size:1.12rem;font-weight:500}
+  .svc p{color:var(--muted);font-size:.93rem;margin:0}
+  @media(max-width:820px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+
+  .highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hl{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow-sm)}
+  .hl h3{font-size:1.12rem;font-weight:500;margin-bottom:8px}
+  .hl h3 span{color:var(--coral)}
+  .hl p{color:var(--muted);font-size:.94rem;margin:0}
+  @media(max-width:680px){.highlights{grid-template-columns:1fr}}
+
+  .stack{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12.5px;font-weight:500;color:var(--text);border:1px solid var(--line-2);background:var(--surface);padding:6px 12px;border-radius:9px}
+
+  .note{background:linear-gradient(120deg,rgba(110,119,224,.08),rgba(242,145,111,.06));border:1px solid var(--line-2);border-radius:16px;padding:18px 22px;font-size:.93rem;color:var(--muted)}
+  .note b{color:var(--text)}
+
+  footer{border-top:1px solid var(--line);padding:26px var(--pad);font-size:13.5px;color:var(--faint);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--indigo-deep)}
+</style>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="back" href="index.html">← Back to portfolio</a>
+    <a class="gh" href="https://github.com/Kanishk9828/Mock-API-Server" target="_blank" rel="noopener">View on GitHub ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Case study · Developer tooling</p>
+    <h1>MockVerse</h1>
+    <p class="sub">An <b>LLM-powered mock API server</b>. Describe an endpoint with a JSON schema and get <b>realistic, AI-generated mock responses</b> instantly, so frontend teams stop waiting on the backend. It also infers schemas from sample JSON and can scaffold an entire API from a plain-English description.</p>
+    <div class="tags">
+      <span class="tag">FastAPI</span><span class="tag">React (Vite)</span><span class="tag">PostgreSQL</span>
+      <span class="tag">LLM generation</span><span class="tag">JWT + RBAC</span><span class="tag">Docker</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Kanishk9828/Mock-API-Server" target="_blank" rel="noopener">Read the code →</a>
+      <a class="btn ghost" href="index.html">Back to portfolio</a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="stat-row">
+      <div class="stat"><div class="n">AI-generated</div><div class="l">realistic mock data on demand</div></div>
+      <div class="stat"><div class="n">JWT + RBAC</div><div class="l">admin / maintainer / reader roles</div></div>
+      <div class="stat"><div class="n">Team-based</div><div class="l">projects shared across members</div></div>
+      <div class="stat"><div class="n">1-command</div><div class="l">Docker Compose spin-up</div></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="prose">
+      <h2>The idea</h2>
+      <p>Frontend teams lose days waiting for backend endpoints to exist. MockVerse removes that wait: you <b>register an endpoint with a JSON schema</b>, and the server returns <b>realistic fake data generated by an LLM</b> — not static fixtures, but responses that actually look like production data.</p>
+      <p>It goes two more steps. <b>Reverse schema inference</b> turns a sample JSON payload back into a schema, and an <b>AI API Designer</b> takes a plain-English description ("a blog with posts, authors, and comments") and scaffolds a whole set of endpoints. Everything is organised into <b>projects with team-based access control</b>, so a squad can share and manage their mocks together.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">System architecture</p>
+    <div class="diagram">
+      <div class="arch">
+        <div class="tier">
+          <div class="node i">React SPA<small>Vite</small></div>
+          <span class="arrow">→</span>
+          <div class="node c">Projects &amp; Endpoints<small>FastAPI</small></div>
+          <span class="arrow">→</span>
+          <div class="node m">LLM Service<small>schema + data gen</small></div>
+          <span class="arrow">→</span>
+          <div class="node l">Mock Response<small>realistic data</small></div>
+        </div>
+        <div class="sub-label">supporting services</div>
+        <div class="tier sub">
+          <div class="node a">Auth + RBAC<small>JWT · roles</small></div>
+          <div class="node i">Schema Inference<small>JSON → schema</small></div>
+          <div class="node c">AI API Designer<small>text → endpoints</small></div>
+          <div class="node l">PostgreSQL<small>async</small></div>
+        </div>
+      </div>
+      <div class="cap">Auth gates every project; the LLM service powers both schema inference and response generation.</div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">What's inside</p>
+    <div class="svc-grid">
+      <div class="svc"><div class="h"><span class="dot" style="background:var(--indigo)"></span><h3>Auth &amp; RBAC</h3></div><p>JWT auth with hashed passwords and <b>role-based access</b> (admin / maintainer / reader) enforced as a dependency on every route.</p></div>
+      <div class="svc"><div class="h"><span class="dot" style="background:var(--coral)"></span><h3>Projects &amp; Endpoints</h3></div><p>Organise mock endpoints into <b>projects and modules</b>, each with its own schema, versioned and manageable through the UI.</p></div>
+      <div class="svc"><div class="h"><span class="dot" style="background:var(--mint)"></span><h3>AI Mock Generation</h3></div><p>The mock engine asks an <b>LLM</b> to produce responses that fit the schema, returning data that reads like the real thing.</p></div>
+      <div class="svc"><div class="h"><span class="dot" style="background:var(--lilac)"></span><h3>Schema Inference</h3></div><p>Paste a sample JSON payload and MockVerse <b>infers the schema</b> for you — no hand-writing field definitions.</p></div>
+      <div class="svc"><div class="h"><span class="dot" style="background:var(--indigo-deep)"></span><h3>AI API Designer</h3></div><p>Describe an API in <b>plain English</b> and it scaffolds a full set of endpoints and schemas to start from.</p></div>
+      <div class="svc"><div class="h"><span class="dot" style="background:#E5A94F"></span><h3>Team Management</h3></div><p>Invite members to a project by email and <b>assign roles</b>, so mocks are a shared team resource, not a personal silo.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">Engineering highlights</p>
+    <div class="highlights">
+      <div class="hl"><h3><span>◆</span> LLM as the data engine</h3><p>Instead of static fixtures, responses are generated to fit the schema at request time, so mocks feel realistic and vary like production data.</p></div>
+      <div class="hl"><h3><span>◇</span> Access control as a boundary</h3><p>A single RBAC dependency guards every route; roles map cleanly to what a member can view, edit, or administer within a project.</p></div>
+      <div class="hl"><h3><span>❖</span> Async FastAPI + PostgreSQL</h3><p>Built on FastAPI with an async PostgreSQL layer (asyncpg), keeping generation and CRUD responsive under concurrent use.</p></div>
+      <div class="hl"><h3><span>✦</span> One-command environment</h3><p>A Dockerfile and docker-compose bring the API, database, and frontend up together for a friction-free local run.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">Stack</p>
+    <div class="stack">
+      <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL (asyncpg)</span><span class="chip">React</span>
+      <span class="chip">Vite</span><span class="chip">JWT</span><span class="chip">LLM</span><span class="chip">Docker</span><span class="chip">Bruno</span>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="note"><b>Note.</b> MockVerse is a personal full-stack project built to explore LLM-assisted developer tooling, access control, and schema-driven APIs end to end.</div>
+  </section>
+</main>
+
+<footer>
+  <span>Case study · MockVerse · Kanishk Khandelwal</span>
+  <span><a href="https://github.com/Kanishk9828/Mock-API-Server" target="_blank" rel="noopener">GitHub</a> · <a href="index.html">Portfolio</a></span>
+</footer>
