@@ -341,9 +341,9 @@
   <section class="hero wrap">
     <div class="hero-top">
       <div class="hero-inner">
-        <p class="eyebrow reveal">DevOps Engineer · Ahmedabad, India</p>
-        <h1 class="reveal">I build infrastructure that's <span class="u">cheap to run and safe to change.</span></h1>
-        <p class="lede reveal">DevOps engineer working across <b>AWS, Terraform, and Databricks</b>. Lately that's meant cutting a production <b>AWS bill by $3.2K a month</b> and turning <b>an hour of Terraform into a single click</b>. The kind of quiet wins that keep systems reliable and teams moving.</p>
+        <p class="eyebrow reveal">DevOps &amp; AI Engineer · Ahmedabad, India</p>
+        <h1 class="reveal">I build reliable systems, from cloud infrastructure to <span class="u">AI-powered tools.</span></h1>
+        <p class="lede reveal">I'm a DevOps engineer who also builds with AI. On the infrastructure side, I've cut a production <b>AWS bill by $3.2K a month</b> and turned <b>an hour of Terraform into one click</b>. On the product side, I build <b>LLM-powered tools</b> like an AI mock-API server and an NLP health chatbot. Mostly AWS, Terraform, Python, FastAPI, and RAG.</p>
         <div class="cta-row reveal">
           <a class="btn primary" href="mailto:kanishkkhandelwal93@gmail.com?subject=Platform%2FDevOps%20role">Get in touch →</a>
           <a class="btn ghost" href="#work">See the work</a>
@@ -512,7 +512,7 @@
   <section class="contact wrap">
     <p class="eyebrow reveal">Open connection</p>
     <h2 class="reveal">Let's put something <em>reliable</em> into production.</h2>
-    <p class="reveal">I'm looking for DevOps and infrastructure roles where I can own real systems. If that's you, my inbox is open.</p>
+    <p class="reveal">I'm looking for DevOps, platform, or AI-focused engineering roles where I can own real systems. If that's you, my inbox is open.</p>
     <div class="cta-row reveal">
       <a class="btn primary" href="mailto:kanishkkhandelwal93@gmail.com?subject=Platform%2FDevOps%20role">kanishkkhandelwal93@gmail.com</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -546,8 +546,11 @@
     var w=document.getElementById('wipe'); if(w) w.style.display='none';
   } }catch(e){} }, 30000);
 
-  // nudge autoplay
-  [].forEach.call(document.querySelectorAll('video'), function(v){ var pr=v.play&&v.play(); if(pr&&pr.catch) pr.catch(function(){}); });
+  // nudge autoplay, and force play on the first user gesture (Edge/browsers block muted autoplay by default)
+  function playAllVideos(){ [].forEach.call(document.querySelectorAll('video'), function(v){ var pr=v.play&&v.play(); if(pr&&pr.catch) pr.catch(function(){}); }); }
+  playAllVideos();
+  ['pointerdown','touchstart','keydown','wheel','scroll','click'].forEach(function(evt){ window.addEventListener(evt, playAllVideos, {once:true, passive:true}); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) playAllVideos(); });
 
   // scroll progress
   var prog = document.getElementById('progress');
