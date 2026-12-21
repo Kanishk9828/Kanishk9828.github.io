@@ -139,6 +139,23 @@ a{color:inherit}
 .proj .pbody em{position:static;display:block;text-align:center;margin-top:8px}
 .beam{left:272px;width:150px;top:calc(50% - 14px)}
 @media(max-width:760px){.pj{grid-template-columns:1fr}.proj .pbody{width:240px}}
+/* iPod image */
+.pod{width:150px;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+.pod .podimg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 16px rgba(60,40,20,.3));pointer-events:none}
+.pod .scr{position:absolute;left:11.4%;top:6.8%;width:77%;height:36.4%;box-sizing:border-box;background:none;border:0;border-radius:0;padding:7% 7%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pod .scr small{font-size:8px}.pod .scr strong{font-size:clamp(15px,1.4vw,19px);margin-top:3px}
+.pod .wheel{position:absolute;left:50.2%;top:70.7%;width:64.3%;height:auto;aspect-ratio:1;margin:0;transform:translate(-50%,-50%);background:none}
+.pod .wheel button{inset:31.5%;background:none;border:0}
+.pod .wheel i{color:#7B766E;font-size:8px}
+.pod .snd{position:absolute;top:100%;left:0;right:0;margin-top:2px}
+@media(max-width:760px){
+ .pod{width:112px;bottom:auto;top:calc(100svh - 14px - 86px);right:14px;clip-path:inset(0 0 54% 0);transition:top .4s cubic-bezier(.3,1.3,.5,1),clip-path .4s}
+ .pod.open{top:calc(100svh - 40px - 188px);clip-path:inset(0 0 -30px 0)}
+ .pod .scr{cursor:pointer}.pod .scr::after{display:none}
+ .pod .scr strong{font-size:15px}.pod .wheel i{font-size:6px}
+ .pod .snd{display:none}.pod.open .snd{display:block}
+}
+}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -169,7 +186,7 @@ h2 i{font-style:italic}
  .disc{top:58%}
  .intro{left:var(--pad);right:var(--pad);top:84px;transform:none;max-width:none}
  .intro b{font-size:34px}
- .foot{padding-bottom:130px}.pod{width:132px;padding:8px 8px 8px;border-radius:16px}.pod .scr{height:46px;cursor:pointer}.pod .scr strong{font-size:17px;margin-top:2px}.pod .scr::after{content:"tap";position:absolute;right:14px;top:14px;font:500 11px var(--hand);color:var(--mute)}.pod .scr{position:relative}.wheel{display:none;width:100px;height:100px;margin-top:10px}.pod.open .wheel{display:block}.wheel button{inset:31px}.wheel i{font-size:7px}.tip{display:none}.nav{background:var(--bg);mix-blend-mode:normal;padding-top:14px;padding-bottom:14px}.hero{padding-top:56px}.disc{top:56%}
+ .foot{padding-bottom:130px}.nav{background:var(--bg);mix-blend-mode:normal;padding-top:14px;padding-bottom:14px}.hero{padding-top:56px}.disc{top:56%}
  .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.pj{grid-template-columns:1fr;gap:24px}.beam{display:none}.screen{padding:28px 22px 70px}.pc{left:22px;right:22px}.rl{grid-template-columns:1fr}.rc{opacity:1}.walker{height:130px}.tl{height:170px}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:330px}.c2{height:300px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walker.go,.sl.on{animation:none}}
@@ -185,6 +202,7 @@ h2 i{font-style:italic}
   <div class="hi" id="hi" aria-hidden="true">hi!</div>
   <video class="char" poster="character-poster.png" autoplay muted loop playsinline aria-label="3D animated character of Kanishk waving"><source src="character.webm" type="video/webm"><source src="character.mp4" type="video/mp4"></video>
   <aside class="pod" aria-label="Section navigation">
+    <img class="podimg" src="ipod.png" alt="" width="420" height="703">
     <div class="scr" aria-live="polite"><small id="pn">1 / 5</small><strong id="pt">Home</strong></div>
     <div class="wheel" id="wheel" role="group" aria-label="Click wheel: drag around to move between sections"><div class="knob" id="knob"></div><i class="t">MENU</i><i class="b">MAIL</i><i class="l">◀◀</i><i class="r">▶▶</i><button id="mid" aria-label="Open current section"></button></div>
     <button class="snd" id="snd" aria-pressed="false">sound off</button>
