@@ -52,7 +52,7 @@ a{color:inherit}
 .disc2{position:absolute;left:50%;top:48%;width:230px;height:230px;border-radius:50%;background:var(--disc);transform:translate(-50%,-50%)}
 .c2{position:absolute;left:50%;bottom:0;height:310px;transform:translateX(-50%)}
 .laptop{position:absolute;left:calc(50% - 74px);bottom:70px;width:148px;height:92px;background:#F8F7F2;border:3px solid var(--ink);border-radius:8px;display:flex;align-items:flex-end;gap:8px;padding:12px 14px}
-.laptop i{flex:1;background:#A9A59C;border-radius:2px 2px 0 0}.laptop i.hot{background:#D9847A}
+.laptop i{flex:1;background:#A9A59C;border-radius:2px 2px 0 0;align-self:flex-end}.laptop i.hot{background:#D9847A}
 .panel{padding:20px 24px 24px}.panel small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .pr{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);margin-top:10px;font-size:14px;color:var(--mute)}
 .pr span{font:400 28px/1 var(--serif);color:var(--ink);min-width:92px}
@@ -91,6 +91,44 @@ a{color:inherit}
 .pc button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
 .pc button:hover{background:#fff}.pc button:focus-visible{outline:2px solid var(--ink)}
 #pdots{display:flex;gap:6px;margin-right:auto}#pdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#pdots i.on{background:var(--ink)}
+/* motion */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.disc{translate:0 calc(var(--sy,0)*.1px);scale:calc(1 + var(--sy,0)*.0004);animation:dpop 1s cubic-bezier(.3,1.3,.5,1) both}
+.char{animation:rise 1s cubic-bezier(.3,1.35,.5,1) .15s both}
+.intro{animation:slidein .9s cubic-bezier(.2,.8,.2,1) .35s both}
+.wave{animation:write 1.1s steps(18,end) 1.1s both}
+@keyframes dpop{from{opacity:0;scale:.4}to{opacity:1}}
+@keyframes rise{from{opacity:0;translate:0 60px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+@keyframes slidein{from{opacity:0;translate:-24px 0}to{opacity:1;translate:0 0}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hi{position:absolute;left:calc(50% + 70px);top:22%;background:#fff;border:2px solid var(--ink);border-radius:14px 14px 14px 2px;padding:3px 12px;font:500 20px var(--hand);z-index:3;scale:0;transform-origin:0 100%;pointer-events:none}
+.hi.show{animation:hipop 1.1s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hipop{0%{scale:0}25%{scale:1}80%{scale:1}100%{scale:0}}
+.knob{position:absolute;inset:0;pointer-events:none;transition:rotate .12s}
+.knob::after{content:"";position:absolute;left:50%;top:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#8A857C}
+.pod .scr strong.tick{animation:up .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes up{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.wheel button,.pc button,.pbody{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.wheel button:active,.pc button:active{transform:scale(.88)}.pbody:active{transform:scale(.97)}
+.laptop i{transform-origin:bottom;height:60%;animation:eq 2.4s ease-in-out infinite}
+.laptop i:nth-child(1){height:35%;animation-delay:-.4s}.laptop i:nth-child(2){height:58%;animation-delay:-1.1s}.laptop i:nth-child(3){height:44%;animation-delay:-1.7s}.laptop i:nth-child(4){height:74%;animation-delay:-.8s}.laptop i:nth-child(5){height:50%;animation-delay:-2s}
+@keyframes eq{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.laptop i.hot{animation:eq 1.6s ease-in-out infinite -.8s,hot 1.6s ease-in-out infinite}
+@keyframes hot{0%,100%{background:#D9847A}50%{background:#C2493D}}
+.row{transition:background .3s}.row h3{transition:translate .4s cubic-bezier(.3,1.4,.5,1)}.row:hover h3{translate:8px 0}
+.tags span{transition:background .25s,color .25s}.row:hover .tags span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.beam{animation:shimmer 4s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:.85}50%{opacity:1}}
+.beam.hit{animation:hit .6s ease-out}
+@keyframes hit{0%{opacity:.2}25%{opacity:1;filter:brightness(1.3)}100%{opacity:.9}}
+.pbody .lens{animation:lens 4s ease-in-out infinite}
+@keyframes lens{0%,100%{box-shadow:0 0 0 0 rgba(255,246,214,0)}50%{box-shadow:0 0 18px 4px rgba(255,246,214,.9)}}
+.sl.on{animation:flick .5s,wipe .6s cubic-bezier(.3,.9,.3,1)}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.walker{transform:translateX(-50%) translateY(var(--wy,0px)) rotate(var(--wr,0deg));transform-origin:50% 100%}
+.walker.go{animation:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.disc,.char,.intro,.wave,.hi.show,.laptop i,.laptop i.hot,.beam,.beam.hit,.pbody .lens,.sl.on{animation:none}.disc{translate:none;scale:none}}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -128,16 +166,17 @@ h2 i{font-style:italic}
 </style>
 </head>
 <body>
-<header class="nav"><a href="#top">Kanishk Khandelwal</a><nav><a href="#work">Work</a><a href="#roles">Roles</a><a href="#projects">Projects</a><a href="mailto:kanishkkhandelwal93@gmail.com">Contact</a></nav></header>
+<header class="nav"><a href="#top">Kanishk Khandelwal</a><nav><a href="#work">Work</a><a href="#projects">Projects</a><a href="#roles">Path</a><a href="mailto:kanishkkhandelwal93@gmail.com">Contact</a></nav></header>
 
 <main id="top">
 <section class="hero">
   <div class="disc" aria-hidden="true"></div>
-  <div class="intro"><b>Kanishk<br>Khandelwal</b>I build self-serve platforms and the <i>observability</i> behind them. DevOps &amp; AI engineer at HomeRun, Bangalore.</div>
+  <div class="intro"><b>Kanishk<br>Khandelwal</b>DevOps &amp; AI engineer in Bangalore. I build platforms and tools that remove manual work, from cloud infrastructure to LLM apps.</div>
+  <div class="hi" id="hi" aria-hidden="true">hi!</div>
   <video class="char" poster="character-poster.png" autoplay muted loop playsinline aria-label="3D animated character of Kanishk waving"><source src="character.webm" type="video/webm"><source src="character.mp4" type="video/mp4"></video>
   <aside class="pod" aria-label="Section navigation">
     <div class="scr" aria-live="polite"><small id="pn">1 / 5</small><strong id="pt">Home</strong></div>
-    <div class="wheel" id="wheel" role="group" aria-label="Click wheel: drag around to move between sections"><i class="t">MENU</i><i class="b">MAIL</i><i class="l">◀◀</i><i class="r">▶▶</i><button id="mid" aria-label="Open current section"></button></div>
+    <div class="wheel" id="wheel" role="group" aria-label="Click wheel: drag around to move between sections"><div class="knob" id="knob"></div><i class="t">MENU</i><i class="b">MAIL</i><i class="l">◀◀</i><i class="r">▶▶</i><button id="mid" aria-label="Open current section"></button></div>
   </aside>
   <div class="wave">tap me to wave</div><div class="hint">scroll ↓</div>
 </section>
@@ -145,31 +184,48 @@ h2 i{font-style:italic}
 <section class="s" id="work">
   <div class="wk">
     <div class="wk-l">
-  <div class="k">HomeRun · Oct 2026 – now</div>
-  <h2>Replacing ad-hoc ops requests with <i>self-serve</i> workflows.</h2>
-    <div class="stats">
-    <div><b>20+</b><span>engineers using North Star</span></div>
-    <div><b>120+</b><span>alert rules as code, 14 dashboards</span></div>
+  <div class="k">Selected work · four teams</div>
+  <h2>Systems that remove the <i>manual</i> part.</h2>
+  <div class="stats">
+    <div><b data-to="3.2" data-dec="1" data-pre="$" data-suf="K">$3.2K</b><span>saved a month, Graviton migration</span></div>
+    <div><b data-to="120" data-suf="+">120+</b><span>alert rules as code</span></div>
+    <div><b data-to="580" data-suf="+">580+</b><span>infra tickets resolved</span></div>
     <div><b>12 → 8</b><span>GCP roles, least-privilege</span></div>
-    <div><b>8</b><span>backend repos under release governance</span></div>
   </div>
-  <div class="row"><div class="n">01</div><div><h3>North Star, the developer portal</h3><p>One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.</p><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span><span>RBAC</span></div></div></div><div class="row"><div class="n">02</div><div><h3>Least-privilege GCP access</h3><p>Replaced 12 broad roles with 8 job-function roles (7 custom), including a single broad Viewer with no Secret Manager or Cloud SQL, and revoked 54 excess grants across 30 users with zero failures.</p><div class="tags"><span>Custom IAM roles</span><span>Access requests</span></div></div></div><div class="row"><div class="n">03</div><div><h3>Expose an API in minutes</h3><p>Publish an internal service through the load balancer from a form: path templates like <code>/inv/bins/{location}/{sku}</code>, automatic verification, and rollback if the check fails.</p><div class="tags"><span>Cloud Load Balancing</span><span>URL maps</span></div></div></div><div class="row"><div class="n">04</div><div><h3>Database access and migrations, with approval</h3><p>Per-service database users instead of shared credentials, every query visible in the UI, and SQL migrations that run through North Star with a code-owner approval and a PR back into the service repo.</p><div class="tags"><span>Cloud SQL</span><span>PostgreSQL</span><span>Audit trail</span></div></div></div>
-  <details class="more"><summary>5 more things I shipped</summary><div class="row"><div class="n">05</div><div><h3>Quick release</h3><p>Two approvals, then North Star dispatches the repo's deploy workflow as the code owner and follows the run to the end.</p><div class="tags"><span>GitHub Actions</span><span>GitHub App</span></div></div></div><div class="row"><div class="n">06</div><div><h3>Documents</h3><p>A bucket-backed section for folders, uploads and in-browser preview, synced with Cloud Storage.</p><div class="tags"><span>Cloud Storage</span></div></div></div><div class="row"><div class="n">07</div><div><h3>Production observability and on-call</h3><p>Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.</p><div class="tags"><span>Grafana</span><span>Prometheus</span><span>Kafka</span><span>Redis</span></div></div></div><div class="row"><div class="n">08</div><div><h3>Release governance</h3><p>Branch-protection rulesets and standardised GitHub Actions deploy workflows across 8 backend repos, with approvals on every production deploy.</p><div class="tags"><span>Rulesets</span><span>CI/CD</span></div></div></div><div class="row"><div class="n">09</div><div><h3>Pre-prod environments and tickets</h3><p>Stood up pre-prod deployments for services such as search and picker, and resolved 80 DevOps tickets across Cloud Run, Cloud SQL, load balancing, Secret Manager, Kafka tooling and CI/CD.</p><div class="tags"><span>Cloud Run</span><span>Terraform</span></div></div></div></details>
+  <div class="row"><div class="n">01</div><div><h3>North Star, the developer portal</h3><p>One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.</p><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span><span>RBAC</span></div></div></div><div class="row"><div class="n">02</div><div><h3>Production observability and on-call</h3><p>Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.</p><div class="tags"><span>Grafana</span><span>Prometheus</span><span>Kafka</span><span>Redis</span></div></div></div><div class="row"><div class="n">03</div><div><h3>Simba, a database-operations platform</h3><p>At Aspora: one guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked production queries.</p><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div></div></div><div class="row"><div class="n">04</div><div><h3>RDS to Graviton migration</h3><p>At Aspora: planned and co-executed a production RDS migration to AWS Graviton, cutting about $3,200 a month with no availability loss.</p><div class="tags"><span>AWS</span><span>RDS</span><span>Terraform</span></div></div></div>
+  <details class="more"><summary>7 more things I shipped at HomeRun</summary><div class="row"><div class="n">05</div><div><h3>Least-privilege GCP access</h3><p>Replaced 12 broad roles with 8 job-function roles (7 custom), including a single broad Viewer with no Secret Manager or Cloud SQL, and revoked 54 excess grants across 30 users with zero failures.</p><div class="tags"><span>Custom IAM roles</span><span>Access requests</span></div></div></div><div class="row"><div class="n">06</div><div><h3>Expose an API in minutes</h3><p>Publish an internal service through the load balancer from a form: path templates like <code>/inv/bins/{location}/{sku}</code>, automatic verification, and rollback if the check fails.</p><div class="tags"><span>Cloud Load Balancing</span><span>URL maps</span></div></div></div><div class="row"><div class="n">07</div><div><h3>Database access and migrations, with approval</h3><p>Per-service database users instead of shared credentials, every query visible in the UI, and SQL migrations that run through North Star with a code-owner approval and a PR back into the service repo.</p><div class="tags"><span>Cloud SQL</span><span>PostgreSQL</span><span>Audit trail</span></div></div></div><div class="row"><div class="n">08</div><div><h3>Quick release</h3><p>Two approvals, then North Star dispatches the repo's deploy workflow as the code owner and follows the run to the end.</p><div class="tags"><span>GitHub Actions</span><span>GitHub App</span></div></div></div><div class="row"><div class="n">09</div><div><h3>Documents</h3><p>A bucket-backed section for folders, uploads and in-browser preview, synced with Cloud Storage.</p><div class="tags"><span>Cloud Storage</span></div></div></div><div class="row"><div class="n">10</div><div><h3>Release governance</h3><p>Branch-protection rulesets and standardised GitHub Actions deploy workflows across 8 backend repos, with approvals on every production deploy.</p><div class="tags"><span>Rulesets</span><span>CI/CD</span></div></div></div><div class="row"><div class="n">11</div><div><h3>Pre-prod environments and tickets</h3><p>Stood up pre-prod deployments for services such as search and picker, and resolved 80 DevOps tickets across Cloud Run, Cloud SQL, load balancing, Secret Manager, Kafka tooling and CI/CD.</p><div class="tags"><span>Cloud Run</span><span>Terraform</span></div></div></div></details>
     </div>
     <aside class="wk-r" aria-label="Work at a glance">
       <div class="card">
         <div class="stage"><div class="disc2"></div><img src="character-poster.png" alt="" class="c2">
-          <div class="laptop" aria-hidden="true"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i class="hot" style="height:72%"></i><i style="height:48%"></i></div>
+          <div class="laptop" aria-hidden="true"><i></i><i></i><i></i><i class="hot"></i><i></i></div>
         </div>
-        <div class="panel"><small>on-call</small><div class="pr"><span>14</span> dashboards</div><div class="pr"><span>120+</span> alert rules as code</div><div class="pr"><span>P0 / P1</span> escalation, L1–L3</div></div>
+        <div class="panel"><small>at a glance</small><div class="pr"><span>2</span> clouds, GCP and AWS</div><div class="pr"><span>14</span> Grafana dashboards</div><div class="pr"><span>4</span> teams, one habit: automate the toil</div></div>
       </div>
     </aside>
   </div>
 </section>
 
+<section class="s" id="projects">
+  <div class="k">Selected builds</div>
+  <h2>Things I've <i>built</i>.</h2>
+  <div class="pj">
+    <div class="proj">
+      <button class="pbody" id="pnext" aria-label="Next slide"><span class="lens"></span><span class="vent"></span><em>click for next slide</em></button>
+    </div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="screen" id="screen" aria-live="polite"><article class="sl on" aria-hidden="false"><div class="k">Developer tooling · side project</div><h3>MockVerse</h3><p>An LLM-powered mock API server. Describe an endpoint with a JSON schema and get realistic generated data, plus schema inference and team RBAC.</p><div class="chain"><span>React</span><i>→</i><span>FastAPI</span><i>→</i><span>LLM</span><i>→</i><span>PostgreSQL</span></div><div class="tags"><span>FastAPI</span><span>React</span><span>LLM</span><span>RBAC</span></div><div class="lk"><a href="case-mockverse.html">Case study →</a><a href="https://github.com/Kanishk9828/Mock-API-Server">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Healthcare ML · side project</div><h3>Disease Prediction</h3><p>Six FastAPI microservices that predict conditions from symptoms with a Keras model, joined by a Kafka pipeline with JWT auth and a chatbot.</p><div class="chain"><span>React</span><i>→</i><span>Prediction</span><i>→</i><span>Kafka</span><i>→</i><span>Drug rec.</span></div><div class="tags"><span>Keras</span><span>Kafka</span><span>Docker</span></div><div class="lk"><a href="case-disease-prediction.html">Case study →</a><a href="https://github.com/Kanishk9828/Disease_Prediction">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Flagship · HomeRun</div><h3>North Star</h3><p>A self-serve developer portal that turns ad-hoc DevOps requests into approval-based workflows for 20+ engineers.</p><div class="chain"><span>Request</span><i>→</i><span>Approve</span><i>→</i><span>Grant / deploy</span><i>→</i><span>Audit</span></div><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span></div><div class="lk"><a href="#work">See the work →</a></div></article><article class="sl" aria-hidden="true"><div class="k">Internal platform · Aspora</div><h3>Simba</h3><p>One guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked prod queries.</p><div class="chain"><span>Request</span><i>→</i><span>Scoped user</span><i>→</i><span>Migrate</span><i>→</i><span>Masked query</span></div><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div><div class="lk"><a href="#roles">See the role →</a></div></article>
+      <div class="pc"><button id="pprev" aria-label="Previous slide">←</button><span id="pdots"></span><button id="pnx2" aria-label="Next slide">→</button></div>
+    </div>
+  </div>
+  <div class="k" style="margin-top:56px">Stack</div>
+  <div class="stack"><span>GCP</span><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Python</span><span>Databricks</span></div>
+
+</section>
+
 <section class="s" id="roles">
   <div class="k">The path so far</div>
-  <h2>Cost, toil and <i>time</i> removed.</h2>
+  <h2>Four teams, one <i>habit</i>.</h2>
   <div class="tl" id="tl">
     <div class="path"></div>
     <i class="stop" style="left:12.5%"></i><i class="stop" style="left:37.5%"></i><i class="stop" style="left:62.5%"></i><i class="stop" style="left:87.5%"></i>
@@ -182,23 +238,6 @@ h2 i{font-style:italic}
     <article class="rc"><div class="d">Oct 2026 – now<br>HomeRun, Bangalore</div><h3>DevOps Engineer</h3><p>Building North Star and the observability behind it. <a href="#work">See the work above.</a></p></article>
   </div>
 </section>
-
-<section class="s" id="projects">
-  <div class="k">Selected builds</div>
-  <h2>Things I've <i>built</i>.</h2>
-  <div class="pj">
-    <div class="proj">
-      <button class="pbody" id="pnext" aria-label="Next slide"><span class="lens"></span><span class="vent"></span><em>click for next slide</em></button>
-    </div>
-    <div class="beam" aria-hidden="true"></div>
-    <div class="screen" id="screen" aria-live="polite"><article class="sl on" aria-hidden="false"><div class="k">Flagship · HomeRun</div><h3>North Star</h3><p>A self-serve developer portal that turns ad-hoc DevOps requests into approval-based workflows for 20+ engineers.</p><div class="chain"><span>Request</span><i>→</i><span>Approve</span><i>→</i><span>Grant / deploy</span><i>→</i><span>Audit</span></div><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span></div><div class="lk"><a href="#work">See the work →</a></div></article><article class="sl" aria-hidden="true"><div class="k">Internal platform · Aspora</div><h3>Simba</h3><p>One guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked prod queries.</p><div class="chain"><span>Request</span><i>→</i><span>Scoped user</span><i>→</i><span>Migrate</span><i>→</i><span>Masked query</span></div><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div><div class="lk"><a href="#roles">See the role →</a></div></article><article class="sl" aria-hidden="true"><div class="k">Developer tooling · side project</div><h3>MockVerse</h3><p>An LLM-powered mock API server. Describe an endpoint with a JSON schema and get realistic generated data, plus schema inference and team RBAC.</p><div class="chain"><span>React</span><i>→</i><span>FastAPI</span><i>→</i><span>LLM</span><i>→</i><span>PostgreSQL</span></div><div class="tags"><span>FastAPI</span><span>React</span><span>LLM</span><span>RBAC</span></div><div class="lk"><a href="case-mockverse.html">Case study →</a><a href="https://github.com/Kanishk9828/Mock-API-Server">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Healthcare ML · side project</div><h3>Disease Prediction</h3><p>Six FastAPI microservices that predict conditions from symptoms with a Keras model, joined by a Kafka pipeline with JWT auth and a chatbot.</p><div class="chain"><span>React</span><i>→</i><span>Prediction</span><i>→</i><span>Kafka</span><i>→</i><span>Drug rec.</span></div><div class="tags"><span>Keras</span><span>Kafka</span><span>Docker</span></div><div class="lk"><a href="case-disease-prediction.html">Case study →</a><a href="https://github.com/Kanishk9828/Disease_Prediction">GitHub ↗</a></div></article>
-      <div class="pc"><button id="pprev" aria-label="Previous slide">←</button><span id="pdots"></span><button id="pnx2" aria-label="Next slide">→</button></div>
-    </div>
-  </div>
-  <div class="k" style="margin-top:56px">Stack</div>
-  <div class="stack"><span>GCP</span><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Python</span><span>Databricks</span></div>
-
-</section>
 </main>
 
 <footer class="foot" id="contact">
@@ -207,9 +246,9 @@ h2 i{font-style:italic}
 </footer>
 
 <script>
-const S=[["Home","top"],["Work","work"],["Roles","roles"],["Projects","projects"],["Contact","contact"]];
+const S=[["Home","top"],["Work","work"],["Projects","projects"],["Path","roles"],["Contact","contact"]];
 let cur=0;const $=id=>document.getElementById(id),t=$("pt"),n=$("pn");
-const set=i=>{cur=i;t.textContent=S[i][0];n.textContent=(i+1)+" / "+S.length};
+let set=i=>{cur=i;t.textContent=S[i][0];n.textContent=(i+1)+" / "+S.length};
 const go=i=>{i=Math.max(0,Math.min(S.length-1,i));set(i);$(S[i][1]).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)set(S.findIndex(s=>s[1]===x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 S.forEach(s=>io.observe($(s[1])));
@@ -232,13 +271,33 @@ const tl=$("tl"),wk=$("walker"),rc=[...document.querySelectorAll(".rc")];let to;
 const walk=()=>{const r=$("roles").getBoundingClientRect(),h=innerHeight;
   const p=Math.max(0,Math.min(1,(h*.8-r.top)/(r.height*.75)));const x=8+p*84;wk.style.left=x+"%";
   rc.forEach((c,i)=>c.classList.toggle("on",Math.abs(x-(12.5+i*25))<12.5));
-  wk.classList.add("go");clearTimeout(to);to=setTimeout(()=>wk.classList.remove("go"),160)};
-addEventListener("scroll",walk,{passive:true});addEventListener("resize",walk);walk();wk.classList.remove("go");
+  const ph=scrollY*.075;wk.style.setProperty("--wy",(-Math.abs(Math.sin(ph))*10)+"px");wk.style.setProperty("--wr",(Math.sin(ph)*2.4)+"deg")};
+addEventListener("scroll",walk,{passive:true});addEventListener("resize",walk);walk();
 // projector slides
 const sl=[...document.querySelectorAll(".sl")],dots=$("pdots");let si=0;
 dots.innerHTML=sl.map(()=>"<i></i>").join("");
 const slide=d=>{si=(si+d+sl.length)%sl.length;sl.forEach((x,i)=>{x.classList.toggle("on",i===si);x.setAttribute("aria-hidden",i!==si)});[...dots.children].forEach((x,i)=>x.classList.toggle("on",i===si))};
 slide(0);$("pnext").onclick=$("pnx2").onclick=()=>slide(1);$("pprev").onclick=()=>slide(-1);
+// motion layer
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const hero=document.querySelector(".hero");
+if(!calm){
+  const rvs=[...document.querySelectorAll(".k,h2,.stats,.row,.role,.stack,.card,.screen,.proj,.foot a.big")];
+  rvs.forEach(e=>{const sib=[...e.parentNode.children].indexOf(e);e.style.setProperty("--d",Math.min(sib,5)*.07+"s");e.classList.add("rv")});
+  const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");ro.unobserve(x.target);
+    x.target.querySelectorAll?.("b[data-to]").forEach(countUp)}}),{threshold:.15});
+  rvs.forEach(e=>ro.observe(e));
+  addEventListener("scroll",()=>hero.style.setProperty("--sy",Math.min(scrollY,innerHeight)),{passive:true});
+}
+function countUp(b){const to=+b.dataset.to,dec=+(b.dataset.dec||0),pre=b.dataset.pre||"",suf=b.dataset.suf||"",t0=performance.now();
+  (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1000)),e=1-Math.pow(1-p,3);b.textContent=pre+(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+// character: spring jump + "hi!" on tap
+const hi=$("hi");v.addEventListener("click",()=>{if(calm)return;v.animate([{translate:"0 0"},{translate:"0 -26px"},{translate:"0 0"}],{duration:520,easing:"cubic-bezier(.3,1.6,.5,1)"});
+  hi.classList.remove("show");void hi.offsetWidth;hi.classList.add("show")});
+// iPod: visible knob follows the drag, screen text pops, tiny haptic on each step
+const knob=$("knob");let rot=0;
+w.addEventListener("pointermove",e=>{if(last!==null){rot+=0;knob.style.rotate=(ang(e)+90)+"deg"}});
+const _set=set;set=i=>{_set(i);t.classList.remove("tick");void t.offsetWidth;t.classList.add("tick");if(navigator.userActivation?.isActive)navigator.vibrate?.(6)};
 </script>
 </body>
 </html>
