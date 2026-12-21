@@ -62,7 +62,7 @@ a{color:inherit}
 .tl{position:relative;height:210px;margin-bottom:8px}
 .tl .path{position:absolute;left:0;right:0;bottom:30px;border-top:2px dashed #BFB0AE}
 .tl .stop{position:absolute;bottom:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
-.walker{position:absolute;bottom:30px;left:8%;height:200px;width:auto;transform:translateX(-50%);will-change:left;pointer-events:none}
+.walker{position:absolute;bottom:30px;left:8%;height:252px;width:auto;transform:translateX(-50%);will-change:left;pointer-events:none}
 .walker.go{animation:bob .5s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0) rotate(-1.5deg)}50%{transform:translateX(-50%) translateY(-6px) rotate(1.5deg)}}
 .rl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -184,8 +184,8 @@ html{scroll-snap-type:y mandatory}
 @media(max-width:760px),(max-height:700px){html{scroll-snap-type:y proximity}.hero,.s,.foot{scroll-snap-stop:normal}}
 @media(max-width:760px){.s{padding-top:56px;padding-bottom:56px}.stage{height:240px}.c2{height:220px}.disc2{width:160px;height:160px}}
 /* path scene: bubble, box */
-.tl{height:380px}
-.bub{position:absolute;bottom:292px;left:12.5%;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 16px 12px;width:max-content;max-width:min(300px,70vw);text-align:center;transition:left 1.7s cubic-bezier(.45,.05,.35,1),opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1);z-index:2}
+.tl{height:450px}
+.bub{position:absolute;bottom:352px;left:12.5%;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 16px 12px;width:max-content;max-width:min(300px,70vw);text-align:center;transition:left 1.7s cubic-bezier(.45,.05,.35,1),opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1);z-index:2}
 .bub::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 .bub.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
 .bub span{display:block;font:500 22px/1.15 var(--hand);margin-bottom:6px}
@@ -235,7 +235,7 @@ html{scroll-snap-type:y mandatory}
 .dctl em{font:500 18px var(--hand);color:var(--mute);margin-left:8px}
 @media(max-width:760px){.wk2{grid-template-columns:1fr}.wman{height:30vh}.wk2-l{align-items:center;text-align:center}.dctl em{display:none}}
 @media(prefers-reduced-motion:reduce){.wc,.wc.out{transition:none}}
-.waver{position:absolute;bottom:30px;left:12.5%;height:236px;width:auto;transform:translateX(-50%);opacity:0;pointer-events:none}
+.waver{position:absolute;bottom:30px;left:12.5%;height:262px;width:auto;transform:translateX(-50%);opacity:0;pointer-events:none}
 .waver.on{opacity:1}.walker.off{opacity:0}
 /* palette: blush + plum ink + one purple accent */
 a{text-decoration-color:currentColor}
@@ -282,7 +282,7 @@ a{text-decoration-color:currentColor}
 @media(min-width:1100px){.wk2-r{padding-right:110px}}
 @media(max-width:760px){.wk2{display:flex;flex-direction:column;height:auto;gap:12px;align-items:center;text-align:center}.wh,.wman-w,.wk2-r{grid-column:auto;grid-row:auto}.wman{height:34vh}}
 /* sections */
-section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
+section.s{padding:clamp(20px,4vh,56px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
 h2{font:400 clamp(30px,4.6vw,56px)/1.05 var(--serif);letter-spacing:-.02em;max-width:18ch;margin-bottom:clamp(36px,6vw,72px)}
 h2 i{font-style:italic}
@@ -374,7 +374,7 @@ h2 i{font-style:italic}
     <div class="path"></div>
     <i class="stop" style="left:12.5%"></i><i class="stop" style="left:37.5%"></i><i class="stop" style="left:62.5%"></i><i class="stop" style="left:87.5%"></i>
     <div class="bub" id="bub" role="status"><span id="bt"></span><button id="bk" type="button">know more →</button></div>
-    <video class="waver" id="waver" muted loop playsinline preload="auto" aria-hidden="true"><source src="character.webm" type="video/webm"><source src="character.mp4" type="video/mp4"></video>
+    <video class="waver" id="waver" muted playsinline preload="auto" aria-hidden="true"><source src="stop.webm" type="video/webm"></video>
     <video class="walker" id="walker" muted loop playsinline preload="auto" aria-hidden="true"><source src="walk.webm" type="video/webm"></video>
   </div>
   <div class="rl">
@@ -403,7 +403,7 @@ h2 i{font-style:italic}
 // every scene shrinks to fit the window, so one scroll gesture = one whole scene
 document.querySelectorAll(".s,.foot").forEach(sc=>{const f=document.createElement("div");f.className="fit";[...sc.children].forEach(c=>{if(!c.classList.contains("wctl"))f.appendChild(c)});sc.appendChild(f)});
 function fit(){document.querySelectorAll(".fit").forEach(f=>{f.style.zoom=1;const cs=getComputedStyle(f.parentNode),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),nat=f.offsetHeight,avail=innerHeight-pad;f.style.zoom=nat>avail?Math.max(.55,avail/nat):1})}
-fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);addEventListener("load",fit);
+fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(()=>setTimeout(fit,60));addEventListener("load",()=>{fit();setTimeout(fit,300);setTimeout(fit,1200)});
 const S=[["Home","top"],["Work","work"],["Projects","projects"],["Path","roles"],["Contact","contact"]];
 let cur=0;const $=id=>document.getElementById(id),t=$("pt"),n=$("pn");
 let set=i=>{cur=i;t.textContent=S[i][0];n.textContent=(i+1)+" / "+S.length};
@@ -427,27 +427,30 @@ const v=document.querySelector(".char");v.addEventListener("click",()=>{v.curren
 const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 // Path scene: he walks to each role, says hii, waits (longer if you open "know more"), then moves on
 const tl=$("tl"),wk=$("walker"),wv=$("waver"),rc=[...document.querySelectorAll(".rc")],bub=$("bub"),bt=$("bt"),bk=$("bk"),rbox=$("rbox"),scrim=$("scrim"),wctl=$("wctl");
-if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){wk.innerHTML="";wk.src="walk.mov";wk.load()}
-const ROLES=[{"hi": "hii! DevWings, where it started.", "d": "Feb – Apr 2025 · DevWings", "t": "Python Developer Intern", "l": ["Full-stack work in Python, FastAPI and Docker.", "Debugged backend services for reliability.", "Added unit tests and debugging tooling across a modular codebase."]}, {"hi": "hii! AU Small Finance Bank, my GenAI internship.", "d": "May – Jul 2025 · AU Small Finance Bank", "t": "Generative AI Intern", "l": ["Python automation for compliance reports on cron and Docker: 100% automated, with error handling and logging.", "Shipped a FastAPI and PostgreSQL system that generates mock APIs and infers schemas with an LLM (AU-GPT).", "Validated against Indian banking standards."]}, {"hi": "hii! Aspora, where I became a DevOps engineer.", "d": "Dec 2025 – Sep 2026 · Aspora, GIFT City", "t": "DevOps Engineer", "l": ["Planned and co-executed a production RDS migration to AWS Graviton: about $3,200 a month saved, no availability loss.", "Built Simba, a database-operations platform: provisioning from 1 hour of Terraform to one click, guardrailed prod queries, PII masking.", "Resolved 500+ infra tickets across Amazon MSK, S3, SQS, Lambda and VPC.", "Ran Databricks ETL with config-driven onboarding; maintained Terraform for Debezium and S3 connectors and GitHub CI/CD."]}, {"hi": "hii! HomeRun, building North Star right now.", "d": "Oct 2026 – now · HomeRun, Bangalore", "t": "DevOps Engineer", "l": ["Core features of North Star, the self-serve developer portal used by 20+ engineers: RBAC, GCP access requests, audited database access, public API exposure, Quick Deploy.", "Replaced 12 broad GCP roles with 8 least-privilege ones and revoked 54 excess grants across 30 users.", "Production observability: 14 Grafana dashboards and 120+ alert rules as code, routed by severity to Slack; P0/P1 on-call.", "Branch-protection rulesets and deploy workflows across 8 backend repos; 80 DevOps tickets resolved."]}],STOPS=[12.5,37.5,62.5,87.5],STAND=[17/24,51/24];let wtok=0,boxOpen=false,curStop=-1;
+if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){wk.innerHTML="";wk.src="walk.mov";wk.load();wv.innerHTML="";wv.src="stop.mov";wv.load()}
+const ROLES=[{"hi": "hii! DevWings, where it started.", "d": "Feb – Apr 2025 · DevWings", "t": "Python Developer Intern", "l": ["Full-stack work in Python, FastAPI and Docker.", "Debugged backend services for reliability.", "Added unit tests and debugging tooling across a modular codebase."]}, {"hi": "hii! AU Small Finance Bank, my GenAI internship.", "d": "May – Jul 2025 · AU Small Finance Bank", "t": "Generative AI Intern", "l": ["Python automation for compliance reports on cron and Docker: 100% automated, with error handling and logging.", "Shipped a FastAPI and PostgreSQL system that generates mock APIs and infers schemas with an LLM (AU-GPT).", "Validated against Indian banking standards."]}, {"hi": "hii! Aspora, where I became a DevOps engineer.", "d": "Dec 2025 – Sep 2026 · Aspora, GIFT City", "t": "DevOps Engineer", "l": ["Planned and co-executed a production RDS migration to AWS Graviton: about $3,200 a month saved, no availability loss.", "Built Simba, a database-operations platform: provisioning from 1 hour of Terraform to one click, guardrailed prod queries, PII masking.", "Resolved 500+ infra tickets across Amazon MSK, S3, SQS, Lambda and VPC.", "Ran Databricks ETL with config-driven onboarding; maintained Terraform for Debezium and S3 connectors and GitHub CI/CD."]}, {"hi": "hii! HomeRun, building North Star right now.", "d": "Oct 2026 – now · HomeRun, Bangalore", "t": "DevOps Engineer", "l": ["Core features of North Star, the self-serve developer portal used by 20+ engineers: RBAC, GCP access requests, audited database access, public API exposure, Quick Deploy.", "Replaced 12 broad GCP roles with 8 least-privilege ones and revoked 54 excess grants across 30 users.", "Production observability: 14 Grafana dashboards and 120+ alert rules as code, routed by severity to Slack; P0/P1 on-call.", "Branch-protection rulesets and deploy workflows across 8 backend repos; 80 DevOps tickets resolved."]}],STOPS=[12.5,37.5,62.5,87.5],STAND=[17/24,51/24];let wtok=0,boxOpen=false,curStop=-1,sayT;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mark=i=>rc.forEach((c,j)=>c.classList.toggle("on",j===i));
 const settle=()=>new Promise(res=>{const f=()=>{if(STAND.some(x=>Math.abs(wk.currentTime-x)<.045)){wk.pause();res()}else requestAnimationFrame(f)};f()});
-function say(i){curStop=i;wv.style.left=STOPS[i]+"%";wk.classList.add("off");wv.classList.add("on");try{wv.currentTime=0}catch(e){}wv.play().catch(()=>{});bub.style.left=STOPS[i]+"%";bt.textContent=ROLES[i].hi;bub.classList.add("show");mark(i)}
-function hush(){bub.classList.remove("show")}
+function say(i,instant){curStop=i;mark(i);wv.style.left=STOPS[i]+"%";wk.classList.add("off");wv.classList.add("on");try{wv.currentTime=instant?4.6:0}catch(e){}
+  if(!instant)wv.play().catch(()=>{});
+  clearTimeout(sayT);bub.style.left=STOPS[i]+"%";bt.textContent=ROLES[i].hi;
+  if(instant)bub.classList.add("show");else sayT=setTimeout(()=>{if(curStop===i)bub.classList.add("show")},1500)}   // he waves, then points up as the bubble appears
+function hush(){clearTimeout(sayT);bub.classList.remove("show")}
 function closeBox(){if(rbox.hidden)return;rbox.hidden=scrim.hidden=true;boxOpen=false;bk.focus({preventScroll:true})}
 function openBox(){const r=ROLES[curStop];if(!r)return;$("rbd").textContent=r.d;$("rbt").textContent=r.t;$("rbl").innerHTML=r.l.map(x=>"<li>"+esc(x)+"</li>").join("");rbox.hidden=scrim.hidden=false;boxOpen=true;$("rx").focus()}
 bk.addEventListener("click",openBox);$("rx").addEventListener("click",closeBox);scrim.addEventListener("click",closeBox);
 addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()});
 function resetWalk(){wtok++;closeBox();hush();wv.classList.remove("on");wv.pause();wk.classList.remove("off");wk.pause();try{wk.currentTime=STAND[0]}catch(e){}wk.style.transition="none";wk.style.left="2%";mark(-1);curStop=-1;wctl.textContent="skip →";wctl.hidden=false}
 async function legTo(i,tok){hush();wv.classList.remove("on");wv.pause();wk.classList.remove("off");wk.style.transition="left 1.7s cubic-bezier(.45,.05,.35,1)";wk.style.left=STOPS[i]+"%";wk.play().catch(()=>{});await sleep(1700);if(tok!==wtok)return false;await settle();if(tok!==wtok)return false;say(i);return true}
-async function hold(tok){await sleep(3800);while(boxOpen||bub.matches(":hover")){await sleep(300);if(tok!==wtok)return false}return tok===wtok}
+async function hold(tok){await sleep(5000);while(boxOpen||bub.matches(":hover")){await sleep(300);if(tok!==wtok)return false}return tok===wtok}
 function finished(){wctl.textContent="replay ↻"}
 async function runWalk(){resetWalk();const tok=wtok;await sleep(800);
   for(let i=0;i<STOPS.length;i++){if(!await legTo(i,tok))return;if(i<STOPS.length-1){if(!await hold(tok))return}}finished()}
 async function skipWalk(){wtok++;const tok=wtok;closeBox();hush();wk.classList.remove("off");wv.classList.remove("on");wk.style.transition="none";wk.style.left=STOPS[3]+"%";await sleep(60);try{wk.currentTime=STAND[0]}catch(e){}say(3);finished()}
 wctl.addEventListener("click",()=>{if(wctl.textContent.startsWith("replay"))runWalk();else skipWalk()});
 rc.forEach((c,i)=>{c.tabIndex=0;c.setAttribute("role","button");const go=()=>{const tok=++wtok;closeBox();legTo(i,tok).then(ok=>{if(ok)finished()})};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
-if(matchMedia("(prefers-reduced-motion:reduce)").matches){wk.style.left=STOPS[3]+"%";bub.style.transition="none";say(3);wctl.hidden=true}else resetWalk();
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){wk.style.left=STOPS[3]+"%";bub.style.transition="none";say(3,true);wctl.hidden=true}else resetWalk();
 // projector slides
 const sl=[...document.querySelectorAll(".sl")],dots=$("pdots");let si=0;
 dots.innerHTML=sl.map(()=>"<i></i>").join("");
