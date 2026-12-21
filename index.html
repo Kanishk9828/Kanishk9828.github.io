@@ -12,9 +12,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EFEDE8;--ink:#1B1B1B;--mute:#6F6C66;--line:#D9D5CD;--disc:#CFCBC4;--serif:"Fraunces",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--pad:clamp(20px,5vw,64px)}
+:root{--bg:#F2ECE2;--ink:#1B1B1B;--mute:#6F6C66;--line:#D9D5CD;--disc:#CFCBC4;--serif:"Instrument Serif",Georgia,serif;--hand:"Caveat",cursive;--sans:"Hanken Grotesk",system-ui,sans-serif;--pad:clamp(20px,5vw,64px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
@@ -30,14 +30,21 @@ a{color:inherit}
 .intro b{display:block;color:var(--ink);font:500 clamp(30px,4vw,52px)/1 var(--serif);letter-spacing:-.02em;margin-bottom:14px}
 .intro i{font-family:var(--serif)}
 .hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;color:var(--mute);letter-spacing:.04em;z-index:2}
-/* pod */
-.pod{position:absolute;right:var(--pad);bottom:44px;width:128px;background:#E4E1DA;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 14px 30px -18px rgba(0,0,0,.45);z-index:3}
-.pod .scr{background:#F6F5F1;border-radius:7px;padding:8px;height:74px;font-size:11px;line-height:1.35;overflow:hidden}
-.pod .scr small{display:block;color:var(--mute);font-size:9px;text-transform:uppercase;letter-spacing:.08em}
-.pod .scr strong{display:block;font-weight:600;margin:2px 0}
-.pod .ctl{display:flex;justify-content:space-between;margin-top:10px}
-.pod button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#F6F5F1;display:grid;place-items:center;font-size:12px;border:1px solid var(--line)}
-.pod button:hover{background:#fff}.pod button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* ipod */
+.pod{position:fixed;right:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,36px);width:156px;background:#ECE8E0;border:1px solid var(--line);border-radius:22px;padding:12px 12px 16px;box-shadow:0 22px 40px -22px rgba(0,0,0,.5);z-index:6}
+.pod .scr{background:#F8F7F2;border-radius:8px;padding:8px 10px;height:62px;border:1px solid var(--line)}
+.pod .scr small{display:block;color:var(--mute);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.pod .scr strong{display:block;font:400 22px/1.15 var(--serif);margin-top:4px}
+.wheel{position:relative;width:118px;height:118px;margin:14px auto 0;border-radius:50%;background:#DDD8CE;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.wheel:active{cursor:grabbing}
+.wheel i{position:absolute;font:600 8px var(--sans);color:#8A857C;letter-spacing:.04em;pointer-events:none}
+.wheel .t{top:9px;left:50%;transform:translateX(-50%)}.wheel .b{bottom:9px;left:50%;transform:translateX(-50%)}
+.wheel .l{left:10px;top:50%;transform:translateY(-50%)}.wheel .r{right:10px;top:50%;transform:translateY(-50%)}
+.wheel button{all:unset;position:absolute;inset:36px;border-radius:50%;background:#F4F1EA;border:1px solid var(--line);cursor:pointer}
+.wheel button:focus-visible{outline:2px solid var(--ink)}
+.tip{position:absolute;right:calc(var(--pad) + 0px);bottom:230px;font:500 20px var(--hand);color:var(--mute);transform:rotate(-4deg);text-align:right;line-height:1.1}
+.wave{position:absolute;left:50%;top:92px;transform:translateX(-50%) rotate(-3deg);font:500 22px var(--hand);color:var(--mute);z-index:2;pointer-events:none}
+.char{cursor:pointer}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -68,7 +75,7 @@ h2 i{font-style:italic}
  .disc{top:58%}
  .intro{left:var(--pad);right:var(--pad);top:84px;transform:none;max-width:none}
  .intro b{font-size:34px}
- .pod{display:none}
+ .pod{width:112px;padding:8px 8px 10px}.pod .scr{height:44px}.pod .scr strong{font-size:16px}.wheel{width:84px;height:84px;margin-top:8px}.wheel button{inset:26px}.wheel i{font-size:6px}.tip{display:none}
  .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -82,11 +89,11 @@ h2 i{font-style:italic}
   <div class="disc" aria-hidden="true"></div>
   <div class="intro"><b>Kanishk<br>Khandelwal</b>I build self-serve platforms and the <i>observability</i> behind them. DevOps &amp; AI engineer at HomeRun, Bangalore.</div>
   <video class="char" poster="character-poster.png" autoplay muted loop playsinline aria-label="3D animated character of Kanishk waving"><source src="character.webm" type="video/webm"><source src="character.mp4" type="video/mp4"></video>
-  <aside class="pod" aria-label="Work player">
-    <div class="scr" aria-live="polite"><small>Now shipping</small><strong id="pt">North Star</strong><span id="ps">Self-serve DevOps portal</span></div>
-    <div class="ctl"><button id="prev" aria-label="Previous">◀</button><button id="next" aria-label="Next">▶</button></div>
+  <aside class="pod" aria-label="Section navigation">
+    <div class="scr" aria-live="polite"><small id="pn">1 / 5</small><strong id="pt">Home</strong></div>
+    <div class="wheel" id="wheel" role="group" aria-label="Click wheel: drag around to move between sections"><i class="t">MENU</i><i class="b">MAIL</i><i class="l">◀◀</i><i class="r">▶▶</i><button id="mid" aria-label="Open current section"></button></div>
   </aside>
-  <div class="hint">scroll ↓</div>
+  <div class="wave">tap me to wave</div><div class="hint">scroll ↓</div>
 </section>
 
 <section class="s" id="work">
@@ -128,17 +135,31 @@ h2 i{font-style:italic}
 </section>
 </main>
 
-<footer class="foot">
+<footer class="foot" id="contact">
   <a class="big" href="mailto:kanishkkhandelwal93@gmail.com?subject=Platform%2FDevOps%20role">Say hello →</a>
   <p><a href="https://github.com/Kanishk9828">GitHub</a><a href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/">LinkedIn</a></p>
 </footer>
 
 <script>
-const items=[["North Star","Self-serve DevOps portal"],["GCP access","12 roles → 8, least-privilege"],["Expose API","Public routes with rollback"],["Observability","120+ alerts as code"],["Release governance","Rulesets across 8 repos"]];
-let i=0;const t=document.getElementById("pt"),s=document.getElementById("ps");
-const show=d=>{i=(i+d+items.length)%items.length;[t.textContent,s.textContent]=items[i]};
-document.getElementById("next").onclick=()=>show(1);
-document.getElementById("prev").onclick=()=>show(-1);
+const S=[["Home","top"],["Work","work"],["Roles","roles"],["Projects","projects"],["Contact","contact"]];
+let cur=0;const $=id=>document.getElementById(id),t=$("pt"),n=$("pn");
+const set=i=>{cur=i;t.textContent=S[i][0];n.textContent=(i+1)+" / "+S.length};
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));set(i);$(S[i][1]).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)set(S.findIndex(s=>s[1]===x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+S.forEach(s=>io.observe($(s[1])));
+// click wheel: drag in a circle = step through sections; a tap on a label = that button
+const w=$("wheel");let last=null,acc=0,moved=0;
+const ang=e=>{const r=w.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+w.addEventListener("pointerdown",e=>{if(e.target.id==="mid")return;w.setPointerCapture(e.pointerId);last=ang(e);acc=0;moved=0});
+w.addEventListener("pointermove",e=>{if(last===null)return;const a=ang(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;acc+=d;moved+=Math.abs(d);
+  while(Math.abs(acc)>=40){go(cur+(acc>0?1:-1));acc-=Math.sign(acc)*40}});
+w.addEventListener("pointerup",e=>{if(last===null)return;last=null;if(moved>8)return;
+  const r=w.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
+  if(Math.abs(dx)>Math.abs(dy))go(cur+(dx>0?1:-1));else go(dy<0?0:S.length-1)});
+$("mid").onclick=()=>go(cur);
+w.tabIndex=0;w.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="ArrowUp")go(cur-1)});
+// tap the character to wave again
+const v=document.querySelector(".char");v.addEventListener("click",()=>{v.currentTime=0;v.play();v.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:350})});
 </script>
 </body>
 </html>
