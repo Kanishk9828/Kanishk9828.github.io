@@ -45,13 +45,27 @@ a{color:inherit}
 .tip{position:absolute;right:calc(var(--pad) + 0px);bottom:230px;font:500 20px var(--hand);color:var(--mute);transform:rotate(-4deg);text-align:right;line-height:1.1}
 .wave{position:absolute;left:50%;top:92px;transform:translateX(-50%) rotate(-3deg);font:500 22px var(--hand);color:var(--mute);z-index:2;pointer-events:none}
 .char{cursor:pointer}
+.wk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.wk-r{position:sticky;top:90px}
+.card{background:#F8F5EE;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stage{position:relative;height:340px;background:var(--bg);overflow:hidden}
+.disc2{position:absolute;left:50%;top:48%;width:230px;height:230px;border-radius:50%;background:var(--disc);transform:translate(-50%,-50%)}
+.c2{position:absolute;left:50%;bottom:0;height:310px;transform:translateX(-50%)}
+.laptop{position:absolute;left:calc(50% - 74px);bottom:70px;width:148px;height:92px;background:#F8F7F2;border:3px solid var(--ink);border-radius:8px;display:flex;align-items:flex-end;gap:8px;padding:12px 14px}
+.laptop i{flex:1;background:#A9A59C;border-radius:2px 2px 0 0}.laptop i.hot{background:#D9847A}
+.panel{padding:20px 24px 24px}.panel small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pr{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);margin-top:10px;font-size:14px;color:var(--mute)}
+.pr span{font:400 28px/1 var(--serif);color:var(--ink);min-width:92px}
+.more{border-top:1px solid var(--line)}.more summary{cursor:pointer;padding:22px 0;font:italic 400 20px var(--serif);list-style:none}
+.more summary::-webkit-details-marker{display:none}.more summary::after{content:" +"}.more[open] summary::after{content:" −"}
+.more summary:focus-visible{outline:2px solid var(--ink)}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
 h2{font:400 clamp(30px,4.6vw,56px)/1.05 var(--serif);letter-spacing:-.02em;max-width:18ch;margin-bottom:clamp(36px,6vw,72px)}
 h2 i{font-style:italic}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px;border-top:1px solid var(--line);padding-top:28px;margin-bottom:clamp(48px,7vw,90px)}
-.stats b{display:block;font:400 clamp(34px,4vw,52px)/1 var(--serif)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:20px;border-top:1px solid var(--line);padding-top:28px;margin-bottom:clamp(48px,7vw,90px)}
+.stats b{display:block;font:400 clamp(30px,3.4vw,46px)/1 var(--serif);white-space:nowrap}
 .stats span{font-size:13px;color:var(--mute)}
 .row{display:grid;grid-template-columns:70px 1fr;gap:12px 24px;padding:26px 0;border-top:1px solid var(--line)}
 .row .n{font:italic 400 16px var(--serif);color:var(--mute);padding-top:5px}
@@ -76,7 +90,7 @@ h2 i{font-style:italic}
  .intro{left:var(--pad);right:var(--pad);top:84px;transform:none;max-width:none}
  .intro b{font-size:34px}
  .pod{width:112px;padding:8px 8px 10px}.pod .scr{height:44px}.pod .scr strong{font-size:16px}.wheel{width:84px;height:84px;margin-top:8px}.wheel button{inset:26px}.wheel i{font-size:6px}.tip{display:none}
- .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}
+ .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:280px}.c2{height:250px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -97,24 +111,28 @@ h2 i{font-style:italic}
 </section>
 
 <section class="s" id="work">
+  <div class="wk">
+    <div class="wk-l">
   <div class="k">HomeRun · Oct 2026 – now</div>
   <h2>Replacing ad-hoc ops requests with <i>self-serve</i> workflows.</h2>
-  <div class="stats">
+    <div class="stats">
     <div><b>20+</b><span>engineers using North Star</span></div>
     <div><b>120+</b><span>alert rules as code, 14 dashboards</span></div>
     <div><b>12 → 8</b><span>GCP roles, least-privilege</span></div>
     <div><b>8</b><span>backend repos under release governance</span></div>
   </div>
-
-  <div class="row"><div class="n">01</div><div><h3>North Star, the developer portal</h3><p>One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.</p><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span><span>RBAC</span></div></div></div>
-  <div class="row"><div class="n">02</div><div><h3>Least-privilege GCP access</h3><p>Replaced 12 broad roles with 8 job-function roles (7 custom), including a single broad Viewer with no Secret Manager or Cloud SQL, and revoked 54 excess grants across 30 users with zero failures.</p><div class="tags"><span>Custom IAM roles</span><span>Access requests</span></div></div></div>
-  <div class="row"><div class="n">03</div><div><h3>Expose an API in minutes</h3><p>Publish an internal service through the load balancer from a form: path templates like <code>/inv/bins/{location}/{sku}</code>, automatic verification, and rollback if the check fails.</p><div class="tags"><span>Cloud Load Balancing</span><span>URL maps</span></div></div></div>
-  <div class="row"><div class="n">04</div><div><h3>Database access and migrations, with approval</h3><p>Per-service database users instead of shared credentials, every query visible in the UI, and SQL migrations that run through North Star with a code-owner approval and a PR back into the service repo.</p><div class="tags"><span>Cloud SQL</span><span>PostgreSQL</span><span>Audit trail</span></div></div></div>
-  <div class="row"><div class="n">05</div><div><h3>Quick release</h3><p>Two approvals, then North Star dispatches the repo's deploy workflow as the code owner and follows the run to the end.</p><div class="tags"><span>GitHub Actions</span><span>GitHub App</span></div></div></div>
-  <div class="row"><div class="n">06</div><div><h3>Documents</h3><p>A bucket-backed section for folders, uploads and in-browser preview, synced with Cloud Storage.</p><div class="tags"><span>Cloud Storage</span></div></div></div>
-  <div class="row"><div class="n">07</div><div><h3>Production observability and on-call</h3><p>Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.</p><div class="tags"><span>Grafana</span><span>Prometheus</span><span>Kafka</span><span>Redis</span></div></div></div>
-  <div class="row"><div class="n">08</div><div><h3>Release governance</h3><p>Branch-protection rulesets and standardised GitHub Actions deploy workflows across 8 backend repos, with approvals on every production deploy.</p><div class="tags"><span>Rulesets</span><span>CI/CD</span></div></div></div>
-  <div class="row"><div class="n">09</div><div><h3>Pre-prod environments and tickets</h3><p>Stood up pre-prod deployments for services such as search and picker, and resolved 80 DevOps tickets across Cloud Run, Cloud SQL, load balancing, Secret Manager, Kafka tooling and CI/CD.</p><div class="tags"><span>Cloud Run</span><span>Terraform</span></div></div></div>
+  <div class="row"><div class="n">01</div><div><h3>North Star, the developer portal</h3><p>One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.</p><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span><span>RBAC</span></div></div></div><div class="row"><div class="n">02</div><div><h3>Least-privilege GCP access</h3><p>Replaced 12 broad roles with 8 job-function roles (7 custom), including a single broad Viewer with no Secret Manager or Cloud SQL, and revoked 54 excess grants across 30 users with zero failures.</p><div class="tags"><span>Custom IAM roles</span><span>Access requests</span></div></div></div><div class="row"><div class="n">03</div><div><h3>Expose an API in minutes</h3><p>Publish an internal service through the load balancer from a form: path templates like <code>/inv/bins/{location}/{sku}</code>, automatic verification, and rollback if the check fails.</p><div class="tags"><span>Cloud Load Balancing</span><span>URL maps</span></div></div></div><div class="row"><div class="n">04</div><div><h3>Database access and migrations, with approval</h3><p>Per-service database users instead of shared credentials, every query visible in the UI, and SQL migrations that run through North Star with a code-owner approval and a PR back into the service repo.</p><div class="tags"><span>Cloud SQL</span><span>PostgreSQL</span><span>Audit trail</span></div></div></div>
+  <details class="more"><summary>5 more things I shipped</summary><div class="row"><div class="n">05</div><div><h3>Quick release</h3><p>Two approvals, then North Star dispatches the repo's deploy workflow as the code owner and follows the run to the end.</p><div class="tags"><span>GitHub Actions</span><span>GitHub App</span></div></div></div><div class="row"><div class="n">06</div><div><h3>Documents</h3><p>A bucket-backed section for folders, uploads and in-browser preview, synced with Cloud Storage.</p><div class="tags"><span>Cloud Storage</span></div></div></div><div class="row"><div class="n">07</div><div><h3>Production observability and on-call</h3><p>Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.</p><div class="tags"><span>Grafana</span><span>Prometheus</span><span>Kafka</span><span>Redis</span></div></div></div><div class="row"><div class="n">08</div><div><h3>Release governance</h3><p>Branch-protection rulesets and standardised GitHub Actions deploy workflows across 8 backend repos, with approvals on every production deploy.</p><div class="tags"><span>Rulesets</span><span>CI/CD</span></div></div></div><div class="row"><div class="n">09</div><div><h3>Pre-prod environments and tickets</h3><p>Stood up pre-prod deployments for services such as search and picker, and resolved 80 DevOps tickets across Cloud Run, Cloud SQL, load balancing, Secret Manager, Kafka tooling and CI/CD.</p><div class="tags"><span>Cloud Run</span><span>Terraform</span></div></div></div></details>
+    </div>
+    <aside class="wk-r" aria-label="Work at a glance">
+      <div class="card">
+        <div class="stage"><div class="disc2"></div><img src="character-poster.png" alt="" class="c2">
+          <div class="laptop" aria-hidden="true"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i class="hot" style="height:72%"></i><i style="height:48%"></i></div>
+        </div>
+        <div class="panel"><small>on-call</small><div class="pr"><span>14</span> dashboards</div><div class="pr"><span>120+</span> alert rules as code</div><div class="pr"><span>P0 / P1</span> escalation, L1–L3</div></div>
+      </div>
+    </aside>
+  </div>
 </section>
 
 <section class="s" id="roles">
