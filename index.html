@@ -156,6 +156,33 @@ a{color:inherit}
  .pod .snd{display:none}.pod.open .snd{display:block}
 }
 }
+/* scenes */
+html{scroll-snap-type:y mandatory}
+.hero,.s,.foot{scroll-snap-align:start;scroll-snap-stop:always}
+.s{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(40px,6vh,80px);padding-bottom:clamp(40px,6vh,80px)}
+.s>*{width:100%}
+.foot{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.foot .stack{justify-content:center}
+.foot .k{margin:0}
+.wk{width:100%}
+.wk h2{margin-bottom:clamp(20px,3.5vh,40px)}
+.wk .stats{margin-bottom:clamp(16px,3vh,34px);padding-top:18px}
+.wl{display:flex;flex-direction:column}
+.wi{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);font:400 clamp(19px,2vw,24px)/1.2 var(--serif);color:var(--mute);transition:color .25s,padding-left .35s cubic-bezier(.3,1.4,.5,1)}
+.wi:last-child{border-bottom:1px solid var(--line)}
+.wi .n{font:italic 400 15px var(--serif)}
+.wi:hover,.wi.on{color:var(--ink)}.wi.on{padding-left:10px}
+.wi:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.detail small{display:block;margin-bottom:8px}
+.detail h3{font:400 26px/1.15 var(--serif);margin-bottom:8px}
+.detail p{font-size:15px;color:var(--mute)}
+.detail ul{margin:6px 0 0 18px;font-size:15px;color:var(--mute)}
+.detail .tags{margin-top:12px}
+.detail>*{animation:up .45s cubic-bezier(.3,1.3,.5,1) both}
+.stage{height:300px}.c2{height:275px}.disc2{width:200px;height:200px}
+.rc{cursor:pointer}
+@media(max-width:760px),(max-height:700px){html{scroll-snap-type:y proximity}.hero,.s,.foot{scroll-snap-stop:normal}}
+@media(max-width:760px){.s{padding-top:56px;padding-bottom:56px}.stage{height:240px}.c2{height:220px}.disc2{width:160px;height:160px}}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -221,14 +248,12 @@ h2 i{font-style:italic}
     <div><b data-to="580" data-suf="+">580+</b><span>infra tickets resolved</span></div>
     <div><b>12 → 8</b><span>GCP roles, least-privilege</span></div>
   </div>
-  <div class="row"><div class="n">01</div><div><h3>North Star, the developer portal</h3><p>One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.</p><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span><span>RBAC</span></div></div></div><div class="row"><div class="n">02</div><div><h3>Production observability and on-call</h3><p>Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.</p><div class="tags"><span>Grafana</span><span>Prometheus</span><span>Kafka</span><span>Redis</span></div></div></div><div class="row"><div class="n">03</div><div><h3>Simba, a database-operations platform</h3><p>At Aspora: one guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked production queries.</p><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div></div></div><div class="row"><div class="n">04</div><div><h3>RDS to Graviton migration</h3><p>At Aspora: planned and co-executed a production RDS migration to AWS Graviton, cutting about $3,200 a month with no availability loss.</p><div class="tags"><span>AWS</span><span>RDS</span><span>Terraform</span></div></div></div>
-  <details class="more"><summary>7 more things I shipped at HomeRun</summary><div class="row"><div class="n">05</div><div><h3>Least-privilege GCP access</h3><p>Replaced 12 broad roles with 8 job-function roles (7 custom), including a single broad Viewer with no Secret Manager or Cloud SQL, and revoked 54 excess grants across 30 users with zero failures.</p><div class="tags"><span>Custom IAM roles</span><span>Access requests</span></div></div></div><div class="row"><div class="n">06</div><div><h3>Expose an API in minutes</h3><p>Publish an internal service through the load balancer from a form: path templates like <code>/inv/bins/{location}/{sku}</code>, automatic verification, and rollback if the check fails.</p><div class="tags"><span>Cloud Load Balancing</span><span>URL maps</span></div></div></div><div class="row"><div class="n">07</div><div><h3>Database access and migrations, with approval</h3><p>Per-service database users instead of shared credentials, every query visible in the UI, and SQL migrations that run through North Star with a code-owner approval and a PR back into the service repo.</p><div class="tags"><span>Cloud SQL</span><span>PostgreSQL</span><span>Audit trail</span></div></div></div><div class="row"><div class="n">08</div><div><h3>Quick release</h3><p>Two approvals, then North Star dispatches the repo's deploy workflow as the code owner and follows the run to the end.</p><div class="tags"><span>GitHub Actions</span><span>GitHub App</span></div></div></div><div class="row"><div class="n">09</div><div><h3>Documents</h3><p>A bucket-backed section for folders, uploads and in-browser preview, synced with Cloud Storage.</p><div class="tags"><span>Cloud Storage</span></div></div></div><div class="row"><div class="n">10</div><div><h3>Release governance</h3><p>Branch-protection rulesets and standardised GitHub Actions deploy workflows across 8 backend repos, with approvals on every production deploy.</p><div class="tags"><span>Rulesets</span><span>CI/CD</span></div></div></div><div class="row"><div class="n">11</div><div><h3>Pre-prod environments and tickets</h3><p>Stood up pre-prod deployments for services such as search and picker, and resolved 80 DevOps tickets across Cloud Run, Cloud SQL, load balancing, Secret Manager, Kafka tooling and CI/CD.</p><div class="tags"><span>Cloud Run</span><span>Terraform</span></div></div></div></details>
+  <div class="wl" role="tablist" aria-label="Selected work"><button class="wi on" data-i="0"><span class="n">01</span><span class="t">North Star, the developer portal</span></button><button class="wi" data-i="1"><span class="n">02</span><span class="t">Production observability and on-call</span></button><button class="wi" data-i="2"><span class="n">03</span><span class="t">Simba, a database-operations platform</span></button><button class="wi" data-i="3"><span class="n">04</span><span class="t">RDS to Graviton migration</span></button><button class="wi" data-i="4"><span class="n">+</span><span class="t">7 more at HomeRun</span></button></div>
     </div>
-    <aside class="wk-r" aria-label="Work at a glance">
+    <aside class="wk-r" aria-label="Work detail">
       <div class="card">
-        <div class="stage"><div class="disc2"></div><img src="work.png" alt="Illustration of Kanishk holding a laptop showing a dashboard" class="c2">
-        </div>
-        <div class="panel"><small>at a glance</small><div class="pr"><span>2</span> clouds, GCP and AWS</div><div class="pr"><span>14</span> Grafana dashboards</div><div class="pr"><span>4</span> teams, one habit: automate the toil</div></div>
+        <div class="stage"><div class="disc2"></div><img src="work.png" alt="Illustration of Kanishk holding a laptop showing a dashboard" class="c2"></div>
+        <div class="panel detail" id="wd" aria-live="polite"></div>
       </div>
     </aside>
   </div>
@@ -246,8 +271,6 @@ h2 i{font-style:italic}
       <div class="pc"><button id="pprev" aria-label="Previous slide">←</button><span id="pdots"></span><button id="pnx2" aria-label="Next slide">→</button></div>
     </div>
   </div>
-  <div class="k" style="margin-top:56px">Stack</div>
-  <div class="stack"><span>GCP</span><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Python</span><span>Databricks</span></div>
 
 </section>
 
@@ -269,6 +292,8 @@ h2 i{font-style:italic}
 </main>
 
 <footer class="foot" id="contact">
+  <div class="k">Tools I reach for</div>
+  <div class="stack"><span>GCP</span><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Python</span><span>Databricks</span></div>
   <a class="big" href="mailto:kanishkkhandelwal93@gmail.com?subject=Platform%2FDevOps%20role">Say hello →</a>
   <p><a href="https://github.com/Kanishk9828">GitHub</a><a href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/">LinkedIn</a></p>
 </footer>
@@ -294,14 +319,19 @@ $("mid").onclick=()=>go(cur);
 w.tabIndex=0;w.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="ArrowUp")go(cur-1)});
 // tap the character to wave again
 const v=document.querySelector(".char");v.addEventListener("click",()=>{v.currentTime=0;v.play();v.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:350})});
-// walker follows scroll progress through the Roles section
-const tl=$("tl"),wk=$("walker"),rc=[...document.querySelectorAll(".rc")];let to;
+// Path scene: the walker runs once on arrival, pauses at each role, then rests (never scroll-linked)
+const tl=$("tl"),wk=$("walker"),rc=[...document.querySelectorAll(".rc")];
 if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){wk.innerHTML="";wk.src="walk.mov";wk.load()}
-const walk=()=>{const r=$("roles").getBoundingClientRect(),h=innerHeight;
-  const p=Math.max(0,Math.min(1,(h*.8-r.top)/(r.height*.75)));const x=8+p*84;wk.style.left=x+"%";
-  rc.forEach((c,i)=>c.classList.toggle("on",Math.abs(x-(12.5+i*25))<12.5));
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){wk.play().catch(()=>{});clearTimeout(to);to=setTimeout(()=>wk.pause(),180)}};
-addEventListener("scroll",walk,{passive:true});addEventListener("resize",walk);walk();
+const STOPS=[12.5,37.5,62.5,87.5],STAND=[17/24,51/24];let wtok=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const mark=i=>rc.forEach((c,j)=>c.classList.toggle("on",j===i));
+const settle=()=>new Promise(res=>{const f=()=>{if(STAND.some(x=>Math.abs(wk.currentTime-x)<.045)){wk.pause();res()}else requestAnimationFrame(f)};f()});
+function resetWalk(){wtok++;wk.pause();try{wk.currentTime=STAND[0]}catch(e){}wk.style.transition="none";wk.style.left="2%";mark(-1)}
+async function legTo(i,tok){wk.style.transition="left 1.7s cubic-bezier(.45,.05,.35,1)";wk.style.left=STOPS[i]+"%";wk.play().catch(()=>{});await sleep(1700);if(tok!==wtok)return false;await settle();if(tok!==wtok)return false;mark(i);return true}
+async function runWalk(){resetWalk();const tok=wtok;await sleep(700);
+  for(let i=0;i<STOPS.length;i++){if(!await legTo(i,tok))return;if(i<STOPS.length-1){await sleep(1500);if(tok!==wtok)return}}}
+rc.forEach((c,i)=>{c.tabIndex=0;c.setAttribute("role","button");const go=()=>{const tok=++wtok;legTo(i,tok)};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){wk.style.left=STOPS[3]+"%";mark(3)}else resetWalk();
 // projector slides
 const sl=[...document.querySelectorAll(".sl")],dots=$("pdots");let si=0;
 dots.innerHTML=sl.map(()=>"<i></i>").join("");
@@ -311,11 +341,13 @@ slide(0);$("pnext").onclick=$("pnx2").onclick=()=>slide(1);$("pprev").onclick=()
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const hero=document.querySelector(".hero");
 if(!calm){
-  const rvs=[...document.querySelectorAll(".k,h2,.stats,.row,.role,.stack,.card,.screen,.proj,.foot a.big")];
-  rvs.forEach(e=>{const sib=[...e.parentNode.children].indexOf(e);e.style.setProperty("--d",Math.min(sib,5)*.07+"s");e.classList.add("rv")});
-  const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");ro.unobserve(x.target);
-    x.target.querySelectorAll?.("b[data-to]").forEach(countUp)}}),{threshold:.15});
-  rvs.forEach(e=>ro.observe(e));
+  const rvs=[...document.querySelectorAll(".s .k,.s h2,.s .stats,.s .wl,.s .card,.s .screen,.s .proj,.s .tl,.s .rl,.foot .k,.foot .stack,.foot a.big,.foot p")];
+  rvs.forEach(e=>{const sib=[...e.parentNode.children].indexOf(e);e.style.setProperty("--d",Math.min(sib,5)*.09+"s");e.classList.add("rv")});
+  // each scene waits, then plays once when it fills the screen; it resets when you leave
+  const so=new IntersectionObserver(es=>es.forEach(x=>{const sc=x.target;
+    if(x.intersectionRatio>=.25){if(!sc.classList.contains("act")){sc.classList.add("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));sc.querySelectorAll("b[data-to]").forEach(countUp);if(sc.id==="roles")runWalk()}}
+    else if(x.intersectionRatio===0&&sc.classList.contains("act")){sc.classList.remove("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.remove("in"));if(sc.id==="roles")resetWalk()}}),{threshold:[0,.25]});
+  document.querySelectorAll(".s,.foot").forEach(e=>so.observe(e));
   addEventListener("scroll",()=>hero.style.setProperty("--sy",Math.min(scrollY,innerHeight)),{passive:true});
 }
 function countUp(b){const to=+b.dataset.to,dec=+(b.dataset.dec||0),pre=b.dataset.pre||"",suf=b.dataset.suf||"",t0=performance.now();
@@ -344,6 +376,11 @@ const _go=go;go=i=>{sfx.tick();_go(i)};
 $("mid").addEventListener("click",()=>sfx.press());
 v.addEventListener("click",()=>sfx.pop());
 const _slide=slide;slide=d=>{if(d)sfx.chunk();_slide(d)};
+// Work scene: pick an item, the card shows its detail
+const WI=[{"n": "01", "t": "North Star, the developer portal", "p": "One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.", "g": ["Go", "Cloud Run", "GCP IAM", "RBAC"]}, {"n": "02", "t": "Production observability and on-call", "p": "Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.", "g": ["Grafana", "Prometheus", "Kafka", "Redis"]}, {"n": "03", "t": "Simba, a database-operations platform", "p": "At Aspora: one guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked production queries.", "g": ["Terraform", "AWS RDS", "PostgreSQL"]}, {"n": "04", "t": "RDS to Graviton migration", "p": "At Aspora: planned and co-executed a production RDS migration to AWS Graviton, cutting about $3,200 a month with no availability loss.", "g": ["AWS", "RDS", "Terraform"]}, {"n": "+", "t": "7 more at HomeRun", "p": "", "g": [], "more": ["Least-privilege GCP access", "Expose an API in minutes", "Database access and migrations, with approval", "Quick release", "Documents", "Release governance", "Pre-prod environments and tickets"]}];const wd=$("wd"),esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const showW=i=>{const it=WI[i];document.querySelectorAll(".wi").forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)});
+  wd.innerHTML="<small>"+(it.more?"More at HomeRun":"Selected work")+"</small><h3>"+esc(it.t)+"</h3>"+(it.more?"<ul>"+it.more.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":"<p>"+it.p+"</p><div class=\"tags\">"+it.g.map(x=>"<span>"+esc(x)+"</span>").join("")+"</div>")};
+document.querySelectorAll(".wi").forEach((b,i)=>b.addEventListener("click",()=>{showW(i);if(typeof sfx!=="undefined")sfx.tick()}));showW(0);
 </script>
 </body>
 </html>
