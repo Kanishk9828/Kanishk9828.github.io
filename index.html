@@ -48,9 +48,9 @@ a{color:inherit}
 .wk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
 .wk-r{position:sticky;top:90px}
 .card{background:#F8F5EE;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.stage{position:relative;height:340px;background:var(--bg);overflow:hidden}
-.disc2{position:absolute;left:50%;top:48%;width:230px;height:230px;border-radius:50%;background:var(--disc);transform:translate(-50%,-50%)}
-.c2{position:absolute;left:50%;bottom:0;height:310px;transform:translateX(-50%)}
+.stage{position:relative;height:400px;background:var(--bg);overflow:hidden}
+.disc2{position:absolute;left:50%;top:46%;width:250px;height:250px;border-radius:50%;background:var(--disc);transform:translate(-50%,-50%)}
+.c2{position:absolute;left:50%;bottom:0;height:370px;transform:translateX(-50%)}
 .laptop{position:absolute;left:calc(50% - 74px);bottom:70px;width:148px;height:92px;background:#F8F7F2;border:3px solid var(--ink);border-radius:8px;display:flex;align-items:flex-end;gap:8px;padding:12px 14px}
 .laptop i{flex:1;background:#A9A59C;border-radius:2px 2px 0 0;align-self:flex-end}.laptop i.hot{background:#D9847A}
 .panel{padding:20px 24px 24px}.panel small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
@@ -162,7 +162,7 @@ h2 i{font-style:italic}
  .intro{left:var(--pad);right:var(--pad);top:84px;transform:none;max-width:none}
  .intro b{font-size:34px}
  .foot{padding-bottom:130px}.pod{width:132px;padding:8px 8px 8px;border-radius:16px}.pod .scr{height:46px;cursor:pointer}.pod .scr strong{font-size:17px;margin-top:2px}.pod .scr::after{content:"tap";position:absolute;right:14px;top:14px;font:500 11px var(--hand);color:var(--mute)}.pod .scr{position:relative}.wheel{display:none;width:100px;height:100px;margin-top:10px}.pod.open .wheel{display:block}.wheel button{inset:31px}.wheel i{font-size:7px}.tip{display:none}.nav{background:var(--bg);mix-blend-mode:normal;padding-top:14px;padding-bottom:14px}.hero{padding-top:56px}.disc{top:56%}
- .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.pj{grid-template-columns:1fr;gap:24px}.beam{display:none}.screen{padding:28px 22px 70px}.pc{left:22px;right:22px}.rl{grid-template-columns:1fr}.rc{opacity:1}.walker{height:130px}.tl{height:170px}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:280px}.c2{height:250px}
+ .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.pj{grid-template-columns:1fr;gap:24px}.beam{display:none}.screen{padding:28px 22px 70px}.pc{left:22px;right:22px}.rl{grid-template-columns:1fr}.rc{opacity:1}.walker{height:130px}.tl{height:170px}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:330px}.c2{height:300px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walker.go,.sl.on{animation:none}}
 </style>
@@ -200,8 +200,7 @@ h2 i{font-style:italic}
     </div>
     <aside class="wk-r" aria-label="Work at a glance">
       <div class="card">
-        <div class="stage"><div class="disc2"></div><img src="character-poster.png" alt="" class="c2">
-          <div class="laptop" aria-hidden="true"><i></i><i></i><i></i><i class="hot"></i><i></i></div>
+        <div class="stage"><div class="disc2"></div><img src="work.png" alt="Illustration of Kanishk holding a laptop showing a dashboard" class="c2">
         </div>
         <div class="panel"><small>at a glance</small><div class="pr"><span>2</span> clouds, GCP and AWS</div><div class="pr"><span>14</span> Grafana dashboards</div><div class="pr"><span>4</span> teams, one habit: automate the toil</div></div>
       </div>
