@@ -128,9 +128,17 @@ a{color:inherit}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .walker{transform:translateX(-50%) translateY(var(--wy,0px)) rotate(var(--wr,0deg));transform-origin:50% 100%}
 .walker.go{animation:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.disc,.char,.intro,.wave,.hi.show,.laptop i,.laptop i.hot,.beam,.beam.hit,.pbody .lens,.sl.on{animation:none}.disc{translate:none;scale:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.disc,.char,.intro,.wave,.hi.show,.laptop i,.laptop i.hot,.beam,.beam.hit,.pbody .lens,.proj .pbody .glow,.sl.on{animation:none}.disc{translate:none;scale:none}}
 .snd{all:unset;cursor:pointer;display:block;margin:10px auto 0;font:500 17px var(--hand);color:var(--mute);padding:0 10px;border-radius:99px}
 .snd:hover{color:var(--ink)}.snd:focus-visible{outline:2px solid var(--ink)}.snd[aria-pressed=true]{color:var(--ink)}
+/* projector image */
+.pj{grid-template-columns:300px minmax(0,1fr);gap:44px}
+.proj .pbody{width:300px;height:auto;background:none;border:0;box-shadow:none;border-radius:0}
+.proj .pbody img{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 18px rgba(60,40,20,.28))}
+.proj .pbody .glow{position:absolute;left:90.6%;top:55.5%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.95),rgba(255,246,214,0) 70%);animation:lens 4s ease-in-out infinite;pointer-events:none}
+.proj .pbody em{position:static;display:block;text-align:center;margin-top:8px}
+.beam{left:272px;width:150px;top:calc(50% - 14px)}
+@media(max-width:760px){.pj{grid-template-columns:1fr}.proj .pbody{width:240px}}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -213,7 +221,7 @@ h2 i{font-style:italic}
   <h2>Things I've <i>built</i>.</h2>
   <div class="pj">
     <div class="proj">
-      <button class="pbody" id="pnext" aria-label="Next slide"><span class="lens"></span><span class="vent"></span><em>click for next slide</em></button>
+      <button class="pbody" id="pnext" aria-label="Next slide"><img src="projector.png" alt="" width="640" height="452"><span class="glow"></span><em>click for next slide</em></button>
     </div>
     <div class="beam" aria-hidden="true"></div>
     <div class="screen" id="screen" aria-live="polite"><article class="sl on" aria-hidden="false"><div class="k">Developer tooling · side project</div><h3>MockVerse</h3><p>An LLM-powered mock API server. Describe an endpoint with a JSON schema and get realistic generated data, plus schema inference and team RBAC.</p><div class="chain"><span>React</span><i>→</i><span>FastAPI</span><i>→</i><span>LLM</span><i>→</i><span>PostgreSQL</span></div><div class="tags"><span>FastAPI</span><span>React</span><span>LLM</span><span>RBAC</span></div><div class="lk"><a href="case-mockverse.html">Case study →</a><a href="https://github.com/Kanishk9828/Mock-API-Server">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Healthcare ML · side project</div><h3>Disease Prediction</h3><p>Six FastAPI microservices that predict conditions from symptoms with a Keras model, joined by a Kafka pipeline with JWT auth and a chatbot.</p><div class="chain"><span>React</span><i>→</i><span>Prediction</span><i>→</i><span>Kafka</span><i>→</i><span>Drug rec.</span></div><div class="tags"><span>Keras</span><span>Kafka</span><span>Docker</span></div><div class="lk"><a href="case-disease-prediction.html">Case study →</a><a href="https://github.com/Kanishk9828/Disease_Prediction">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Flagship · HomeRun</div><h3>North Star</h3><p>A self-serve developer portal that turns ad-hoc DevOps requests into approval-based workflows for 20+ engineers.</p><div class="chain"><span>Request</span><i>→</i><span>Approve</span><i>→</i><span>Grant / deploy</span><i>→</i><span>Audit</span></div><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span></div><div class="lk"><a href="#work">See the work →</a></div></article><article class="sl" aria-hidden="true"><div class="k">Internal platform · Aspora</div><h3>Simba</h3><p>One guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked prod queries.</p><div class="chain"><span>Request</span><i>→</i><span>Scoped user</span><i>→</i><span>Migrate</span><i>→</i><span>Masked query</span></div><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div><div class="lk"><a href="#roles">See the role →</a></div></article>
