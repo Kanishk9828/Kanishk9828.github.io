@@ -184,8 +184,8 @@ html{scroll-snap-type:y mandatory}
 @media(max-width:760px),(max-height:700px){html{scroll-snap-type:y proximity}.hero,.s,.foot{scroll-snap-stop:normal}}
 @media(max-width:760px){.s{padding-top:56px;padding-bottom:56px}.stage{height:240px}.c2{height:220px}.disc2{width:160px;height:160px}}
 /* path scene: bubble, box */
-.tl{height:340px}
-.bub{position:absolute;bottom:250px;left:12.5%;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 16px 12px;width:max-content;max-width:min(300px,70vw);text-align:center;transition:left 1.7s cubic-bezier(.45,.05,.35,1),opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1);z-index:2}
+.tl{height:380px}
+.bub{position:absolute;bottom:292px;left:12.5%;transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 16px 12px;width:max-content;max-width:min(300px,70vw);text-align:center;transition:left 1.7s cubic-bezier(.45,.05,.35,1),opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1);z-index:2}
 .bub::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 .bub.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
 .bub span{display:block;font:500 22px/1.15 var(--hand);margin-bottom:6px}
@@ -201,12 +201,42 @@ html{scroll-snap-type:y mandatory}
 .rbox h3{font:400 32px/1.1 var(--serif);margin:6px 0 14px}
 .rbox ul{margin:0 0 0 18px;color:var(--mute);font-size:15px}.rbox li{margin-bottom:7px}
 .rx{all:unset;cursor:pointer;position:absolute;right:18px;top:12px;font-size:28px;line-height:1;color:var(--mute)}.rx:hover{color:var(--ink)}.rx:focus-visible{outline:2px solid var(--ink)}
-@media(max-width:760px){.tl{height:300px}.bub{bottom:210px}.wctl{top:20px}}
+@media(max-width:760px){.tl{height:340px}.bub{bottom:250px}.wctl{top:20px}}
 @media(prefers-reduced-motion:reduce){.bub,.rbox{transition:none;animation:none}}
 .fit{width:100%}
 .foot .fit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
 .s{padding-top:clamp(20px,4vh,64px);padding-bottom:clamp(20px,4vh,64px)}
 @media(pointer:fine){html{scroll-snap-type:none}.hero,.s,.foot{scroll-snap-align:none;scroll-snap-stop:normal}}
+/* work deck */
+.wk2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center;width:100%}
+.wk2-l{display:flex;flex-direction:column;align-items:flex-start}
+.wk2-l h2{margin-bottom:0;max-width:14ch}
+.wman{height:min(46vh,420px);width:auto;margin-top:clamp(8px,2vh,24px);align-self:center;filter:drop-shadow(0 18px 14px rgba(60,40,30,.22))}
+.wk2-r{display:flex;flex-direction:column;align-items:center;gap:36px;padding:24px 16px 0}
+.deck{position:relative;width:min(500px,100%);height:clamp(300px,46vh,390px);outline:none;cursor:pointer}
+.deck:focus-visible{outline:2px solid var(--ink);outline-offset:10px;border-radius:24px}
+.wc{position:absolute;inset:0;display:flex;flex-direction:column;box-sizing:border-box;padding:clamp(20px,4vh,32px) 32px;background:#FBF9F3;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 40px -28px rgba(60,40,30,.45);transform-origin:50% 100%;transition:transform .65s cubic-bezier(.3,1.25,.5,1),opacity .45s}
+.wc[data-pos="0"]{z-index:5}
+.wc[data-pos="1"]{z-index:4;transform:translate(22px,-16px) rotate(2.6deg) scale(.97)}
+.wc[data-pos="2"]{z-index:3;transform:translate(-18px,-30px) rotate(-3deg) scale(.94)}
+.wc[data-pos="3"]{z-index:2;opacity:0;transform:translate(-18px,-30px) rotate(-3deg) scale(.94)}
+.wc.out{transform:translate(120%,30px) rotate(16deg);opacity:0;transition:transform .45s cubic-bezier(.5,0,.8,.4),opacity .45s}
+.wc .m{font:400 clamp(44px,7vh,68px)/1 var(--serif);letter-spacing:-.02em}
+.wc .ml{font-size:14px;color:var(--mute);margin:4px 0 clamp(12px,3vh,22px)}
+.wc h3{font:400 clamp(22px,3.4vh,28px)/1.15 var(--serif);margin-bottom:8px}
+.wc p,.wc li{font-size:15px;color:var(--mute)}
+.wc ul{margin:0 0 0 18px;columns:1}.wc li{margin-bottom:3px}
+.wc .tags{margin-top:auto}
+.wc .wn{position:absolute;right:24px;top:20px;font:italic 400 15px var(--serif);color:var(--mute)}
+.dctl{display:flex;align-items:center;gap:14px}
+.dctl button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}
+.dctl button:hover{background:#fff}.dctl button:active{transform:scale(.88)}.dctl button:focus-visible{outline:2px solid var(--ink)}
+#ddots{display:flex;gap:6px}#ddots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .25s}#ddots i.on{background:var(--ink)}
+.dctl em{font:500 18px var(--hand);color:var(--mute);margin-left:8px}
+@media(max-width:760px){.wk2{grid-template-columns:1fr}.wman{height:30vh}.wk2-l{align-items:center;text-align:center}.dctl em{display:none}}
+@media(prefers-reduced-motion:reduce){.wc,.wc.out{transition:none}}
+.waver{position:absolute;bottom:30px;left:12.5%;height:236px;width:auto;transform:translateX(-50%);opacity:0;pointer-events:none}
+.waver.on{opacity:1}.walker.off{opacity:0}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -262,24 +292,16 @@ h2 i{font-style:italic}
 </section>
 
 <section class="s" id="work">
-  <div class="wk">
-    <div class="wk-l">
-  <div class="k">Selected work · four teams</div>
-  <h2>Systems that remove the <i>manual</i> part.</h2>
-  <div class="stats">
-    <div><b data-to="3.2" data-dec="1" data-pre="$" data-suf="K">$3.2K</b><span>saved a month, Graviton migration</span></div>
-    <div><b data-to="120" data-suf="+">120+</b><span>alert rules as code</span></div>
-    <div><b data-to="580" data-suf="+">580+</b><span>infra tickets resolved</span></div>
-    <div><b>12 → 8</b><span>GCP roles, least-privilege</span></div>
-  </div>
-  <div class="wl" role="tablist" aria-label="Selected work"><button class="wi on" data-i="0"><span class="n">01</span><span class="t">North Star, the developer portal</span></button><button class="wi" data-i="1"><span class="n">02</span><span class="t">Production observability and on-call</span></button><button class="wi" data-i="2"><span class="n">03</span><span class="t">Simba, a database-operations platform</span></button><button class="wi" data-i="3"><span class="n">04</span><span class="t">RDS to Graviton migration</span></button><button class="wi" data-i="4"><span class="n">+</span><span class="t">7 more at HomeRun</span></button></div>
+  <div class="wk2">
+    <div class="wk2-l">
+      <div class="k">Selected work · four teams</div>
+      <h2>Systems that remove the <i>manual</i> part.</h2>
+      <img src="work.png" alt="Illustration of Kanishk holding a laptop showing a dashboard" class="wman">
     </div>
-    <aside class="wk-r" aria-label="Work detail">
-      <div class="card">
-        <div class="stage"><div class="disc2"></div><img src="work.png" alt="Illustration of Kanishk holding a laptop showing a dashboard" class="c2"></div>
-        <div class="panel detail" id="wd" aria-live="polite"></div>
-      </div>
-    </aside>
+    <div class="wk2-r">
+      <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="card deck" aria-label="Selected work, use arrow keys"><article class="wc" data-pos="0"><div class="m">20+</div><div class="ml">engineers use it</div><h3>North Star, the developer portal</h3><p>One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.</p><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span><span>RBAC</span></div><span class="wn">1 / 5</span></article><article class="wc" data-pos="1"><div class="m">120+</div><div class="ml">alert rules as code</div><h3>Production observability and on-call</h3><p>Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.</p><div class="tags"><span>Grafana</span><span>Prometheus</span><span>Kafka</span><span>Redis</span></div><span class="wn">2 / 5</span></article><article class="wc" data-pos="2"><div class="m">1 hr → 1 click</div><div class="ml">database provisioning</div><h3>Simba, a database-operations platform</h3><p>At Aspora: one guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked production queries.</p><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div><span class="wn">3 / 5</span></article><article class="wc" data-pos="3"><div class="m">$3.2K</div><div class="ml">saved a month</div><h3>RDS to Graviton migration</h3><p>At Aspora: planned and co-executed a production RDS migration to AWS Graviton, cutting about $3,200 a month with no availability loss.</p><div class="tags"><span>AWS</span><span>RDS</span><span>Terraform</span></div><span class="wn">4 / 5</span></article><article class="wc" data-pos="3"><div class="m">7</div><div class="ml">more things at HomeRun</div><h3>More at HomeRun</h3><ul><li>Least-privilege GCP access</li><li>Expose an API in minutes</li><li>Database access and migrations, with approval</li><li>Quick release</li><li>Documents</li><li>Release governance</li><li>Pre-prod environments and tickets</li></ul><span class="wn">5 / 5</span></article></div>
+      <div class="dctl"><button id="dprev" type="button" aria-label="Previous card">←</button><span id="ddots"></span><button id="dnext" type="button" aria-label="Next card">→</button><em>tap the card for the next one</em></div>
+    </div>
   </div>
 </section>
 
@@ -305,6 +327,7 @@ h2 i{font-style:italic}
     <div class="path"></div>
     <i class="stop" style="left:12.5%"></i><i class="stop" style="left:37.5%"></i><i class="stop" style="left:62.5%"></i><i class="stop" style="left:87.5%"></i>
     <div class="bub" id="bub" role="status"><span id="bt"></span><button id="bk" type="button">know more →</button></div>
+    <video class="waver" id="waver" muted loop playsinline preload="auto" aria-hidden="true"><source src="character.webm" type="video/webm"><source src="character.mp4" type="video/mp4"></video>
     <video class="walker" id="walker" muted loop playsinline preload="auto" aria-hidden="true"><source src="walk.webm" type="video/webm"></video>
   </div>
   <div class="rl">
@@ -356,25 +379,25 @@ w.tabIndex=0;w.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="
 const v=document.querySelector(".char");v.addEventListener("click",()=>{v.currentTime=0;v.play();v.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:350})});
 const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 // Path scene: he walks to each role, says hii, waits (longer if you open "know more"), then moves on
-const tl=$("tl"),wk=$("walker"),rc=[...document.querySelectorAll(".rc")],bub=$("bub"),bt=$("bt"),bk=$("bk"),rbox=$("rbox"),scrim=$("scrim"),wctl=$("wctl");
+const tl=$("tl"),wk=$("walker"),wv=$("waver"),rc=[...document.querySelectorAll(".rc")],bub=$("bub"),bt=$("bt"),bk=$("bk"),rbox=$("rbox"),scrim=$("scrim"),wctl=$("wctl");
 if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){wk.innerHTML="";wk.src="walk.mov";wk.load()}
 const ROLES=[{"hi": "hii! DevWings, where it started.", "d": "Feb – Apr 2025 · DevWings", "t": "Python Developer Intern", "l": ["Full-stack work in Python, FastAPI and Docker.", "Debugged backend services for reliability.", "Added unit tests and debugging tooling across a modular codebase."]}, {"hi": "hii! AU Small Finance Bank, my GenAI internship.", "d": "May – Jul 2025 · AU Small Finance Bank", "t": "Generative AI Intern", "l": ["Python automation for compliance reports on cron and Docker: 100% automated, with error handling and logging.", "Shipped a FastAPI and PostgreSQL system that generates mock APIs and infers schemas with an LLM (AU-GPT).", "Validated against Indian banking standards."]}, {"hi": "hii! Aspora, where I became a DevOps engineer.", "d": "Dec 2025 – Sep 2026 · Aspora, GIFT City", "t": "DevOps Engineer", "l": ["Planned and co-executed a production RDS migration to AWS Graviton: about $3,200 a month saved, no availability loss.", "Built Simba, a database-operations platform: provisioning from 1 hour of Terraform to one click, guardrailed prod queries, PII masking.", "Resolved 500+ infra tickets across Amazon MSK, S3, SQS, Lambda and VPC.", "Ran Databricks ETL with config-driven onboarding; maintained Terraform for Debezium and S3 connectors and GitHub CI/CD."]}, {"hi": "hii! HomeRun, building North Star right now.", "d": "Oct 2026 – now · HomeRun, Bangalore", "t": "DevOps Engineer", "l": ["Core features of North Star, the self-serve developer portal used by 20+ engineers: RBAC, GCP access requests, audited database access, public API exposure, Quick Deploy.", "Replaced 12 broad GCP roles with 8 least-privilege ones and revoked 54 excess grants across 30 users.", "Production observability: 14 Grafana dashboards and 120+ alert rules as code, routed by severity to Slack; P0/P1 on-call.", "Branch-protection rulesets and deploy workflows across 8 backend repos; 80 DevOps tickets resolved."]}],STOPS=[12.5,37.5,62.5,87.5],STAND=[17/24,51/24];let wtok=0,boxOpen=false,curStop=-1;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mark=i=>rc.forEach((c,j)=>c.classList.toggle("on",j===i));
 const settle=()=>new Promise(res=>{const f=()=>{if(STAND.some(x=>Math.abs(wk.currentTime-x)<.045)){wk.pause();res()}else requestAnimationFrame(f)};f()});
-function say(i){curStop=i;bub.style.left=STOPS[i]+"%";bt.textContent=ROLES[i].hi;bub.classList.add("show");mark(i)}
+function say(i){curStop=i;wv.style.left=STOPS[i]+"%";wk.classList.add("off");wv.classList.add("on");try{wv.currentTime=0}catch(e){}wv.play().catch(()=>{});bub.style.left=STOPS[i]+"%";bt.textContent=ROLES[i].hi;bub.classList.add("show");mark(i)}
 function hush(){bub.classList.remove("show")}
 function closeBox(){if(rbox.hidden)return;rbox.hidden=scrim.hidden=true;boxOpen=false;bk.focus({preventScroll:true})}
 function openBox(){const r=ROLES[curStop];if(!r)return;$("rbd").textContent=r.d;$("rbt").textContent=r.t;$("rbl").innerHTML=r.l.map(x=>"<li>"+esc(x)+"</li>").join("");rbox.hidden=scrim.hidden=false;boxOpen=true;$("rx").focus()}
 bk.addEventListener("click",openBox);$("rx").addEventListener("click",closeBox);scrim.addEventListener("click",closeBox);
 addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()});
-function resetWalk(){wtok++;closeBox();hush();wk.pause();try{wk.currentTime=STAND[0]}catch(e){}wk.style.transition="none";wk.style.left="2%";mark(-1);curStop=-1;wctl.textContent="skip →";wctl.hidden=false}
-async function legTo(i,tok){hush();wk.style.transition="left 1.7s cubic-bezier(.45,.05,.35,1)";wk.style.left=STOPS[i]+"%";wk.play().catch(()=>{});await sleep(1700);if(tok!==wtok)return false;await settle();if(tok!==wtok)return false;say(i);return true}
+function resetWalk(){wtok++;closeBox();hush();wv.classList.remove("on");wv.pause();wk.classList.remove("off");wk.pause();try{wk.currentTime=STAND[0]}catch(e){}wk.style.transition="none";wk.style.left="2%";mark(-1);curStop=-1;wctl.textContent="skip →";wctl.hidden=false}
+async function legTo(i,tok){hush();wv.classList.remove("on");wv.pause();wk.classList.remove("off");wk.style.transition="left 1.7s cubic-bezier(.45,.05,.35,1)";wk.style.left=STOPS[i]+"%";wk.play().catch(()=>{});await sleep(1700);if(tok!==wtok)return false;await settle();if(tok!==wtok)return false;say(i);return true}
 async function hold(tok){await sleep(3800);while(boxOpen||bub.matches(":hover")){await sleep(300);if(tok!==wtok)return false}return tok===wtok}
 function finished(){wctl.textContent="replay ↻"}
 async function runWalk(){resetWalk();const tok=wtok;await sleep(800);
   for(let i=0;i<STOPS.length;i++){if(!await legTo(i,tok))return;if(i<STOPS.length-1){if(!await hold(tok))return}}finished()}
-async function skipWalk(){wtok++;const tok=wtok;closeBox();hush();wk.style.transition="none";wk.style.left=STOPS[3]+"%";await sleep(60);try{wk.currentTime=STAND[0]}catch(e){}say(3);finished()}
+async function skipWalk(){wtok++;const tok=wtok;closeBox();hush();wk.classList.remove("off");wv.classList.remove("on");wk.style.transition="none";wk.style.left=STOPS[3]+"%";await sleep(60);try{wk.currentTime=STAND[0]}catch(e){}say(3);finished()}
 wctl.addEventListener("click",()=>{if(wctl.textContent.startsWith("replay"))runWalk();else skipWalk()});
 rc.forEach((c,i)=>{c.tabIndex=0;c.setAttribute("role","button");const go=()=>{const tok=++wtok;closeBox();legTo(i,tok).then(ok=>{if(ok)finished()})};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 if(matchMedia("(prefers-reduced-motion:reduce)").matches){wk.style.left=STOPS[3]+"%";bub.style.transition="none";say(3);wctl.hidden=true}else resetWalk();
@@ -387,7 +410,7 @@ slide(0);$("pnext").onclick=$("pnx2").onclick=()=>slide(1);$("pprev").onclick=()
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const hero=document.querySelector(".hero");
 if(!calm){
-  const rvs=[...document.querySelectorAll(".s .k,.s h2,.s .stats,.s .wl,.s .card,.s .screen,.s .proj,.s .tl,.s .rl,.foot .k,.foot .stack,.foot a.big,.foot p")];
+  const rvs=[...document.querySelectorAll(".s .k,.s h2,.s .stats,.s .wk2-l>img,.s .deck,.s .dctl,.s .screen,.s .proj,.s .tl,.s .rl,.foot .k,.foot .stack,.foot a.big,.foot p")];
   rvs.forEach(e=>{const sib=[...e.parentNode.children].indexOf(e);e.style.setProperty("--d",Math.min(sib,5)*.09+"s");e.classList.add("rv")});
   // each scene waits, then plays once when it fills the screen; it resets when you leave
   const so=new IntersectionObserver(es=>es.forEach(x=>{const sc=x.target;
@@ -422,29 +445,16 @@ const _go=go;go=i=>{sfx.tick();_go(i)};
 $("mid").addEventListener("click",()=>sfx.press());
 v.addEventListener("click",()=>sfx.pop());
 const _slide=slide;slide=d=>{if(d)sfx.chunk();_slide(d)};
-// Work scene: pick an item, the card shows its detail
-const WI=[{"n": "01", "t": "North Star, the developer portal", "p": "One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.", "g": ["Go", "Cloud Run", "GCP IAM", "RBAC"]}, {"n": "02", "t": "Production observability and on-call", "p": "Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.", "g": ["Grafana", "Prometheus", "Kafka", "Redis"]}, {"n": "03", "t": "Simba, a database-operations platform", "p": "At Aspora: one guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked production queries.", "g": ["Terraform", "AWS RDS", "PostgreSQL"]}, {"n": "04", "t": "RDS to Graviton migration", "p": "At Aspora: planned and co-executed a production RDS migration to AWS Graviton, cutting about $3,200 a month with no availability loss.", "g": ["AWS", "RDS", "Terraform"]}, {"n": "+", "t": "7 more at HomeRun", "p": "", "g": [], "more": ["Least-privilege GCP access", "Expose an API in minutes", "Database access and migrations, with approval", "Quick release", "Documents", "Release governance", "Pre-prod environments and tickets"]}];const wd=$("wd");
-const showW=i=>{const it=WI[i];document.querySelectorAll(".wi").forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)});
-  wd.innerHTML="<small>"+(it.more?"More at HomeRun":"Selected work")+"</small><h3>"+esc(it.t)+"</h3>"+(it.more?"<ul>"+it.more.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":"<p>"+it.p+"</p><div class=\"tags\">"+it.g.map(x=>"<span>"+esc(x)+"</span>").join("")+"</div>")};
-document.querySelectorAll(".wi").forEach((b,i)=>b.addEventListener("click",()=>{showW(i);if(typeof sfx!=="undefined")sfx.tick()}));showW(0);
-// page-by-page scrolling: one gesture = one scene (mouse and trackpad); touch keeps native scrolling
-const scenes=[...document.querySelectorAll(".hero,.s,.foot")];let until=0,lastEv=0;
-const curScene=()=>{let best=-1,bi=0;scenes.forEach((x,i)=>{const r=x.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));if(vis>best){best=vis;bi=i}});return bi};
-const pageTo=i=>{i=Math.max(0,Math.min(scenes.length-1,i));until=performance.now()+850;scenes[i].scrollIntoView({behavior:calm?"auto":"smooth"})};
-let wAcc=0,wLast=0,wLocked=false,wUntil=0,wTimer;
-addEventListener("wheel",e=>{if(!matchMedia("(pointer:fine)").matches||e.ctrlKey||!rbox.hidden)return;
-  const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(!dy)return;
-  const ci=curScene(),r=scenes[ci].getBoundingClientRect();
-  if((dy>0&&r.bottom>innerHeight+8)||(dy<0&&r.top<-8))return;            // a scene taller than the window scrolls normally first
-  e.preventDefault();const now=performance.now();
-  if(wLocked){clearTimeout(wTimer);wTimer=setTimeout(()=>{wLocked=false},Math.max(180,wUntil-now));return}   // swallow momentum until it dies down
-  if(now-wLast>220)wAcc=0;wLast=now;wAcc+=dy;
-  if(Math.abs(wAcc)>=40){pageTo(ci+Math.sign(wAcc));wAcc=0;wLocked=true;wUntil=now+700;wTimer=setTimeout(()=>{wLocked=false},900)}},{passive:false});
-addEventListener("keydown",e=>{if(!rbox.hidden||e.target.closest?.("input,textarea,button,a,summary,.wheel,details"))return;
-  const k=e.key,ci=curScene();
-  if(k==="ArrowDown"||k==="PageDown"||k===" "){e.preventDefault();pageTo(ci+1)}
-  else if(k==="ArrowUp"||k==="PageUp"){e.preventDefault();pageTo(ci-1)}
-  else if(k==="Home"){e.preventDefault();pageTo(0)}else if(k==="End"){e.preventDefault();pageTo(scenes.length-1)}});
+// Work scene: a deck of cards, the top one slides away to the back
+const cards=[...document.querySelectorAll(".wc")],dd=$("ddots");let dc=0,dbusy=false;
+dd.innerHTML=cards.map(()=>"<i></i>").join("");
+const place=()=>{cards.forEach((c,j)=>{const p=(j-dc+cards.length)%cards.length;c.dataset.pos=Math.min(p,3);c.setAttribute("aria-hidden",p!==0)});[...dd.children].forEach((x,j)=>x.classList.toggle("on",j===dc))};
+const dnext=()=>{if(dbusy)return;dbusy=true;if(typeof sfx!=="undefined")sfx.press();const top=cards[dc];top.classList.add("out");
+  setTimeout(()=>{top.style.transition="none";top.classList.remove("out");dc=(dc+1)%cards.length;place();void top.offsetWidth;top.style.transition="";dbusy=false},calm?0:430)};
+const dprev=()=>{if(dbusy)return;dc=(dc-1+cards.length)%cards.length;place();if(typeof sfx!=="undefined")sfx.tick()};
+$("dnext").onclick=dnext;$("dprev").onclick=dprev;$("deck").addEventListener("click",dnext);
+$("deck").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();dnext()}else if(e.key==="ArrowLeft"){e.preventDefault();dprev()}});
+place();
 </script>
 </body>
 </html>
