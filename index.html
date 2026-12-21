@@ -121,7 +121,7 @@ h2 i{font-style:italic}
  .disc{top:58%}
  .intro{left:var(--pad);right:var(--pad);top:84px;transform:none;max-width:none}
  .intro b{font-size:34px}
- .pod{width:112px;padding:8px 8px 10px}.pod .scr{height:44px}.pod .scr strong{font-size:16px}.wheel{width:84px;height:84px;margin-top:8px}.wheel button{inset:26px}.wheel i{font-size:6px}.tip{display:none}
+ .foot{padding-bottom:130px}.pod{width:132px;padding:8px 8px 8px;border-radius:16px}.pod .scr{height:46px;cursor:pointer}.pod .scr strong{font-size:17px;margin-top:2px}.pod .scr::after{content:"tap";position:absolute;right:14px;top:14px;font:500 11px var(--hand);color:var(--mute)}.pod .scr{position:relative}.wheel{display:none;width:100px;height:100px;margin-top:10px}.pod.open .wheel{display:block}.wheel button{inset:31px}.wheel i{font-size:7px}.tip{display:none}.nav{background:var(--bg);mix-blend-mode:normal;padding-top:14px;padding-bottom:14px}.hero{padding-top:56px}.disc{top:56%}
  .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.pj{grid-template-columns:1fr;gap:24px}.beam{display:none}.screen{padding:28px 22px 70px}.pc{left:22px;right:22px}.rl{grid-template-columns:1fr}.rc{opacity:1}.walker{height:130px}.tl{height:170px}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:280px}.c2{height:250px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walker.go,.sl.on{animation:none}}
@@ -214,6 +214,7 @@ const go=i=>{i=Math.max(0,Math.min(S.length-1,i));set(i);$(S[i][1]).scrollIntoVi
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)set(S.findIndex(s=>s[1]===x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 S.forEach(s=>io.observe($(s[1])));
 // click wheel: drag in a circle = step through sections; a tap on a label = that button
+document.querySelector(".pod .scr").addEventListener("click",()=>{if(matchMedia("(max-width:760px)").matches)document.querySelector(".pod").classList.toggle("open")});
 const w=$("wheel");let last=null,acc=0,moved=0;
 const ang=e=>{const r=w.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
 w.addEventListener("pointerdown",e=>{if(e.target.id==="mid")return;w.setPointerCapture(e.pointerId);last=ang(e);acc=0;moved=0});
