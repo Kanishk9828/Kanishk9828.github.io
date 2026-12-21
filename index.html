@@ -206,7 +206,7 @@ html{scroll-snap-type:y mandatory}
 .fit{width:100%}
 .foot .fit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
 .s{padding-top:clamp(20px,4vh,64px);padding-bottom:clamp(20px,4vh,64px)}
-@media(pointer:fine){html{scroll-snap-type:none}.hero,.s,.foot{scroll-snap-align:none;scroll-snap-stop:normal}}
+@media(hover:hover){html{scroll-snap-type:none}.hero,.s,.foot{scroll-snap-align:none;scroll-snap-stop:normal}}
 /* work deck */
 .wk2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center;width:100%}
 .wk2-l{display:flex;flex-direction:column;align-items:flex-start}
@@ -250,6 +250,37 @@ a{text-decoration-color:currentColor}
 .wc .m{color:var(--accent)}
 .wctl:hover,.dctl button:hover{color:var(--accent)}
 :focus-visible{outline-color:var(--accent)!important}
+/* work: laptop launches the deck */
+.wk2{height:min(78vh,660px);align-items:stretch}
+.wk2-l{justify-content:space-between;height:100%}
+.wk2-l h2{max-width:13ch}
+.wman-w{position:relative;align-self:center;display:flex}
+.wman{height:min(56vh,480px);margin:0;align-self:auto}
+.lap{all:unset;cursor:pointer;position:absolute;left:24%;top:28%;width:54%;height:16%;border-radius:10px}
+.lap:focus-visible{outline:2px solid var(--accent)}
+.lap .ring{position:absolute;inset:-6px;border:2px solid var(--accent);border-radius:14px;opacity:0;animation:ping 2.2s ease-out infinite}
+.lap[aria-expanded=true] .ring{display:none}
+@keyframes ping{0%{opacity:.8;transform:scale(.94)}100%{opacity:0;transform:scale(1.12)}}
+.lhint{position:absolute;left:calc(100% + 6px);top:22%;width:max-content;font:500 22px/1 var(--hand);color:var(--accent);transform:rotate(-4deg);pointer-events:none;transition:opacity .3s}
+.lhint::before{content:"←  "}
+.wk2-r{justify-content:center;padding:0 16px}
+.deck{--sx:-300px;--sy:0px}
+.deck:not(.open) .wc[data-pos]{transform:translate(var(--sx),var(--sy)) scale(.1) rotate(-14deg);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.6,0,.8,.3),opacity .3s .1s}
+.deck.open .wc[data-pos="0"]{transition-delay:.28s}.deck.open .wc[data-pos="1"]{transition-delay:.16s}.deck.open .wc[data-pos="2"]{transition-delay:.06s}
+.deck:not(.open)~.dctl{opacity:0;pointer-events:none}.dctl{transition:opacity .35s .5s}
+.lap[aria-expanded=true]~.lhint{opacity:0}
+@media(max-width:760px){.wk2{height:auto}.wk2-l{height:auto;gap:12px;align-items:center}.wman{height:34vh}.lhint{left:auto;right:0;top:-18px}.wk2-r{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){.lap .ring{animation:none}}
+/* work: composition v2 */
+.wk2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,5vw,72px);row-gap:clamp(8px,2vh,24px);height:min(80vh,680px);align-items:stretch}
+.wk2-l{display:contents}
+.wh{grid-column:1/-1;grid-row:1}
+.wh h2{max-width:none;margin:0}
+.wman-w{grid-column:1;grid-row:2;align-self:end;justify-self:center}
+.wman{height:min(58vh,500px)}
+.wk2-r{grid-column:2;grid-row:2;align-self:center}
+@media(min-width:1100px){.wk2-r{padding-right:110px}}
+@media(max-width:760px){.wk2{display:flex;flex-direction:column;height:auto;gap:12px;align-items:center;text-align:center}.wh,.wman-w,.wk2-r{grid-column:auto;grid-row:auto}.wman{height:34vh}}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -307,13 +338,16 @@ h2 i{font-style:italic}
 <section class="s" id="work">
   <div class="wk2">
     <div class="wk2-l">
-      <div class="k">Selected work · four teams</div>
-      <h2>Systems that remove the <i>manual</i> part.</h2>
-      <img src="work.png" alt="Illustration of Kanishk holding a laptop showing a dashboard" class="wman">
+      <div class="wh"><div class="k">Selected work · four teams</div><h2>Systems that remove the <i>manual</i> part.</h2></div>
+      <div class="wman-w">
+        <img src="work.png" alt="Illustration of Kanishk holding a laptop showing a dashboard" class="wman">
+        <button class="lap" id="lap" type="button" aria-expanded="false" aria-controls="deck" aria-label="Laptop: show the selected work"><span class="ring"></span></button>
+        <div class="lhint" id="lhint" aria-hidden="true">click the laptop</div>
+      </div>
     </div>
     <div class="wk2-r">
       <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="card deck" aria-label="Selected work, use arrow keys"><article class="wc" data-pos="0"><div class="m">20+</div><div class="ml">engineers use it</div><h3>North Star, the developer portal</h3><p>One place for the requests that used to land in DevOps: RBAC, GCP access requests, audited database access, and DevOps tickets with comments and Slack notifications.</p><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span><span>RBAC</span></div><span class="wn">1 / 5</span></article><article class="wc" data-pos="1"><div class="m">120+</div><div class="ml">alert rules as code</div><h3>Production observability and on-call</h3><p>Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters: 14 dashboards and 120+ alert rules as code, routed by severity to Slack, with P0/P1 on-call and L1–L3 escalation.</p><div class="tags"><span>Grafana</span><span>Prometheus</span><span>Kafka</span><span>Redis</span></div><span class="wn">2 / 5</span></article><article class="wc" data-pos="2"><div class="m">1 hr → 1 click</div><div class="ml">database provisioning</div><h3>Simba, a database-operations platform</h3><p>At Aspora: one guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked production queries.</p><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div><span class="wn">3 / 5</span></article><article class="wc" data-pos="3"><div class="m">$3.2K</div><div class="ml">saved a month</div><h3>RDS to Graviton migration</h3><p>At Aspora: planned and co-executed a production RDS migration to AWS Graviton, cutting about $3,200 a month with no availability loss.</p><div class="tags"><span>AWS</span><span>RDS</span><span>Terraform</span></div><span class="wn">4 / 5</span></article><article class="wc" data-pos="3"><div class="m">7</div><div class="ml">more things at HomeRun</div><h3>More at HomeRun</h3><ul><li>Least-privilege GCP access</li><li>Expose an API in minutes</li><li>Database access and migrations, with approval</li><li>Quick release</li><li>Documents</li><li>Release governance</li><li>Pre-prod environments and tickets</li></ul><span class="wn">5 / 5</span></article></div>
-      <div class="dctl"><button id="dprev" type="button" aria-label="Previous card">←</button><span id="ddots"></span><button id="dnext" type="button" aria-label="Next card">→</button><em>tap the card for the next one</em></div>
+      <div class="dctl"><button id="dprev" type="button" aria-label="Previous card">←</button><span id="ddots"></span><button id="dnext" type="button" aria-label="Next card">→</button><em>tap a card for the next one</em></div>
     </div>
   </div>
 </section>
@@ -427,8 +461,8 @@ if(!calm){
   rvs.forEach(e=>{const sib=[...e.parentNode.children].indexOf(e);e.style.setProperty("--d",Math.min(sib,5)*.09+"s");e.classList.add("rv")});
   // each scene waits, then plays once when it fills the screen; it resets when you leave
   const so=new IntersectionObserver(es=>es.forEach(x=>{const sc=x.target;
-    if(x.intersectionRatio>=.25){if(!sc.classList.contains("act")){sc.classList.add("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));sc.querySelectorAll("b[data-to]").forEach(countUp);if(sc.id==="roles")runWalk()}}
-    else if(x.intersectionRatio===0&&sc.classList.contains("act")){sc.classList.remove("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.remove("in"));if(sc.id==="roles")resetWalk()}}),{threshold:[0,.25]});
+    if(x.intersectionRatio>=.25){if(!sc.classList.contains("act")){sc.classList.add("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));sc.querySelectorAll("b[data-to]").forEach(countUp);if(sc.id==="roles")runWalk();if(sc.id==="work")workEnter()}}
+    else if(x.intersectionRatio===0&&sc.classList.contains("act")){sc.classList.remove("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.remove("in"));if(sc.id==="roles")resetWalk();if(sc.id==="work")workLeave()}}),{threshold:[0,.25]});
   document.querySelectorAll(".s,.foot").forEach(e=>so.observe(e));
   addEventListener("scroll",()=>hero.style.setProperty("--sy",Math.min(scrollY,innerHeight)),{passive:true});
 }
@@ -468,19 +502,35 @@ const dprev=()=>{if(dbusy)return;dc=(dc-1+cards.length)%cards.length;place();if(
 $("dnext").onclick=dnext;$("dprev").onclick=dprev;$("deck").addEventListener("click",dnext);
 $("deck").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();dnext()}else if(e.key==="ArrowLeft"){e.preventDefault();dprev()}});
 place();
+// the laptop launches the cards: they fly out of its screen, and back in when closed
+const lap=$("lap"),deck=$("deck");let deckAuto;
+function aim(){const l=lap.getBoundingClientRect(),d=deck.getBoundingClientRect(),z=parseFloat(deck.closest(".fit")?.style.zoom)||1;
+  deck.style.setProperty("--sx",((l.left+l.width/2)-(d.left+d.width/2))/z+"px");deck.style.setProperty("--sy",((l.top+l.height/2)-(d.top+d.height/2))/z+"px")}
+function setDeck(on){clearTimeout(deckAuto);aim();deck.classList.toggle("open",on);lap.setAttribute("aria-expanded",on);if(typeof sfx!=="undefined")on?sfx.pop():sfx.tick()}
+lap.addEventListener("click",()=>setDeck(!deck.classList.contains("open")));
+function workEnter(){deckAuto=setTimeout(()=>setDeck(true),calm?0:2000)}
+function workLeave(){clearTimeout(deckAuto);deck.classList.remove("open");lap.setAttribute("aria-expanded","false")}
+addEventListener("resize",aim);aim();if(calm)setDeck(true);
 // page-by-page scrolling: one gesture = one scene (mouse and trackpad); touch keeps native scrolling
 const scenes=[...document.querySelectorAll(".hero,.s,.foot")];
 const curScene=()=>{let best=-1,bi=0;scenes.forEach((x,i)=>{const r=x.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));if(vis>best){best=vis;bi=i}});return bi};
 const pageTo=i=>{i=Math.max(0,Math.min(scenes.length-1,i));scenes[i].scrollIntoView({behavior:calm?"auto":"smooth"})};
-let wAcc=0,wLast=0,wLocked=false,wUntil=0,wTimer;
-addEventListener("wheel",e=>{if(!matchMedia("(pointer:fine)").matches||e.ctrlKey||!rbox.hidden)return;
+let wAcc=0,wLast=0,wPrev=0,wAnim=0,wLocked=false,wUntil=0,wTimer,wMag=0;
+addEventListener("wheel",e=>{if(e.ctrlKey||!rbox.hidden)return;
   const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(!dy)return;
   const ci=curScene(),r=scenes[ci].getBoundingClientRect();
-  if((dy>0&&r.bottom>innerHeight+8)||(dy<0&&r.top<-8))return;            // a scene taller than the window scrolls normally first
-  e.preventDefault();const now=performance.now();
-  if(wLocked){clearTimeout(wTimer);wTimer=setTimeout(()=>{wLocked=false},Math.max(180,wUntil-now));return}   // swallow momentum until it dies down
-  if(now-wLast>220)wAcc=0;wLast=now;wAcc+=dy;
-  if(Math.abs(wAcc)>=40){pageTo(ci+Math.sign(wAcc));wAcc=0;wLocked=true;wUntil=now+700;wTimer=setTimeout(()=>{wLocked=false},900)}},{passive:false});
+  const now=performance.now(),mag=Math.abs(dy),gap=now-wPrev;wPrev=now;
+  const tall=r.height>innerHeight+40;                                     // only a scene that is really taller than the window scrolls normally
+  if(now>wAnim&&tall&&((dy>0&&r.bottom>innerHeight+8)||(dy<0&&r.top<-8)))return;
+  e.preventDefault();
+  if(wLocked){
+    // momentum arrives as a steady stream; a new gesture starts after a pause (or a clearly harder flick)
+    const fresh=now>wUntil&&(gap>90||(mag>=60&&mag>wMag*2.5));
+    wMag=mag;
+    if(!fresh){clearTimeout(wTimer);wTimer=setTimeout(()=>{wLocked=false},180);return}
+    wLocked=false;wAcc=0}
+  wAcc=wAcc*Math.exp(-(now-wLast)/900)+dy;wLast=now;                      // leaky count: slow, light scrolling still adds up
+  if(Math.abs(wAcc)>=8){pageTo(ci+Math.sign(wAcc));wAnim=now+750;wAcc=0;wLocked=true;wMag=mag;wUntil=now+450;wTimer=setTimeout(()=>{wLocked=false},700)}},{passive:false});
 addEventListener("keydown",e=>{if(!rbox.hidden||e.target.closest?.("input,textarea,button,a,summary,.wheel,details,.deck"))return;
   const k=e.key,ci=curScene();
   if(k==="ArrowDown"||k==="PageDown"||k===" "){e.preventDefault();pageTo(ci+1)}
