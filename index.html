@@ -201,12 +201,12 @@ html{scroll-snap-type:y mandatory}
 .rbox h3{font:400 32px/1.1 var(--serif);margin:6px 0 14px}
 .rbox ul{margin:0 0 0 18px;color:var(--mute);font-size:15px}.rbox li{margin-bottom:7px}
 .rx{all:unset;cursor:pointer;position:absolute;right:18px;top:12px;font-size:28px;line-height:1;color:var(--mute)}.rx:hover{color:var(--ink)}.rx:focus-visible{outline:2px solid var(--ink)}
-@media(pointer:fine){html{scroll-snap-type:none}.hero,.s,.foot{scroll-snap-align:none;scroll-snap-stop:normal}}
 @media(max-width:760px){.tl{height:300px}.bub{bottom:210px}.wctl{top:20px}}
 @media(prefers-reduced-motion:reduce){.bub,.rbox{transition:none;animation:none}}
 .fit{width:100%}
 .foot .fit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
 .s{padding-top:clamp(20px,4vh,64px);padding-bottom:clamp(20px,4vh,64px)}
+@media(pointer:fine){html{scroll-snap-type:none}.hero,.s,.foot{scroll-snap-align:none;scroll-snap-stop:normal}}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -431,11 +431,15 @@ document.querySelectorAll(".wi").forEach((b,i)=>b.addEventListener("click",()=>{
 const scenes=[...document.querySelectorAll(".hero,.s,.foot")];let until=0,lastEv=0;
 const curScene=()=>{let best=-1,bi=0;scenes.forEach((x,i)=>{const r=x.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));if(vis>best){best=vis;bi=i}});return bi};
 const pageTo=i=>{i=Math.max(0,Math.min(scenes.length-1,i));until=performance.now()+850;scenes[i].scrollIntoView({behavior:calm?"auto":"smooth"})};
+let wAcc=0,wLast=0,wLocked=false,wUntil=0,wTimer;
 addEventListener("wheel",e=>{if(!matchMedia("(pointer:fine)").matches||e.ctrlKey||!rbox.hidden)return;
-  const dir=Math.sign(e.deltaY);if(!dir)return;const ci=curScene(),r=scenes[ci].getBoundingClientRect();
-  if((dir>0&&r.bottom>innerHeight+8)||(dir<0&&r.top<-8))return;          // a scene taller than the window scrolls normally first
-  e.preventDefault();const now=performance.now(),gap=now-lastEv;lastEv=now;
-  if(now<until||gap<100||Math.abs(e.deltaY)<6)return;pageTo(ci+dir)},{passive:false});
+  const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(!dy)return;
+  const ci=curScene(),r=scenes[ci].getBoundingClientRect();
+  if((dy>0&&r.bottom>innerHeight+8)||(dy<0&&r.top<-8))return;            // a scene taller than the window scrolls normally first
+  e.preventDefault();const now=performance.now();
+  if(wLocked){clearTimeout(wTimer);wTimer=setTimeout(()=>{wLocked=false},Math.max(180,wUntil-now));return}   // swallow momentum until it dies down
+  if(now-wLast>220)wAcc=0;wLast=now;wAcc+=dy;
+  if(Math.abs(wAcc)>=40){pageTo(ci+Math.sign(wAcc));wAcc=0;wLocked=true;wUntil=now+700;wTimer=setTimeout(()=>{wLocked=false},900)}},{passive:false});
 addEventListener("keydown",e=>{if(!rbox.hidden||e.target.closest?.("input,textarea,button,a,summary,.wheel,details"))return;
   const k=e.key,ci=curScene();
   if(k==="ArrowDown"||k==="PageDown"||k===" "){e.preventDefault();pageTo(ci+1)}
