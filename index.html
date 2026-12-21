@@ -71,6 +71,26 @@ a{color:inherit}
 .rc .d{font-size:12px;color:var(--mute);margin-bottom:8px}
 .rc h3{font:400 22px/1.2 var(--serif);margin-bottom:6px}.rc p{font-size:14px;color:var(--mute)}
 .rc a{color:var(--ink)}
+.pj{position:relative;display:grid;grid-template-columns:230px minmax(0,1fr);gap:70px;align-items:center;margin-bottom:56px}
+.proj{display:grid;place-items:center}
+.pbody{all:unset;cursor:pointer;position:relative;width:210px;height:128px;background:#E4DFD5;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 30px -20px rgba(0,0,0,.45)}
+.pbody:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pbody .lens{position:absolute;right:-14px;top:34px;width:58px;height:58px;border-radius:50%;background:#2A2825;border:6px solid #CFC9BD}
+.pbody .vent{position:absolute;left:22px;top:30px;width:70px;height:46px;background:repeating-linear-gradient(#C9C3B7 0 3px,transparent 3px 10px);border-radius:6px}
+.pbody em{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:500 17px var(--hand);color:var(--mute)}
+.beam{position:absolute;left:210px;width:150px;top:50%;height:300px;transform:translateY(-50%);background:linear-gradient(90deg,rgba(255,252,240,.9),rgba(255,252,240,0));clip-path:polygon(0 42%,100% 0,100% 100%,0 58%);pointer-events:none}
+.screen{position:relative;background:#FBF9F3;border:1px solid var(--line);border-radius:12px;min-height:340px;padding:36px 40px 70px;box-shadow:0 24px 44px -30px rgba(0,0,0,.4)}
+.sl{display:none}.sl.on{display:block;animation:flick .5s}
+@keyframes flick{0%{opacity:0}18%{opacity:.7}30%{opacity:.25}55%{opacity:1}100%{opacity:1}}
+.sl h3{font:400 clamp(30px,3.6vw,46px)/1.05 var(--serif);margin-bottom:12px}
+.sl p{color:var(--mute);max-width:52ch}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:22px 0 4px;font-size:13px}
+.chain span{border:1px solid var(--ink);border-radius:8px;padding:4px 10px}.chain i{font-style:normal;color:var(--mute)}
+.lk{display:flex;gap:22px;margin-top:18px;font-weight:500}.lk a{text-underline-offset:4px}
+.pc{position:absolute;left:40px;right:40px;bottom:22px;display:flex;align-items:center;gap:14px}
+.pc button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.pc button:hover{background:#fff}.pc button:focus-visible{outline:2px solid var(--ink)}
+#pdots{display:flex;gap:6px;margin-right:auto}#pdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#pdots i.on{background:var(--ink)}
 /* sections */
 section.s{padding:clamp(72px,11vw,140px) var(--pad);max-width:1180px;margin:auto}
 .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
@@ -102,9 +122,9 @@ h2 i{font-style:italic}
  .intro{left:var(--pad);right:var(--pad);top:84px;transform:none;max-width:none}
  .intro b{font-size:34px}
  .pod{width:112px;padding:8px 8px 10px}.pod .scr{height:44px}.pod .scr strong{font-size:16px}.wheel{width:84px;height:84px;margin-top:8px}.wheel button{inset:26px}.wheel i{font-size:6px}.tip{display:none}
- .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.rl{grid-template-columns:1fr}.rc{opacity:1}.walker{height:130px}.tl{height:170px}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:280px}.c2{height:250px}
+ .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.pj{grid-template-columns:1fr;gap:24px}.beam{display:none}.screen{padding:28px 22px 70px}.pc{left:22px;right:22px}.rl{grid-template-columns:1fr}.rc{opacity:1}.walker{height:130px}.tl{height:170px}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:280px}.c2{height:250px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walker.go{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walker.go,.sl.on{animation:none}}
 </style>
 </head>
 <body>
@@ -164,12 +184,20 @@ h2 i{font-style:italic}
 </section>
 
 <section class="s" id="projects">
-  <div class="k">Side projects</div>
-  <h2>Things I build <i>for fun</i>.</h2>
-  <div class="row"><div class="n">A</div><div><h3><a href="case-mockverse.html">MockVerse</a></h3><p>An LLM-powered mock API server with schema inference, an AI API designer and team-based RBAC.</p><div class="tags"><span>FastAPI</span><span>React</span><span>PostgreSQL</span></div></div></div>
-  <div class="row"><div class="n">B</div><div><h3><a href="case-disease-prediction.html">Disease Prediction System</a></h3><p>Six microservices predicting conditions from symptoms, wired over Kafka with JWT auth and a chatbot.</p><div class="tags"><span>Keras</span><span>Kafka</span><span>Docker</span></div></div></div>
+  <div class="k">Selected builds</div>
+  <h2>Things I've <i>built</i>.</h2>
+  <div class="pj">
+    <div class="proj">
+      <button class="pbody" id="pnext" aria-label="Next slide"><span class="lens"></span><span class="vent"></span><em>click for next slide</em></button>
+    </div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="screen" id="screen" aria-live="polite"><article class="sl on" aria-hidden="false"><div class="k">Flagship · HomeRun</div><h3>North Star</h3><p>A self-serve developer portal that turns ad-hoc DevOps requests into approval-based workflows for 20+ engineers.</p><div class="chain"><span>Request</span><i>→</i><span>Approve</span><i>→</i><span>Grant / deploy</span><i>→</i><span>Audit</span></div><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span></div><div class="lk"><a href="#work">See the work →</a></div></article><article class="sl" aria-hidden="true"><div class="k">Internal platform · Aspora</div><h3>Simba</h3><p>One guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked prod queries.</p><div class="chain"><span>Request</span><i>→</i><span>Scoped user</span><i>→</i><span>Migrate</span><i>→</i><span>Masked query</span></div><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div><div class="lk"><a href="#roles">See the role →</a></div></article><article class="sl" aria-hidden="true"><div class="k">Developer tooling · side project</div><h3>MockVerse</h3><p>An LLM-powered mock API server. Describe an endpoint with a JSON schema and get realistic generated data, plus schema inference and team RBAC.</p><div class="chain"><span>React</span><i>→</i><span>FastAPI</span><i>→</i><span>LLM</span><i>→</i><span>PostgreSQL</span></div><div class="tags"><span>FastAPI</span><span>React</span><span>LLM</span><span>RBAC</span></div><div class="lk"><a href="case-mockverse.html">Case study →</a><a href="https://github.com/Kanishk9828/Mock-API-Server">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Healthcare ML · side project</div><h3>Disease Prediction</h3><p>Six FastAPI microservices that predict conditions from symptoms with a Keras model, joined by a Kafka pipeline with JWT auth and a chatbot.</p><div class="chain"><span>React</span><i>→</i><span>Prediction</span><i>→</i><span>Kafka</span><i>→</i><span>Drug rec.</span></div><div class="tags"><span>Keras</span><span>Kafka</span><span>Docker</span></div><div class="lk"><a href="case-disease-prediction.html">Case study →</a><a href="https://github.com/Kanishk9828/Disease_Prediction">GitHub ↗</a></div></article>
+      <div class="pc"><button id="pprev" aria-label="Previous slide">←</button><span id="pdots"></span><button id="pnx2" aria-label="Next slide">→</button></div>
+    </div>
+  </div>
   <div class="k" style="margin-top:56px">Stack</div>
   <div class="stack"><span>GCP</span><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Python</span><span>Databricks</span></div>
+
 </section>
 </main>
 
@@ -205,6 +233,11 @@ const walk=()=>{const r=$("roles").getBoundingClientRect(),h=innerHeight;
   rc.forEach((c,i)=>c.classList.toggle("on",Math.abs(x-(12.5+i*25))<12.5));
   wk.classList.add("go");clearTimeout(to);to=setTimeout(()=>wk.classList.remove("go"),160)};
 addEventListener("scroll",walk,{passive:true});addEventListener("resize",walk);walk();wk.classList.remove("go");
+// projector slides
+const sl=[...document.querySelectorAll(".sl")],dots=$("pdots");let si=0;
+dots.innerHTML=sl.map(()=>"<i></i>").join("");
+const slide=d=>{si=(si+d+sl.length)%sl.length;sl.forEach((x,i)=>{x.classList.toggle("on",i===si);x.setAttribute("aria-hidden",i!==si)});[...dots.children].forEach((x,i)=>x.classList.toggle("on",i===si))};
+slide(0);$("pnext").onclick=$("pnx2").onclick=()=>slide(1);$("pprev").onclick=()=>slide(-1);
 </script>
 </body>
 </html>
