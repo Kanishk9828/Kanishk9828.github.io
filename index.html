@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&family=Special+Elite&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F2ECE2;--ink:#2F2729;--mute:#6E6366;--line:#E1D5D0;--disc:#EBCFD1;--serif:"Instrument Serif",Georgia,serif;--hand:"Caveat",cursive;--sans:"Hanken Grotesk",system-ui,sans-serif;--pad:clamp(20px,5vw,64px);--accent:#5B3FA0}
 *{box-sizing:border-box;margin:0}
@@ -326,6 +326,22 @@ h2 i{font-style:italic}
  .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.pj{grid-template-columns:1fr;gap:24px}.beam{display:none}.screen{padding:28px 22px 70px}.pc{left:22px;right:22px}.rl{grid-template-columns:1fr}.rc{opacity:1}.walker{height:150px}.tl{height:170px}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:330px}.c2{height:300px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.walker.go,.sl.on{animation:none}}
+
+/* retro slide night + idle motion */
+.screen{background:radial-gradient(ellipse at 20% 30%,#FFF7E3,#F3E6C8 85%);border:0;border-radius:4px;border-top:14px solid #2F2729;box-shadow:0 26px 40px -26px rgba(47,39,41,.55),inset 0 0 70px rgba(176,120,40,.18);font-family:"Special Elite",ui-monospace,monospace}
+.screen::before{content:"";position:absolute;left:50%;top:-22px;width:46px;height:8px;margin-left:-23px;border-radius:4px;background:#1c1618}
+.sl .k{font-family:"Special Elite",monospace;color:#8A5A1E;letter-spacing:.02em}
+.sl p,.chain,.lk{font-family:"Special Elite",monospace}
+.sl h3{font-family:var(--serif)}
+.screen .sn{position:absolute;right:22px;top:14px;font:12px "Special Elite",monospace;color:#8A5A1E;border:1px solid #8A5A1E;border-radius:3px;padding:2px 8px;transform:rotate(2deg)}
+.beam{background:linear-gradient(90deg,rgba(255,236,190,.95),rgba(255,236,190,0))}
+.wfig{transform-origin:50% 90%;animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-4px) scale(1.008)}}
+.lap{left:30.2%;top:56.7%;width:39.4%;height:20%;border-radius:3px}
+.lap::after{content:"click me";position:absolute;inset:0;display:grid;place-items:center;font:500 clamp(18px,2.2vw,26px) var(--hand);color:var(--accent);background:#FBF6EE;transition:opacity .3s}
+.lap[aria-expanded=true]::after{opacity:0}
+#projects h2{max-width:none}.wfig{height:min(66vh,560px)!important}
+.homefig{transform-style:preserve-3d;will-change:transform}
 </style>
 </head>
 <body>
@@ -353,7 +369,7 @@ h2 i{font-style:italic}
     <div class="wk2-l">
       <div class="wh"><div class="k">Selected work · four teams</div><h2>Systems that remove the <i>manual</i> part.</h2></div>
       <div class="wman-w">
-        <img src="work.png" alt="Illustration of Kanishk holding a laptop showing a dashboard" class="wman">
+        <img src="home.png" alt="Kanishk holding a laptop; click the screen to see his selected work" class="wman wfig">
         <button class="lap" id="lap" type="button" aria-expanded="false" aria-controls="deck" aria-label="Laptop: show the selected work"><span class="ring"></span></button>
         <div class="lhint" id="lhint" aria-hidden="true">click the laptop</div>
       </div>
@@ -366,14 +382,14 @@ h2 i{font-style:italic}
 </section>
 
 <section class="s" id="projects">
-  <div class="k">Selected builds</div>
-  <h2>Things I've <i>built</i>.</h2>
+  <div class="k">Slide night · side projects</div>
+  <h2>Four builds, one <i>slide</i> at a time.</h2>
   <div class="pj">
     <div class="proj">
       <button class="pbody" id="pnext" aria-label="Next slide"><img src="projector.png" alt="" width="640" height="452"><span class="glow"></span><em>click for next slide</em></button>
     </div>
     <div class="beam" aria-hidden="true"></div>
-    <div class="screen" id="screen" aria-live="polite"><article class="sl on" aria-hidden="false"><div class="k">Developer tooling · side project</div><h3>MockVerse</h3><p>An LLM-powered mock API server. Describe an endpoint with a JSON schema and get realistic generated data, plus schema inference and team RBAC.</p><div class="chain"><span>React</span><i>→</i><span>FastAPI</span><i>→</i><span>LLM</span><i>→</i><span>PostgreSQL</span></div><div class="tags"><span>FastAPI</span><span>React</span><span>LLM</span><span>RBAC</span></div><div class="lk"><a href="case-mockverse.html">Case study →</a><a href="https://github.com/Kanishk9828/Mock-API-Server">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Healthcare ML · side project</div><h3>Disease Prediction</h3><p>Six FastAPI microservices that predict conditions from symptoms with a Keras model, joined by a Kafka pipeline with JWT auth and a chatbot.</p><div class="chain"><span>React</span><i>→</i><span>Prediction</span><i>→</i><span>Kafka</span><i>→</i><span>Drug rec.</span></div><div class="tags"><span>Keras</span><span>Kafka</span><span>Docker</span></div><div class="lk"><a href="case-disease-prediction.html">Case study →</a><a href="https://github.com/Kanishk9828/Disease_Prediction">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Flagship · HomeRun</div><h3>North Star</h3><p>A self-serve developer portal that turns ad-hoc DevOps requests into approval-based workflows for 20+ engineers.</p><div class="chain"><span>Request</span><i>→</i><span>Approve</span><i>→</i><span>Grant / deploy</span><i>→</i><span>Audit</span></div><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span></div><div class="lk"><a href="#work">See the work →</a></div></article><article class="sl" aria-hidden="true"><div class="k">Internal platform · Aspora</div><h3>Simba</h3><p>One guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked prod queries.</p><div class="chain"><span>Request</span><i>→</i><span>Scoped user</span><i>→</i><span>Migrate</span><i>→</i><span>Masked query</span></div><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div><div class="lk"><a href="#roles">See the role →</a></div></article>
+    <div class="screen" id="screen" aria-live="polite"><span class="sn" id="sn">SLIDE 1 / 4</span><article class="sl on" aria-hidden="false"><div class="k">Developer tooling · side project</div><h3>MockVerse</h3><p>An LLM-powered mock API server. Describe an endpoint with a JSON schema and get realistic generated data, plus schema inference and team RBAC.</p><div class="chain"><span>React</span><i>→</i><span>FastAPI</span><i>→</i><span>LLM</span><i>→</i><span>PostgreSQL</span></div><div class="tags"><span>FastAPI</span><span>React</span><span>LLM</span><span>RBAC</span></div><div class="lk"><a href="case-mockverse.html">Case study →</a><a href="https://github.com/Kanishk9828/Mock-API-Server">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Healthcare ML · side project</div><h3>Disease Prediction</h3><p>Six FastAPI microservices that predict conditions from symptoms with a Keras model, joined by a Kafka pipeline with JWT auth and a chatbot.</p><div class="chain"><span>React</span><i>→</i><span>Prediction</span><i>→</i><span>Kafka</span><i>→</i><span>Drug rec.</span></div><div class="tags"><span>Keras</span><span>Kafka</span><span>Docker</span></div><div class="lk"><a href="case-disease-prediction.html">Case study →</a><a href="https://github.com/Kanishk9828/Disease_Prediction">GitHub ↗</a></div></article><article class="sl" aria-hidden="true"><div class="k">Flagship · HomeRun</div><h3>North Star</h3><p>A self-serve developer portal that turns ad-hoc DevOps requests into approval-based workflows for 20+ engineers.</p><div class="chain"><span>Request</span><i>→</i><span>Approve</span><i>→</i><span>Grant / deploy</span><i>→</i><span>Audit</span></div><div class="tags"><span>Go</span><span>Cloud Run</span><span>GCP IAM</span></div><div class="lk"><a href="#work">See the work →</a></div></article><article class="sl" aria-hidden="true"><div class="k">Internal platform · Aspora</div><h3>Simba</h3><p>One guardrailed workflow for database access and migrations. Provisioning went from 1 hour of Terraform to one click, with PII-masked prod queries.</p><div class="chain"><span>Request</span><i>→</i><span>Scoped user</span><i>→</i><span>Migrate</span><i>→</i><span>Masked query</span></div><div class="tags"><span>Terraform</span><span>AWS RDS</span><span>PostgreSQL</span></div><div class="lk"><a href="#roles">See the role →</a></div></article>
       <div class="pc"><button id="pprev" aria-label="Previous slide">←</button><span id="pdots"></span><button id="pnx2" aria-label="Next slide">→</button></div>
     </div>
   </div>
@@ -439,6 +455,9 @@ w.tabIndex=0;w.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="
 const hf=document.getElementById("homefig"),lscr=document.getElementById("lscr");
 lscr.querySelectorAll("p>*").forEach((n,i)=>n.style.setProperty("--i",i));
 const typeIn=()=>{lscr.classList.remove("on");void lscr.offsetWidth;setTimeout(()=>lscr.classList.add("on"),60)};
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){let tx=0,ty=0,cx=0,cy=0;
+addEventListener("pointermove",e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+(function tick(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;hf.style.transform="perspective(900px) rotateY("+cx*12+"deg) rotateX("+(-cy*6)+"deg) translateX("+cx*10+"px)";requestAnimationFrame(tick)})()}
 hf.addEventListener("click",()=>{typeIn();hf.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:350})});
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.intersectionRatio>.5?(!lscr.classList.contains("on")&&setTimeout(typeIn,500)):e.intersectionRatio<.1&&lscr.classList.remove("on")),{threshold:[0,.1,.5]}).observe(document.querySelector(".hero"));
 const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -471,7 +490,7 @@ if(matchMedia("(prefers-reduced-motion:reduce)").matches){wk.style.left=STOPS[3]
 // projector slides
 const sl=[...document.querySelectorAll(".sl")],dots=$("pdots");let si=0;
 dots.innerHTML=sl.map(()=>"<i></i>").join("");
-let slide=d=>{si=(si+d+sl.length)%sl.length;sl.forEach((x,i)=>{x.classList.toggle("on",i===si);x.setAttribute("aria-hidden",i!==si)});[...dots.children].forEach((x,i)=>x.classList.toggle("on",i===si))};
+let slide=d=>{si=(si+d+sl.length)%sl.length;$("sn").textContent="SLIDE "+(si+1)+" / "+sl.length;sl.forEach((x,i)=>{x.classList.toggle("on",i===si);x.setAttribute("aria-hidden",i!==si)});[...dots.children].forEach((x,i)=>x.classList.toggle("on",i===si))};
 slide(0);$("pnext").onclick=$("pnx2").onclick=()=>slide(1);$("pprev").onclick=()=>slide(-1);
 // motion layer
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
