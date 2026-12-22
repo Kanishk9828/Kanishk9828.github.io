@@ -45,6 +45,17 @@ a{color:inherit}
 .tip{position:absolute;right:calc(var(--pad) + 0px);bottom:230px;font:500 20px var(--hand);color:var(--mute);transform:rotate(-4deg);text-align:right;line-height:1.1}
 .wave{position:absolute;left:50%;top:92px;transform:translateX(-50%) rotate(-3deg);font:500 22px var(--hand);color:var(--mute);z-index:2;pointer-events:none}
 .char{cursor:pointer}
+.homefig{aspect-ratio:1000/1250;height:min(90vh,calc(100svh - 24px));width:auto;max-width:92vw;container-type:inline-size}
+.homefig img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.lscr{position:absolute;left:30.2%;top:56.7%;width:39.4%;height:20%;padding:2.2cqw 2.4cqw;box-sizing:border-box;overflow:hidden;color:var(--ink);font:500 2.6cqw/1.4 var(--sans);background:#FBF6EE}
+.lscr p{margin:0}
+.lscr span,.lscr em{opacity:0;transform:translateY(.35em);display:inline-block;transition:opacity .35s,transform .35s;transition-delay:calc(var(--i)*80ms)}
+.lscr.on span,.lscr.on em{opacity:1;transform:none}
+.lscr em{font:400 1.18em var(--serif);font-style:italic;color:var(--accent)}
+.lscr .chip{background:#E7DEF5;color:var(--accent);border-radius:99px;padding:0 .5em}
+.lscr .chip-n{font-size:1.25em}
+.lscr .chip-n em{color:var(--ink)}
+
 .wk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
 .wk-r{position:sticky;top:90px}
 .card{background:#F8F5EE;border:1px solid var(--line);border-radius:22px;overflow:hidden}
@@ -323,9 +334,11 @@ h2 i{font-style:italic}
 <main id="top">
 <section class="hero">
   <div class="disc" aria-hidden="true"></div>
-  <div class="intro"><b>Kanishk<br>Khandelwal</b>DevOps &amp; AI engineer in Bangalore. I build platforms and tools that remove manual work, from cloud infrastructure to LLM apps.</div>
   <div class="hi" id="hi" aria-hidden="true">hi!</div>
-  <video class="char" poster="character-poster.png" autoplay muted loop playsinline aria-label="3D animated character of Kanishk waving"><source src="character.webm" type="video/webm"><source src="character.mp4" type="video/mp4"></video>
+  <div class="char homefig" id="homefig" role="img" aria-label="Kanishk holding a laptop; the screen shows his intro">
+    <img src="home.png" alt="" width="1000" height="1250">
+    <div class="lscr" id="lscr"><p id="lt"><span class="chip-n">hi, I'm <em>Kanishk</em>,</span> <span>a</span> <span class="chip">DevOps</span> <span>&amp;</span> <span class="chip">AI</span> <span>engineer</span> <span>in</span> <span>Bangalore.</span> <span>I</span> <span>build</span> <span>platforms</span> <span>that</span> <em>remove</em> <em>manual</em> <em>work.</em></p></div>
+  </div>
   <aside class="pod" aria-label="Section navigation">
     <img class="podimg" src="ipod.png" alt="" width="420" height="703">
     <div class="scr" aria-live="polite"><small id="pn">1 / 5</small><strong id="pt">Home</strong></div>
@@ -423,7 +436,11 @@ w.addEventListener("pointerup",e=>{if(last===null)return;last=null;if(moved>8)re
 $("mid").onclick=()=>go(cur);
 w.tabIndex=0;w.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="ArrowUp")go(cur-1)});
 // tap the character to wave again
-const v=document.querySelector(".char");v.addEventListener("click",()=>{v.currentTime=0;v.play();v.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:350})});
+const hf=document.getElementById("homefig"),lscr=document.getElementById("lscr");
+lscr.querySelectorAll("p>*").forEach((n,i)=>n.style.setProperty("--i",i));
+const typeIn=()=>{lscr.classList.remove("on");void lscr.offsetWidth;setTimeout(()=>lscr.classList.add("on"),60)};
+hf.addEventListener("click",()=>{typeIn();hf.animate([{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}],{duration:350})});
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.intersectionRatio>.5?(!lscr.classList.contains("on")&&setTimeout(typeIn,500)):e.intersectionRatio<.1&&lscr.classList.remove("on")),{threshold:[0,.1,.5]}).observe(document.querySelector(".hero"));
 const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 // Path scene: he walks to each role, says hii, waits (longer if you open "know more"), then moves on
 const tl=$("tl"),wk=$("walker"),wv=$("waver"),rc=[...document.querySelectorAll(".rc")],bub=$("bub"),bt=$("bt"),bk=$("bk"),rbox=$("rbox"),scrim=$("scrim"),wctl=$("wctl");
@@ -472,7 +489,7 @@ if(!calm){
 function countUp(b){const to=+b.dataset.to,dec=+(b.dataset.dec||0),pre=b.dataset.pre||"",suf=b.dataset.suf||"",t0=performance.now();
   (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1000)),e=1-Math.pow(1-p,3);b.textContent=pre+(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
 // character: spring jump + "hi!" on tap
-const hi=$("hi");v.addEventListener("click",()=>{if(calm)return;v.animate([{translate:"0 0"},{translate:"0 -26px"},{translate:"0 0"}],{duration:520,easing:"cubic-bezier(.3,1.6,.5,1)"});
+const hi=$("hi");hf.addEventListener("click",()=>{if(calm)return;hf.animate([{translate:"0 0"},{translate:"0 -26px"},{translate:"0 0"}],{duration:520,easing:"cubic-bezier(.3,1.6,.5,1)"});
   hi.classList.remove("show");void hi.offsetWidth;hi.classList.add("show")});
 // iPod: visible knob follows the drag, screen text pops, tiny haptic on each step
 const knob=$("knob");let rot=0;
@@ -493,7 +510,7 @@ const snd=$("snd"),sync=()=>{snd.setAttribute("aria-pressed",sOn);snd.textConten
 snd.addEventListener("click",()=>{sOn=!sOn;try{localStorage.setItem("snd",sOn?"1":"0")}catch(e){}if(sOn)A().resume();sync();sfx.pop()});sync();
 const _go=go;go=i=>{sfx.tick();_go(i)};
 $("mid").addEventListener("click",()=>sfx.press());
-v.addEventListener("click",()=>sfx.pop());
+hf.addEventListener("click",()=>sfx.pop());
 const _slide=slide;slide=d=>{if(d)sfx.chunk();_slide(d)};
 // Work scene: a deck of cards, the top one slides away to the back
 const cards=[...document.querySelectorAll(".wc")],dd=$("ddots");let dc=0,dbusy=false;
