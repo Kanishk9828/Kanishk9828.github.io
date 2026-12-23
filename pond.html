@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanishk's pond</title>
+<meta name="description" content="A koi pond where every fish leads to something Kanishk Khandelwal built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#1F4A47;color:#FBF3F1;font:500 14px/1.2 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fish{position:fixed;left:0;top:0;will-change:transform;color:#fff;text-decoration:none;white-space:nowrap}
+.body{width:120px;height:120px;margin:-60px;border-radius:50%}
+.cap{padding:10px 15px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:#0c2826a8;transition:background .25s,border-color .25s}
+.cap::after{content:" ↗";font-size:.85em}
+.cap:hover,.cap.hot{background:#0c2826e6;border-color:var(--c)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sky{all:unset;cursor:pointer;position:fixed;left:79%;top:13%;width:110px;height:110px;border-radius:50%}
+.back{position:fixed;left:24px;top:22px;color:#fff;text-decoration:none;opacity:.8}.back:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.preview :is(.back,.sky){display:none}
+.flat{display:none}
+.nogl .flat{display:block;position:fixed;inset:auto 0 58%;text-align:center;font:400 13vmin/1 "Instrument Serif",Georgia,serif}
+.nogl nav{position:fixed;top:50%;left:0;right:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 24px}.nogl .fish{position:static}.nogl :is(.body,.sky,canvas){display:none}
+@media(max-width:760px){.cap{font-size:12px;padding:8px 11px}.sky{left:70%;top:9%}.back{left:18px;top:16px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<h1 class="sr">hi, i'm Kanishk. Welcome to my pond. Every fish leads to something I built.</h1>
+<div class="flat" aria-hidden="true">hi, i'm <i>kanishk</i></div>
+<nav id="nav" aria-label="Fish"></nav>
+<button class="sky" id="sky" type="button" aria-label="make it day"></button>
+<a class="back" href="index.html#projects">← portfolio</a>
+<script src="pond-art.js"></script>
+<script>
+// what each fish is and where it leads: change these lines to change what the pond shows
+const FISH=[
+ {name:"North Star",href:"index.html#work",koi:0,c:"#EE6A4D",at:[.36,.17]},
+ {name:"Simba",href:"index.html#work",koi:1,c:"#F0BC55",at:[.82,.4]},
+ {name:"MockVerse",href:"case-mockverse.html",koi:2,c:"#E6ECF6",at:[.62,.16]},
+ {name:"Disease Prediction",href:"case-disease-prediction.html",koi:3,c:"#B9A3F0",at:[.8,.74]},
+ {name:"say hello",href:"index.html#contact",koi:4,c:"#F2A2B8",at:[.14,.45]},
+ {name:"github",href:"https://github.com/Kanishk9828",koi:5,c:"#A9D3EE",at:[.24,.82]}];
+const PADS=[[.03,.2,.085,0,1],[.37,.14,.075,1,1],[.6,.24,.06,2,1],[.92,.35,.055,1,0],[.14,.56,.06,0,0],[.31,.78,.065,2,0],[.06,.88,.085,1,1],[.95,.93,.08,0,1]];   // x, y, size, which leaf, lotus?
+const $=i=>document.getElementById(i),TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const preview=location.search==="?preview",calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.body.classList.toggle("preview",preview);
+FISH.forEach(f=>{const a=document.createElement("a");a.className="fish body";a.href=f.href;a.tabIndex=-1;a.setAttribute("aria-hidden","true");const b=document.createElement("a");b.className="fish cap";b.href=f.href;b.textContent=f.name;b.style.setProperty("--c",f.c);
+  if(f.href.startsWith("http"))for(const l of [a,b]){l.target="_blank";l.rel="noopener"}
+  f.hit=a;f.cap=b;for(const l of [a,b]){l.onpointerenter=l.onfocus=()=>{f.held=true;b.classList.add("hot")};l.onpointerleave=l.onblur=()=>{f.held=false;b.classList.remove("hot")}}$("nav").append(a,b)});
+const cv=$("c"),gl=cv.getContext("webgl2",{antialias:false,alpha:false});
+if(gl)start();else document.body.classList.add("nogl");
+
+async function start(){
+const prog=(v,f)=>{const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const sh=gl.createShader(t);gl.shaderSource(sh,"#version 300 es\nprecision highp float;\n"+s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh)}
+  gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const nm=gl.getActiveUniform(p,i).name;u[nm]=gl.getUniformLocation(p,nm)}return {p,u}};
+const FULL="in vec4 a;out vec2 v;void main(){v=a.xy*.5+.5;gl_Position=vec4(a.xy,0,1);}";
+const NOISE=`float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.;a*=.5;}return s;}`;
+// pond floor: silt, soft stones and drifting light
+const floorP=prog(FULL,NOISE+`in vec2 v;out vec4 o;uniform vec2 r;uniform float t,day;void main(){vec2 p=vec2(v.x*r.x/r.y,v.y)*3.;float f=fb(p*1.3+fb(p*2.)*1.2),st=smoothstep(.45,.62,n(p*2.1+3.))*.5;
+ vec3 nt=mix(vec3(.055,.17,.165),vec3(.13,.33,.30),f),dy=mix(vec3(.13,.40,.38),vec3(.38,.70,.60),f);vec3 c=mix(nt,dy,day);c+=st*vec3(.035,.045,.05);
+ vec2 q=p*3.4+vec2(t*.05,-t*.04);float k=1.-abs(2.*n(q+fb(q+t*.06))-1.),k2=1.-abs(2.*n(q*1.7-t*.05+fb(q*1.3))-1.);c+=(pow(k,5.)*.6+pow(k2,5.)*.5)*smoothstep(.25,.7,n(p*.9+t*.03))*mix(.045,.13,day);
+ c=mix(c,vec3(.27,.27,.30),.30*smoothstep(.5,.8,fb(p*.55+11.))*(1.-day));o=vec4(c,1);}`);
+// sprites and bending fish: position in pixels, uv, then alpha and strip width.
+// u is carried as u*width and divided per pixel, otherwise the widening tail shows zigzags
+const spr=prog(`in vec4 a;in vec2 al;uniform vec2 r;uniform vec2 off;out vec3 q;out float f;void main(){q=vec3(a.z*al.y,a.w,al.y);f=al.x;vec2 p=(a.xy+off)/r*2.-1.;gl_Position=vec4(p.x,-p.y,0,1);}`,
+ `in vec3 q;in float f;out vec4 o;uniform sampler2D s;uniform vec4 tint;uniform float shade,lod;void main(){vec2 v=vec2(q.x/q.z,q.y);vec4 c=textureLod(s,v,lod);if(lod<.1)c=texture(s,v);c=mix(c,vec4(0,0,0,c.a),shade);o=vec4(c.rgb*tint.rgb,c.a)*tint.a*f;}`);
+gl.bindAttribLocation(spr.p,1,"al");gl.linkProgram(spr.p);for(const k in spr.u)spr.u[k]=gl.getUniformLocation(spr.p,k);
+// water surface: ripples bend everything under them; moon (or sun) reflected on top
+const water=prog(FULL,NOISE+`in vec2 v;out vec4 o;uniform sampler2D s,w;uniform vec2 r,g,m;uniform float t,day;
+void main(){vec2 e=1./g;vec2 u=vec2(v.x,1.-v.y);float hx=texture(w,u+vec2(e.x,0)).r-texture(w,u-vec2(e.x,0)).r,hy=texture(w,u+vec2(0,e.y)).r-texture(w,u-vec2(0,e.y)).r;
+ vec2 p=vec2(u.x*r.x/r.y,u.y);vec2 sw=vec2(n(p*5.+t*.22),n(p*5.+9.-t*.19))-.5;vec2 d=vec2(hx,hy)*.026+sw*.004;
+ vec3 c=texture(s,vec2(v.x+d.x,v.y-d.y)).rgb;float sp=clamp(-(hx*.7+hy)*1.0,0.,1.);c+=pow(sp,1.6)*vec3(.85,.95,1.)*.8;c-=clamp((hx*.7+hy)*.16,0.,.12);
+ vec2 q=(u*r-m)/(r.y*.052);q.x+=(n(vec2(q.y*3.,t*.7))-.5)*.55+hx*4.;q.y+=hy*4.;float A=smoothstep(1.,.94,length(q)),B=smoothstep(1.,.94,length(q-vec2(.45,-.16)));
+ float cut=.6+.4*smoothstep(.25,.5,n(vec2(q.x*.6+t*.2,q.y*7.-t*.4)));c=mix(c,vec3(.86,.93,.90),max(0.,A-B)*cut*.9*(1.-day));c=mix(c,vec3(1.,.96,.80),A*cut*.85*day);c+=exp(-length(q)*.55)*mix(vec3(.05,.07,.07),vec3(.22,.18,.08),day);
+ vec2 z=v-.5;c*=1.-dot(z,z)*mix(.75,.35,day);o=vec4(c,1);}`);
+const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,0,0,1,-1,0,0,-1,1,0,0,1,1,0,0]),gl.STATIC_DRAW);const dyn=gl.createBuffer();
+gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+const tex=(src,mip=true)=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
+  if(src){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);if(mip)gl.generateMipmap(gl.TEXTURE_2D);x.r=src.width/src.height}return x};
+const load=async s=>{const i=new Image;i.src=s;await i.decode();return tex(i)};
+const [KOI,LEAF]=await Promise.all([ART.koi,ART.pads].map(l=>Promise.all(l.map(load))));
+await Promise.race([Promise.all(['400 90px "Instrument Serif"','italic 400 90px "Instrument Serif"','400 20px "Hanken Grotesk"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+
+let W,H,D,small,scene,fbo,wave=tex(null,false),title,gw,gh,h0,h1;
+function size(){W=innerWidth;H=innerHeight;small=W<760;D=Math.min(preview?1:1.75,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
+  if(scene)gl.deleteTexture(scene);scene=tex(null,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cv.width,cv.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);fbo=fbo||gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,scene,0);
+  const c=Math.max(4,Math.sqrt(W*H/42000));gw=Math.round(W/c);gh=Math.round(H/c);h0=new Float32Array(gw*gh);h1=new Float32Array(gw*gh);
+  const k=document.createElement("canvas"),x=k.getContext("2d"),fs=small?W*.165:Math.min(W*.125,H*.24);k.width=W*D;k.height=fs*1.9*D;x.scale(D,D);x.textBaseline="alphabetic";x.shadowColor="#0008";x.shadowBlur=14;
+  const A='400 '+fs+'px "Instrument Serif",Georgia,serif',B='italic '+A;x.font=A;const wa=x.measureText("hi, i'm ").width;x.font=B;const wb=x.measureText("kanishk").width,x0=(W-wa-wb)/2;
+  x.font=A;x.fillStyle="#FBF1E8";x.fillText("hi, i’m ",x0,fs);const g=x.createLinearGradient(x0+wa,0,x0+wa+wb,0);g.addColorStop(0,"#F3ECFB");g.addColorStop(1,"#B08CEB");x.font=B;x.fillStyle=g;x.fillText("kanishk",x0+wa,fs);
+  x.font='400 '+(small?14:Math.max(16,fs*.105))+'px "Hanken Grotesk",sans-serif';x.fillStyle="#FBF1E8dd";x.textAlign="center";x.shadowBlur=6;x.fillText("welcome to my pond :)",W/2,fs*1.45);
+  if(title)gl.deleteTexture(title);title=tex(k,false);title.h=fs*1.9;title.y=H*.5-fs*.95}
+size();
+// ripples: a small wave simulation, uploaded as a height map each frame
+function drop(x,y,r,s){const cx=x/W*gw,cy=y/H*gh,R=r/W*gw;for(let j=Math.max(1,cy-R|0);j<Math.min(gh-1,cy+R+1);j++)for(let i=Math.max(1,cx-R|0);i<Math.min(gw-1,cx+R+1);i++){const d=Math.hypot(i-cx,j-cy)/R;if(d<1)h0[j*gw+i]+=s*(.5+.5*Math.cos(d*Math.PI))}}
+function ripple(){for(let j=1;j<gh-1;j++)for(let i=1,k=j*gw+1;i<gw-1;i++,k++)h1[k]=((h0[k-1]+h0[k+1]+h0[k-gw]+h0[k+gw])*.5-h1[k])*.982;[h0,h1]=[h1,h0]}
+// fish
+const N=16,mk=(o,i)=>{const len=(small?.34:.24)*Math.min(W,H*1.5)*(o.guide?1:rnd(.62,.95)),x=o.at[0]*W,y=o.at[1]*H,a=rnd(0,TAU);return Object.assign(o,{len,x,y,a,sp:20,ph:i*1.7+rnd(0,2),s:[...Array(N)].map((_,j)=>[x-Math.cos(a)*j*len/(N-1),y-Math.sin(a)*j*len/(N-1)])})};
+const guides=FISH.map((f,i)=>mk(Object.assign(f,{guide:true,deep:0,over:i%2}),i));
+const others=[...Array(small?3:6)].map((_,i)=>mk({koi:[0,5,2,0,4,1][i],deep:i<3?.55:.12,over:i===5,at:[rnd(.1,.9),rnd(.1,.9)]},i+9)),all=[...others,...guides];
+let food=null;
+function swim(k,dt,t){const w=k.a+Math.sin(t*.31+k.ph)*.8+Math.sin(t*.13+k.ph*2)*.5;let ax=Math.cos(w),ay=Math.sin(w);const mx=k.guide?W*.11:-40,my=k.guide?H*.13:-40,q=(p,m,L)=>clamp((m-p)/90,0,2)-clamp((p-(L-m))/90,0,2);
+  ax+=q(k.x,mx,W)*1.6;ay+=q(k.y,my,H)*1.6;
+  if(k.guide){for(const o of guides)if(o!==k){const dx=k.x-o.x,dy=k.y-o.y,d=Math.hypot(dx,dy)||1,R=k.len*1.45;if(d<R){ax+=dx/d*(1-d/R)*2.4;ay+=dy/d*(1-d/R)*2.4}}
+    const dx=(k.x-W/2)/(W*.27),dy=(k.y-H/2)/(H*.2),d=Math.hypot(dx,dy);if(d<1.15){ax+=dx/(d||1)*.9;ay+=dy/(d||1)*.9}}      // labelled fish mostly keep off the title, the others weave through it
+  const hungry=food&&t<food.until;if(hungry){const dx=food.x-k.x,dy=food.y-k.y,d=Math.hypot(dx,dy);if(d>k.len*.5){ax+=dx/d*1.8;ay+=dy/d*1.8}}
+  const to=Math.atan2(ay,ax)-k.a,tn=Math.atan2(Math.sin(to),Math.cos(to));k.a+=clamp(tn*1.1,-.5,.5)*dt;k.sp+=((k.held?5:hungry?95:36)-k.sp)*Math.min(1,dt*2);k.x+=Math.cos(k.a)*k.sp*dt;k.y+=Math.sin(k.a)*k.sp*dt;
+  const s=k.s,g=k.len/(N-1);s[0]=[k.x,k.y];let prev=k.a+Math.PI;for(let j=1;j<N;j++){const p=s[j-1],u=j/(N-1),b=Math.atan2(s[j][1]-p[1],s[j][0]-p[0])+Math.cos(t*(1.7+k.sp*.03)+k.ph-u*3.4)*u*dt*(.5+k.sp*.008);const c=prev+clamp(Math.atan2(Math.sin(b-prev),Math.cos(b-prev)),-.13,.13);prev=c;s[j]=[p[0]+Math.cos(c)*g,p[1]+Math.sin(c)*g]}   // a koi's back only bends so far
+  if(!k.deep&&Math.random()<dt*.35)drop(k.x,k.y,k.len*.09,.16)}
+const M=30,buf=new Float32Array((M+1)*2*6);
+function mesh(k){const T=KOI[k.koi],hw=k.len*.8*T.r/2,nrm=k.s.map((_,j)=>{const p=k.s[Math.max(0,j-1)],q=k.s[Math.min(N-1,j+1)],d=Math.hypot(p[0]-q[0],p[1]-q[1])||1;return [(q[1]-p[1])/d,(p[0]-q[0])/d]});for(let i=0;i<=M;i++){const u=i/M,f=u*(N-1),j=Math.min(N-2,f|0),e=f-j,s=k.s,x=s[j][0]+(s[j+1][0]-s[j][0])*e,y=s[j][1]+(s[j+1][1]-s[j][1])*e,nx=nrm[j][0]+(nrm[j+1][0]-nrm[j][0])*e,ny=nrm[j][1]+(nrm[j+1][1]-nrm[j][1])*e;
+  const body=.66,v=u<body?u/body*.78:.78+(u-body)/(1-body)*.22,tail=clamp((u-.6)/.4,0,1),w=hw*(1+tail*1.55),al=1-tail*.42;                       // the tail is stretched into a long, thin veil
+  buf.set([x+nx*w,y+ny*w,1,v,al,w,x-nx*w,y-ny*w,0,v,al,w],i*12)}return (M+1)*2}
+const q4=new Float32Array(24);
+function box(x,y,w,h,a){const c=Math.cos(a)/2,s=Math.sin(a)/2;[[-1,-1,0,0],[1,-1,1,0],[-1,1,0,1],[1,1,1,1]].forEach(([i,j,u,v],n)=>q4.set([x+i*w*c-j*h*s,y+i*w*s+j*h*c,u,v,1,1],n*6));return q4}
+function draw(T,data,n,{off=[0,0],tint=[1,1,1,1],shade=0,lod=0}={}){gl.bindBuffer(gl.ARRAY_BUFFER,dyn);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,4,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,2,gl.FLOAT,false,24,16);
+  gl.bindTexture(gl.TEXTURE_2D,T);gl.uniform2f(spr.u.r,W,H);gl.uniform2fv(spr.u.off,off);gl.uniform4fv(spr.u.tint,tint);gl.uniform1f(spr.u.shade,shade);gl.uniform1f(spr.u.lod,lod);gl.drawArrays(gl.TRIANGLE_STRIP,0,n)}
+function full(P){gl.useProgram(P.p);gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.disableVertexAttribArray(1);gl.vertexAttribPointer(0,4,gl.FLOAT,false,16,0)}
+gl.enableVertexAttribArray(0);
+function koi(k){const n=mesh(k),d=k.deep,l=.62+.38*day;draw(KOI[k.koi],buf,n,{off:[14,20+d*16],tint:[1,1,1,.3*(1-d*.6)],shade:1,lod:3});draw(KOI[k.koi],buf,n,{tint:d?[.55*l+.1,.72*l+.1,.7*l+.1,1-d*.75]:[.9+.1*day,.93+.07*day,.93+.07*day,.97],lod:d*4})}
+const petals=[...Array(small?8:16)].map(()=>({x:rnd(0,1),y:rnd(0,1),a:rnd(0,TAU),s:rnd(9,16),v:rnd(.6,1.4)}));
+let day=0,dayTo=0,last=0;
+function sprites(t){const S=Math.min(W*1.1,H*1.7);PADS.forEach(([x,y,r,l,lotus],i)=>{const R=r*S*1.15,px=x*W+Math.sin(t*.22+i)*7,py=y*H+Math.cos(t*.18+i*2)*6,a=i*1.9+Math.sin(t*.1+i)*.14,T=LEAF[l],dim=[.72+.28*day,.78+.22*day,.76+.24*day,1];
+    draw(T,box(px,py,R,R,a),4,{off:[9,14],tint:[1,1,1,.42],shade:1,lod:3.5});draw(T,q4,4,{tint:dim});
+    if(lotus){const f=R*.68,L=LEAF[3],b=box(px+R*.36*Math.cos(i*2.4+.6),py+R*.36*Math.sin(i*2.4+.6),f,f,i+Math.sin(t*.14+i)*.1);draw(L,b,4,{off:[5,9],tint:[1,1,1,.4],shade:1,lod:3});draw(L,b,4,{tint:[.94,.94,.96,1]})}});
+  petals.forEach((p,i)=>{const x=((p.x+t*.0016*p.v)%1.06-.03)*W+Math.sin(t*.3+i)*8,y=((p.y+t*.0011*p.v)%1.06-.03)*H,b=box(x,y,p.s*1.02,p.s,p.a+t*.05*p.v);draw(LEAF[4],b,4,{off:[2,4],tint:[1,1,1,.35],shade:1});draw(LEAF[4],b,4)})}
+function render(t){gl.viewport(0,0,cv.width,cv.height);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);full(floorP);gl.uniform2f(floorP.u.r,W,H);gl.uniform1f(floorP.u.t,t);gl.uniform1f(floorP.u.day,day);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.useProgram(spr.p);all.filter(k=>!k.over).sort((a,b)=>b.deep-a.deep).forEach(koi);draw(title,box(W/2,title.y+title.h/2,W,title.h,0),4);all.filter(k=>k.over).forEach(koi);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);full(water);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,wave);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,gw,gh,0,gl.RED,gl.FLOAT,h0);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,scene);
+  gl.uniform1i(water.u.w,1);gl.uniform2f(water.u.r,W,H);gl.uniform2f(water.u.g,gw,gh);const b=$("sky");gl.uniform2f(water.u.m,(small?.7:.79)*W+55,(small?.09:.13)*H+55);gl.uniform1f(water.u.t,t);gl.uniform1f(water.u.day,day);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.useProgram(spr.p);sprites(t);
+  guides.forEach(k=>{const m=k.s[5];k.hit.style.transform=`translate(${m[0]}px,${m[1]}px)`;const w=k.w||(k.w=k.cap.offsetWidth),y=Math.max(...k.s.slice(0,10).map(p=>p[1]))+k.len*.17;k.cap.style.transform=`translate(${clamp(m[0]-w/2,10,W-w-10)}px,${clamp(y,10,H-52)}px)`})}
+function frame(now){const t=now/1000,dt=Math.min(.05,t-last);last=t;day+=(dayTo-day)*Math.min(1,dt*2.2);all.forEach(k=>swim(k,dt,t));if(Math.random()<dt*.5)drop(rnd(0,W),rnd(0,H),14,.5);ripple();render(t);requestAnimationFrame(frame)}
+let lx=0,ly=0;
+addEventListener("pointermove",e=>{if(calm)return;const d=Math.hypot(e.clientX-lx,e.clientY-ly);if(d>7){drop(e.clientX,e.clientY,W*.014+6,Math.min(.42,d*.012));lx=e.clientX;ly=e.clientY}});
+cv.addEventListener("pointerdown",e=>{if(calm)return;drop(e.clientX,e.clientY,30,2.2);food={x:e.clientX,y:e.clientY,until:performance.now()/1000+4}});
+$("sky").onclick=()=>{dayTo=1-dayTo;$("sky").setAttribute("aria-label",dayTo?"make it night":"make it day");if(calm){day=dayTo;render(0)}};
+let ow=W,oh=H;addEventListener("resize",()=>{size();all.forEach(k=>{const mx=W/ow,my=H/oh;k.s=k.s.map(p=>[p[0]*mx,p[1]*my]);k.x*=mx;k.y*=my;k.w=0});ow=W;oh=H;if(calm)render(0)});
+for(let i=0;i<240;i++)all.forEach(k=>swim(k,.04,i*.04));h0.fill(0);                                                                  // let them settle before the first frame
+if(calm)render(0);else requestAnimationFrame(t=>{last=t/1000;frame(t)});
+document.body.dataset.ready="1"}
+</script>
+</body>
+</html>
