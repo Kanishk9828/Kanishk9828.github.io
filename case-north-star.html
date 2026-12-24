@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Star · Kanishk Khandelwal</title>
+<meta name="description" content="Case study: the self-serve developer portal 20+ engineers use at HomeRun.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235B3FA0'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css" blocking="render">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="back" id="back" href="pond.html">← Back to the pond</a>
+    <a href="index.html">Portfolio</a>
+  </div>
+</header>
+<script>if(location.search==="?work"){const b=document.getElementById("back");b.href="index.html#work";b.textContent="← Back to selected work"}</script>
+
+<main>
+  <section class="hero wrap">
+    <img class="cover" src="covers/north-star.svg" alt="" width="300" height="300">
+    <p class="eyebrow">Case study · Developer portal · HomeRun</p>
+    <h1>North Star</h1>
+    <p class="sub">The <b>self-serve developer portal</b> at HomeRun. Engineers ask for access, databases and deploys in one place, someone approves, and the portal does the work. Those requests used to land on DevOps by hand.</p>
+    <div class="tags"><span class="tag">Go</span><span class="tag">Cloud Run</span><span class="tag">GCP IAM</span><span class="tag">RBAC</span><span class="tag">GitHub Actions</span></div>
+    <p class="demo-note">North Star is an internal tool, so there is no public demo or code. This page describes what it does.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="stat-row">
+      <div class="stat"><div class="n">20+</div><div class="l">engineers use it</div></div>
+      <div class="stat"><div class="n">12 → 8</div><div class="l">GCP roles, now least-privilege</div></div>
+      <div class="stat"><div class="n">54</div><div class="l">excess grants revoked, with no failures</div></div>
+      <div class="stat"><div class="n">1 step</div><div class="l">to deploy with Quick Deploy</div></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="prose">
+      <h2>The idea</h2>
+      <p>Most DevOps tickets ask for the same few things: access to a project, a database user, a public route, a deploy. Each one is small, but each one waits for a person.</p>
+      <p>North Star turns them into <b>approval-based workflows</b>. The engineer fills in a request, the right person approves it, and the portal makes the change.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">How a request moves</p>
+    <div class="diagram">
+      <div class="arch">
+        <div class="tier"><div class="node">Engineer<small>asks in the portal</small></div><span class="arrow">→</span><div class="node">RBAC check<small>who may ask for what</small></div><span class="arrow">→</span><div class="node">Approval<small>by the right person</small></div><span class="arrow">→</span><div class="node">North Star<small>makes the change</small></div></div>
+        <div class="sub-label">what it can change</div>
+        <div class="tier sub"><div class="node">GCP access<small>custom IAM roles</small></div><div class="node">Database access<small>audited</small></div><div class="node">Public API<small>verified, or rolled back</small></div><div class="node">Quick Deploy<small>one step</small></div></div>
+      </div>
+      <div class="cap">The main path of a request. Simplified on purpose.</div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">What's inside</p>
+    <div class="svc-grid">
+      <div class="svc"><div class="h"><h3>GCP access</h3></div><p>Request a role and get it after approval. The roles are <b>custom and least-privilege</b>, not broad defaults.</p></div>
+      <div class="svc"><div class="h"><h3>Database access</h3></div><p>Ask for access to a database, with <b>an audit trail</b> behind it.</p></div>
+      <div class="svc"><div class="h"><h3>Migrations</h3></div><p>Run database migrations through the portal, <b>with approval</b>.</p></div>
+      <div class="svc"><div class="h"><h3>Expose an API</h3></div><p>Put a service on a public route in minutes. The portal <b>checks that it works and rolls back</b> if it does not.</p></div>
+      <div class="svc"><div class="h"><h3>Quick Deploy</h3></div><p>Ship a service in one step, without opening a ticket.</p></div>
+      <div class="svc"><div class="h"><h3>Tickets</h3></div><p>DevOps tickets with comments and <b>Slack notifications</b>, for what still needs a person.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">What changed</p>
+    <div class="highlights">
+      <div class="hl"><h3>Fewer, tighter roles</h3><p>Replaced 12 broad GCP roles with 8 least-privilege ones, 7 of them custom, across 30 users.</p></div>
+      <div class="hl"><h3>Safe by default</h3><p>A public route that fails its check is rolled back by the portal, not by whoever notices first.</p></div>
+      <div class="hl"><h3>One place to ask</h3><p>Access, databases, routes and deploys share one request flow, so there is one thing to learn.</p></div>
+      <div class="hl"><h3>An audit trail</h3><p>Database access is audited, so "who has access to this?" has an answer.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow">Stack</p>
+    <div class="stack"><span class="chip">Go</span><span class="chip">Cloud Run</span><span class="chip">Cloud SQL</span><span class="chip">GCP IAM</span><span class="chip">RBAC</span><span class="chip">GitHub Actions</span><span class="chip">Slack</span></div>
+  </section>
+</main>
+
+<footer>
+  <span>Case study · North Star · Kanishk Khandelwal</span>
+  <span><a href="https://github.com/Kanishk9828" target="_blank" rel="noopener">GitHub</a> · <a href="index.html#work">Portfolio</a></span>
+</footer>
+</body>
+</html>

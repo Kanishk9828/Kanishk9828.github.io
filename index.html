@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kanishk9828.github.io/character-poster.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235B3FA0'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&family=Special+Elite&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -65,8 +66,8 @@ a{color:inherit}
 .tl .path{position:absolute;left:0;right:0;bottom:30px;border-top:2px dashed #BFB0AE}
 .tl .stop{position:absolute;bottom:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
 .rl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.rc{border-top:2px solid var(--line);padding-top:18px;opacity:.45;transition:opacity .35s,border-color .35s}
-.rc.on{opacity:1;border-color:var(--ink)}
+.rc{border-top:2px solid var(--line);padding-top:18px;transition:border-color .35s}.rc h3{color:var(--mute);transition:color .35s}
+.rc.on{border-color:var(--ink)}
 .rc .d{font-size:12px;color:var(--mute);margin-bottom:8px}
 .rc h3{font:400 22px/1.2 var(--serif);margin-bottom:6px}.rc p{font-size:14px;color:var(--mute)}
 .rc a{color:var(--ink)}
@@ -168,7 +169,7 @@ html{scroll-snap-type:y mandatory}
 .bub span{display:block;font:500 22px/1.15 var(--hand);margin-bottom:6px}
 .bub button{all:unset;cursor:pointer;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .bub button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.rc{opacity:.5}.rc p{font-size:15px;color:var(--mute);margin:0}.rc h3{font:400 24px/1.15 var(--serif);margin-bottom:2px}
+.rc p{font-size:15px;color:var(--mute);margin:0}.rc h3{font:400 24px/1.15 var(--serif);margin-bottom:2px}
 .wctl{all:unset;cursor:pointer;position:absolute;right:var(--pad);top:clamp(40px,6vh,80px);font:500 18px var(--hand);color:var(--mute)}
 .wctl:hover{color:var(--ink)}.wctl:focus-visible{outline:2px solid var(--ink)}
 .scrim{position:fixed;inset:0;background:rgba(40,30,20,.28);z-index:20}
@@ -195,7 +196,7 @@ a{text-decoration-color:currentColor}
 :focus-visible{outline-color:var(--accent)!important}
 /* sections */
 section.s{padding:clamp(20px,4vh,56px) var(--pad);max-width:1180px;margin:auto}
-.k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.k{font:400 12px/1.55 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
 h2{font:400 clamp(30px,4.6vw,56px)/1.05 var(--serif);letter-spacing:-.02em;max-width:18ch;margin-bottom:clamp(36px,6vw,72px)}
 h2 i{font-style:italic}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:20px;border-top:1px solid var(--line);padding-top:28px;margin-bottom:clamp(48px,7vw,90px)}
@@ -256,24 +257,22 @@ section.s{position:relative}
 section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 .about .fill{width:80vw}
 @media(min-width:761px){.about .fill{width:calc(100vw - 440px)}.fill{font-size:min(3.6vw,6.2vh,(100vw - 440px)*.049)}}
-/* work: counter + podium */
-.pod3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:end;position:relative}
-.pod3::before{content:"";position:absolute;left:46%;right:8%;top:-20vh;bottom:0;background:linear-gradient(#ffffff1c,#ffffff05);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);pointer-events:none}
-.big{font:italic 400 clamp(72px,10vw,150px)/.95 var(--serif);letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
-.big+p{color:var(--mute);margin:10px 0 clamp(20px,5vh,48px);max-width:30ch}
-.also{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;border-top:1px solid var(--line);padding:14px 0}
-.also b{font:italic 400 24px/1.2 var(--serif);display:block}.also span{font-size:14px;color:var(--mute)}.also:hover b{color:var(--accent)}
-.pd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px;position:relative;border-bottom:1px solid #5a4f57}
-.pdc{all:unset;cursor:pointer;display:flex;flex-direction:column}
-.pdc .face-card{background:#231D25;border:1px solid var(--line);border-radius:14px;margin:0 6px 10px;padding:18px 16px;min-height:clamp(150px,25vh,220px);box-sizing:border-box;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.3,1.4,.5,1),border-color .3s}
-.pdc:hover .face-card{transform:translateY(-10px);border-color:var(--accent)}
-.pdc .h{font:400 clamp(20px,2vw,28px)/1.1 var(--serif);margin-bottom:8px}.pdc .p{font-size:14px;line-height:1.45;color:var(--mute)}
-.pdc small{margin-top:auto;padding-top:10px;font-size:13px;color:var(--accent)}
-.step{height:var(--h);border-radius:12px 12px 0 0;background:linear-gradient(115deg,#fff,#E9DDF6 35%,#F3D9DC 65%,#fff);color:#2F2729;text-align:center;padding-top:16px;box-sizing:border-box;transform-origin:bottom}
-.step b{display:block;font:400 clamp(20px,2.3vw,34px)/1.1 var(--serif);white-space:nowrap}.step span{font-size:13px;color:#6E6366}
-#work .step{transform:scaleY(0);transition:transform .8s cubic-bezier(.2,1.1,.4,1) var(--w)}
-#work .face-card{opacity:0;translate:0 30px;transition:opacity .5s calc(var(--w) + .5s),translate .6s calc(var(--w) + .5s),transform .45s cubic-bezier(.3,1.4,.5,1),border-color .3s}
-#work.act .step{transform:none}#work.act .face-card{opacity:1;translate:0 0}
+/* work: the iPod's Cover Flow */
+.lead{font:400 clamp(24px,2.9vw,42px)/1.15 var(--serif);letter-spacing:-.015em;max-width:36ch;text-wrap:balance}
+.lead b{font-weight:400;font-style:italic;color:var(--accent);font-variant-numeric:tabular-nums}
+.flow{--c:min(37vh,350px,58vw);position:relative;height:calc(var(--c)*1.3);margin-top:clamp(20px,4vh,44px);perspective:calc(var(--c)*3.2);perspective-origin:50% 42%;touch-action:pan-y}
+.cv{all:unset;cursor:pointer;position:absolute;left:50%;top:0;width:var(--c);height:var(--c);margin-left:calc(var(--c)/-2);transform:translateX(var(--x)) translateZ(var(--z)) rotateY(var(--r));transition:transform .65s cubic-bezier(.2,.8,.2,1);-webkit-box-reflect:below 3px linear-gradient(transparent 68%,#0005)}
+.cv img{display:block;width:100%;height:100%;border-radius:4px;transition:filter .5s}
+.cv:not([aria-current]) img{filter:brightness(.55)}.cv:not([aria-current]):hover img{filter:brightness(.8)}
+.cv[aria-current]{view-transition-name:cover}
+#work:not(.act) .cv{transform:translateZ(-260px)}
+.now{display:grid;grid-template-columns:44px minmax(0,460px) 44px;justify-content:center;align-items:center;gap:18px;text-align:center;position:relative}
+.now h3{font:400 clamp(28px,3vw,42px)/1.05 var(--serif);letter-spacing:-.02em}
+.now p{color:var(--mute);margin:8px 0 14px;min-height:3.1em;text-wrap:balance}.now p b{color:var(--ink);font-weight:500}
+.now button,.now a{all:unset;box-sizing:border-box;cursor:pointer;display:inline-grid;place-items:center;height:44px;border:1px solid var(--line);border-radius:99px;transition:background-color .2s,border-color .2s,color .2s}
+.now>button{width:44px;font-size:18px}.now div :is(a,button){padding:0 22px;background:var(--ink);border-color:var(--ink);color:var(--bg);font-size:15px;font-weight:500}
+.now>button:disabled{opacity:.3;cursor:default}.now>button:not(:disabled):hover{border-color:var(--accent);color:var(--accent)}.now div :is(a,button):hover{background:var(--accent);border-color:var(--accent)}
+@view-transition{navigation:auto}
 /* projects: projector throws the slide across the room */
 .pj{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr);gap:clamp(20px,3vw,48px);align-items:stretch;margin:0;position:relative;min-height:min(78vh,700px)}
 .pj-l{display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
@@ -282,12 +281,12 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 .beam{position:absolute;inset:0;background:linear-gradient(70deg,#ffecbe80,#ffecbe14);pointer-events:none;animation:flick .7s}
 .screen{align-self:start;min-height:min(62vh,540px);display:flex;flex-direction:column;justify-content:center;z-index:1;box-shadow:0 0 90px #ffecbe30,inset 0 0 70px rgba(176,120,40,.18)}
 /* the pond: pond.html running live, drawn at 1200px wide and scaled down */
-.pond{position:absolute;inset:0;overflow:hidden;border-radius:0 0 4px 4px;background:#1F4A47;container-type:inline-size}
-.pond iframe:not([src]){opacity:0}.pond iframe{transition:opacity .8s .3s;position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0}
+.pond{position:absolute;inset:0;overflow:hidden;border-radius:0 0 4px 4px;background:#1F4A47 url(pond.webp) center/cover;container-type:inline-size}
+.pond iframe:not(.on){opacity:0}.pond iframe{transition:opacity .7s;position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0}
 .pond a{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:22px;color:#fff;text-decoration:none}
 .pond a span{background:#0c2826c4;border:1px solid #ffffff59;border-radius:99px;padding:11px 20px;font:500 15px/1 var(--sans);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s}.pond a:hover span{transform:translateY(-4px);background:#0c2826}
 .pond a:focus-visible{outline:3px solid #fff!important;outline-offset:-6px}
-@media(max-width:760px){.screen{min-height:58svh}.pond a{padding-bottom:22px}}
+@media(max-width:760px){.pond{background-image:url(pond-tall.webp)}.screen{min-height:58svh}.pond a{padding-bottom:22px}}
 /* music knob, top right */
 .snd{all:unset;cursor:pointer;position:fixed;right:clamp(14px,2.4vw,34px);top:clamp(12px,2vw,24px);z-index:7;width:74px;text-align:center;font:500 16px/1 var(--hand);color:var(--mute);transition:color .4s}
 .snd:hover{color:var(--ink)}.snd:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
@@ -304,12 +303,11 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
  .intro{max-width:none}.intro b{font-size:32px}.wave{display:none}
  .homefig{height:min(70svh,160vw);max-width:none}.hero{grid-template-columns:minmax(0,1fr)}
  .fill{font-size:min(7vw,3.7vh)}
- .pod3,.pj{grid-template-columns:minmax(0,1fr);min-height:0}.big{font-size:72px}.big+p{margin-bottom:14px}
- .pdc .face-card{padding:10px 8px;margin:0 2px 6px;min-height:0}.pdc .p{display:none}.pdc .h{font-size:17px}.pdc small{font-size:11px}
- .step{height:calc(var(--h)*.6);padding-top:8px}.step b{font-size:17px}.step span{font-size:11px}
+ .pj{grid-template-columns:minmax(0,1fr);min-height:0}
+ #work{overflow:clip}.now{gap:8px}
  .proj .pbody{width:150px}.pj-l{gap:14px}
 }
-@media(prefers-reduced-motion:reduce){body,.fill>*{transition:none}#work .step{transform:none}#work .face-card{opacity:1;translate:none}.beam{animation:none}}
+@media(prefers-reduced-motion:reduce){body,.fill>*{transition:none}.cv,.cv img{transition:none}.beam{animation:none}@view-transition{navigation:none}}
 </style>
 </head>
 <body>
@@ -320,7 +318,7 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 <section class="hero" id="home">
   <div class="disc" aria-hidden="true"></div>
   <div class="hi" id="hi" aria-hidden="true">hi!</div>
-  <div class="intro"><b>I build platforms that <i>remove manual work.</i></b>DevOps &amp; AI engineer, Bangalore</div>
+  <div class="intro"><b role="heading" aria-level="1">I build platforms that <i>remove manual work.</i></b>DevOps &amp; AI engineer, Bangalore</div>
   <div class="char homefig" id="homefig" role="img" aria-label="Kanishk holding a laptop; the screen shows his introduction">
     <canvas id="head" width="720" height="1280"></canvas>
     <div class="lscr" id="lscr" aria-hidden="true"></div>
@@ -328,7 +326,7 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
   <aside class="pod" aria-label="Section navigation">
     <img class="podimg" src="ipod.png" alt="" width="420" height="703">
     <div class="scr" aria-live="polite"><small id="pn">1 / 6</small><strong id="pt">Home</strong></div>
-    <div class="wheel" id="wheel" role="group" aria-label="Click wheel: drag around to move between sections"><div class="knob" id="knob"></div><i class="t">MENU</i><i class="b">MAIL</i><i class="l">◀◀</i><i class="r">▶▶</i><button id="mid" aria-label="Open current section"></button></div>
+    <div class="wheel" id="wheel" role="group" aria-label="Click wheel: drag around to move between sections"><div class="knob" id="knob"></div><i class="t">MENU</i><i class="b">MAIL</i><i class="l">◀◀</i><i class="r">▶▶</i><button id="mid" aria-label="Open what is on screen"></button></div>
   </aside>
   <div class="wave">tap me</div><div class="hint">scroll ↓</div>
 </section>
@@ -338,19 +336,13 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 </section>
 
 <section class="s" id="work">
-  <div class="pod3">
-    <div>
-      <h2 class="k">Selected work</h2>
-      <b class="big" data-to="580" data-suf="+">580+</b>
-      <p>infra tickets closed at Aspora and HomeRun. Then I built the tools that stop them coming.</p>
-      <button class="also" type="button" data-work="3"><b>120+ alert rules as code</b><span>production observability and on-call</span></button>
-      <button class="also" type="button" data-work="4"><b>More at HomeRun</b><span>access, releases, environments</span></button>
-    </div>
-    <div class="pd">
-      <button class="pdc" type="button" data-work="1" style="--h:17vh;--w:.15s"><span class="face-card"><span class=h>Simba</span><span class=p>Database access and migrations with guardrails, at Aspora.</span><small>know more →</small></span><span class="step"><b>1 hr → 1 click</b><span>to get a database</span></span></button>
-      <button class="pdc" type="button" data-work="0" style="--h:25vh;--w:.3s"><span class="face-card"><span class=h>North Star</span><span class=p>The self-serve developer portal at HomeRun.</span><small>know more →</small></span><span class="step"><b>20+</b><span>engineers use it</span></span></button>
-      <button class="pdc" type="button" data-work="2" style="--h:12vh;--w:0s"><span class="face-card"><span class=h>Graviton move</span><span class=p>A production RDS migration with no availability loss, at Aspora.</span><small>know more →</small></span><span class="step"><b>$3.2K</b><span>saved a month</span></span></button>
-    </div>
+  <h2 class="k">Selected work</h2>
+  <p class="lead"><b data-to="580" data-suf="+">580+</b> infra tickets closed at Aspora and HomeRun. Then I built the tools that stop them coming.</p>
+  <div class="flow" id="flow" role="group" aria-label="Selected work: left and right arrow keys move between covers"></div>
+  <div class="now">
+    <button id="wprev" type="button" aria-label="Previous">←</button>
+    <div id="now" aria-live="polite"></div>
+    <button id="wnext" type="button" aria-label="Next">→</button>
   </div>
 </section>
 
@@ -359,9 +351,9 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
     <div class="beam" id="beam" aria-hidden="true"></div>
     <div class="pj-l">
       <div><div class="k">Things I built</div><h2>Step into my <i>pond</i>.</h2></div>
-      <div class="proj"><a class="pbody" id="pnext" href="pond.html" target="_blank" rel="noopener" aria-label="Step into my pond, opens a new page"><img src="projector.png" alt="" width="640" height="452"><span class="glow"></span><em>click to step inside</em></a></div>
+      <div class="proj"><a class="pbody" id="pnext" href="pond.html" aria-label="Step into my pond"><img src="projector.png" alt="" width="640" height="452"><span class="glow"></span><em>click to step inside</em></a></div>
     </div>
-    <div class="screen" id="screen"><div class="pond" id="pond"><iframe id="pondview" title="Preview of the koi pond" tabindex="-1" aria-hidden="true"></iframe><a href="pond.html" target="_blank" rel="noopener" aria-label="Step into my pond, opens a new page"><span>step inside ↗</span></a></div>
+    <div class="screen" id="screen"><div class="pond" id="pond"><iframe id="pondview" title="Preview of the koi pond" tabindex="-1" aria-hidden="true"></iframe><a href="pond.html" aria-label="Step into my pond"><span>step inside →</span></a></div>
     </div>
   </div>
 
@@ -395,7 +387,7 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
   <div class="k">Tools I reach for</div>
   <div class="stack"><span>GCP</span><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Python</span><span>Databricks</span></div>
   <a class="big" href="mailto:kanishkkhandelwal93@gmail.com?subject=Platform%2FDevOps%20role">Say hello →</a>
-  <p><a href="https://github.com/Kanishk9828">GitHub</a><a href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/">LinkedIn</a></p>
+  <p><a href="https://github.com/Kanishk9828" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/" target="_blank" rel="noopener">LinkedIn</a></p>
   <video class="bye" id="bye" muted playsinline preload="auto" aria-hidden="true"><source src="stop.webm" type="video/webm"></video>
 </footer>
 
@@ -420,7 +412,8 @@ w.addEventListener("pointermove",e=>{if(last===null)return;const a=ang(e);let d=
 w.addEventListener("pointerup",e=>{if(last===null)return;last=null;if(moved>8)return;
   const r=w.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
   if(Math.abs(dx)>Math.abs(dy))go(cur+(dx>0?1:-1));else go(dy<0?0:S.length-1)});
-$("mid").onclick=()=>go(cur);
+// the centre button opens whatever the current scene is about
+$("mid").onclick=()=>({home:()=>go(1),about:()=>go(2),work:()=>$("wopen").click(),projects:()=>$("pnext").click(),roles:()=>openBox(ROLES[curStop<0?3:curStop],$("mid")),contact:()=>document.querySelector(".foot a.big").click()})[S[cur][1]]();
 w.tabIndex=0;w.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="ArrowUp")go(cur-1)});
 // tap the character to wave again
 const hf=$("homefig");
@@ -446,6 +439,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mark=i=>rc.forEach((c,j)=>c.classList.toggle("on",j===i));
 // ---- the walker. One clock drives everything: his feet decide how far he moves, so they never slide.
 // WALK: 68 frames = two steps, feet together at 0 and 34. TURN: side view (0) -> faces you -> waves -> rest poses, one continuous shot; frames from 83 on are stored in wave.webp.
+// The in-between pictures were made with RIFE (github.com/nihui/rife-ncnn-vulkan).
 // All in "units" of the footage: he is 640 units tall, his feet are centred on x = AX and stand on y = FLOOR.
 const AX=171,FLOOR=624,UPF=5.35,FACING=56,TURN_END=82,WAVE_END=141,REST=142,LAST=150;
 const SHEET={walk:{src:"walk.webp",cols:12,w:344,h:640,x:0,y:0},turn:{src:"turn.webp",cols:14,w:324.1,h:631,x:-48.3,y:3.4},wave:{src:"wave.webp",cols:14,w:324.1,h:631,x:-48.3,y:3.4}};
@@ -453,16 +447,19 @@ const BOX={l:270,r:270,t:12},wx=wk.getContext("2d");
 for(const k in SHEET){const s=SHEET[k];s.im=new Image;s.im.src=s.src;s.ok=s.im.decode().then(()=>createImageBitmap(s.im)).then(b=>{s.im=b}).catch(()=>{})}   // unpacked up front, so the first step does not stutter
 let pos=2,face=1,pose={s:"walk",f:0},ghost=null,charH=252;                                        // pos is % along the path, face 1 = right, -1 = left
 function sizeWalker(){charH=parseFloat(getComputedStyle(wk).getPropertyValue("--h"));const k=charH/640,d=Math.min(2,devicePixelRatio||1),w=(BOX.l+BOX.r)*k,H=(BOX.t+FLOOR+16)*k;wk.width=w*d;wk.height=H*d;wk.style.width=w+"px";wk.style.height=H+"px";wk.style.marginBottom=-16*k+"px";wx.setTransform(k*d,0,0,k*d,BOX.l*k*d,BOX.t*k*d);paint()}
-// Draw pose p with weight a. Each refresh mixes three neighbouring frames (weights add up to 1), an even motion blur,
-// so he moves on every refresh whatever the screen's rate, instead of stepping from frame to frame.
-function cell(p,a){const c=Math.round(p.f),d=p.f-c;wx.save();wx.globalCompositeOperation="lighter";wx.scale(p.face,1);
-  const e=Math.floor(p.f/2)*2,q=(p.f-e)/2;                                                         // walk: only the even cells are filmed, the odd ones are smeared in-betweens
-  for(const [o,w] of p.s==="walk"?[[e-c,1-q],[e-c+2,q]]:[[-1,.5*(.5-d)**2],[0,.75-d*d],[1,.5*(.5+d)**2]]){let f=c+o,s=SHEET.walk;
-    if(p.s==="walk")f=(f+68)%68;else{f=Math.max(0,Math.min(LAST,f));s=f>TURN_END?SHEET.wave:SHEET.turn;if(f>TURN_END)f-=TURN_END+1}
-    const iw=s.im.naturalWidth??s.im.width;if(!iw)continue;const cw=iw/s.cols,ch=cw*s.h/s.w;wx.globalAlpha=a*w;wx.drawImage(s.im,f%s.cols*cw,Math.floor(f/s.cols)*ch,cw,ch,s.x-AX,s.y,s.w,s.h)}
+// Which stored picture shows pose p. The sheets hold extra in-between pictures where he moves fast: every half frame from 14 to 60 of the turn and in all of the wave.
+// "back" is six short steps from the resting pose (REST) to the end of the turn (TURN_END).
+const at=(s,f)=>s==="walk"?["walk",(Math.round(f)%68+68)%68]:s==="back"?["wave",f<.5?118:Math.min(139,134+Math.round(f))]
+  :f>TURN_END+.5?["wave",Math.min(134,Math.max(0,Math.round((f-TURN_END-1)*2)))]:["turn",f<14?Math.round(f):f>60?Math.min(128,Math.round(f)+46):14+Math.round((f-14)*2)];
+function put([k,i],a){const s=SHEET[k],iw=s.im.naturalWidth??s.im.width;if(!iw)return;const cw=iw/s.cols,ch=cw*s.h/s.w;wx.globalAlpha=a;wx.drawImage(s.im,i%s.cols*cw,Math.floor(i/s.cols)*ch,cw,ch,s.x-AX,s.y,s.w,s.h)}
+// One sharp picture at a time: mixing two gave him see-through feet and hands. Only the slow idle sway is mixed, where neighbours are almost the same.
+function cell(p,a){wx.save();wx.globalCompositeOperation="lighter";wx.scale(p.face,1);
+  if(p.s==="turn"&&p.f>=REST){const f=Math.min(LAST,p.f),e=Math.floor(f*2)/2,q=(f-e)*2;put(at("turn",e),a*(1-q));if(q)put(at("turn",e+.5),a*q)}else put(at(p.s,p.f),a);
   wx.restore()}
 function paint(){const k=charH/640;wx.clearRect(-BOX.l,-BOX.t,BOX.l+BOX.r,BOX.t+FLOOR+16);
   let g=ghost?1-(performance.now()-ghost.t)/ghost.d:0;if(g<=0){g=0;ghost=null}g=g*g*(3-2*g);cell({...pose,face},1-g);if(g)cell(ghost,g);
+  wx.save();wx.globalCompositeOperation="destination-over";wx.translate(0,FLOOR-4);wx.scale(1,.09);const sh=wx.createRadialGradient(0,0,10,0,0,120);sh.addColorStop(0,"#2F272955");sh.addColorStop(1,"#2F272900");wx.fillStyle=sh;wx.fillRect(-120,-120,240,240);wx.restore();   // a soft shadow keeps him on the ground
+  
   wk.style.transform=`translate3d(${tl.clientWidth*pos/100-BOX.l*k}px,0,0)`}
 const blend=(d=150)=>{ghost={...pose,face,t:performance.now(),d}};                                 // soften the join between two shots
 // run fn(dt) every frame until it returns true; false if a newer command took over
@@ -471,11 +468,17 @@ const run=(tok,fn)=>new Promise(res=>{let l=performance.now();(function f(now){i
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const pace=(f,from)=>f>TURN_END?1:(1.3-.65*ss(16,28,f)*(1-ss(50,60,f)))*(.4+.6*Math.min(1,f/8+.1))*(.4+.6*Math.min(1,Math.abs(f-from)/8+.1));
 const play=(tok,to,fps,from=pose.f)=>run(tok,dt=>{const d=Math.sign(to-pose.f);pose.f+=d*fps*pace(pose.f,from)*dt;if((to-pose.f)*d<=0){pose.f=to;return true}});
+async function toFront(tok){                                                                       // from the wave or a rest pose back to standing, facing you
+  if(pose.s==="back"){if(!await play(tok,6,90))return false;pose={s:"turn",f:TURN_END};return true}
+  if(pose.s!=="turn"||pose.f<=TURN_END)return true;
+  if(pose.f<WAVE_END-3){blend(220);pose.f=TURN_END;return true}
+  if(!await run(tok,dt=>{pose.f+=Math.sign(REST-pose.f)*Math.min(Math.abs(REST-pose.f),dt*30);return pose.f===REST}))return false;
+  pose={s:"back",f:0};return toFront(tok)}
 async function turnSide(tok,dir){                                                                  // from wherever he is to a side view facing dir
-  if(pose.s==="turn"){if(pose.f>TURN_END){blend(220);pose.f=TURN_END}
+  if(pose.s!=="walk"){if(!await toFront(tok))return false;
     if(face!==dir){blend(130);face=dir}
-    if(!await play(tok,0,62))return false;blend(120);pose={s:"walk",f:0};return true}
-  if(face!==dir){if(!await feetTogether(tok))return false;blend(120);pose={s:"turn",f:0};if(!await play(tok,TURN_END,72))return false;return turnSide(tok,dir)}   // turning back means turning around, through the front
+    if(!await play(tok,0,62))return false;pose={s:"walk",f:0};return true}   // the last picture of the turn is the first of the walk, so no fade
+  if(face!==dir){if(!await feetTogether(tok))return false;if(pose.f%68>.5)blend(120);pose={s:"turn",f:0};if(!await play(tok,TURN_END,72))return false;return turnSide(tok,dir)}   // turning back means turning around, through the front
   return true}
 const upf=()=>UPF*charH/640/tl.clientWidth*100;                                                    // % of the path covered by one walk frame
 function stride(tok,from,frames,per,cruise){let n=0,v=pose.v||0;return run(tok,dt=>{const goal=cruise*Math.min(1,.4+n/26,.38+(frames-n)/30);v+=(goal-v)*Math.min(1,dt*9);n=Math.min(frames,n+v*dt);pose.f=(from+n)%68;pose.v=v;walked(n);if(frames-n<.02){pose.v=0;pose.f=(from+frames)%68;walked(frames);return true}});
@@ -484,10 +487,10 @@ let start=2;
 async function feetTogether(tok){const n=(34-pose.f%34)%34;if(n<.5)return true;start=pos;return stride(tok,pose.f,n,upf(),40)}
 async function walkTo(i,tok){const to=STOPS[i];if(Math.abs(to-pos)<.4)return true;
   if(!await turnSide(tok,Math.sign(to-pos)))return false;
-  const from=pose.f,dist=Math.abs(to-pos),natural=dist/upf();let frames=Math.round((from+natural)/34)*34-from;if(frames<10)frames+=34;   // whole steps, so he arrives with his feet together
+  const from=pose.f,dist=Math.abs(to-pos),natural=dist/upf();let frames=Math.round((from+natural)/68)*68-from;if(frames<10||Math.abs(frames/natural-1)>.22)frames=Math.max(1,Math.round((from+natural)/34))*34-from;if(frames<10)frames+=34;   // whole steps, so he arrives with his feet together
   start=pos;return stride(tok,from,frames,dist/frames,53*Math.min(1.9,Math.max(1,frames/170)))}
 function say(i,instant){curStop=i;mark(i);bub.style.left=STOPS[i]+"%";bt.textContent=ROLES[i].hi;if(instant)bub.classList.add("show")}
-async function greet(i,tok){if(pose.s==="walk"){blend(140);pose={s:"turn",f:0}}else if(pose.f>TURN_END){blend(220);pose.f=TURN_END}
+async function greet(i,tok){if(pose.s==="walk"){if(pose.f%68>.5)blend(140);pose={s:"turn",f:0}}else if(!await toFront(tok))return false;
   if(pose.f<FACING&&!await play(tok,FACING,62))return false;
   say(i);bub.classList.add("show");if(!await play(tok,TURN_END,62,0))return false;                    // the bubble opens as he meets your eye, then he waves
   if(!await play(tok,WAVE_END,24))return false;idle(tok);return true}
@@ -497,8 +500,22 @@ function hush(){bub.classList.remove("show")}
 function closeBox(){if(rbox.hidden)return;rbox.hidden=scrim.hidden=true;boxOpen=false;boxFrom.focus({preventScroll:true})}
 let boxFrom=bk;
 function openBox(r,from){if(!r)return;boxFrom=from;$("rbd").textContent=r.d;$("rbt").textContent=r.t;$("rbl").innerHTML=r.l.map(x=>"<li>"+esc(x)+"</li>").join("");rbox.hidden=scrim.hidden=false;boxOpen=true;$("rx").focus()}
-const WORK=[{"d": "HomeRun · Go, Cloud Run, GCP IAM", "t": "North Star, the developer portal", "l": ["One place for the requests that used to land in DevOps.", "RBAC, GCP access requests and audited database access.", "DevOps tickets with comments and Slack notifications."]}, {"d": "Aspora · Terraform, AWS RDS, PostgreSQL", "t": "Simba, a database-operations platform", "l": ["One guardrailed workflow for database access and migrations.", "Provisioning went from 1 hour of Terraform to one click.", "PII-masked production queries."]}, {"d": "Aspora · AWS, RDS, Terraform", "t": "RDS to Graviton migration", "l": ["Planned and co-executed a production RDS migration to AWS Graviton.", "Cut about $3,200 a month with no availability loss."]}, {"d": "HomeRun · Grafana, Prometheus, Kafka, Redis", "t": "Production observability and on-call", "l": ["Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters.", "14 dashboards and 120+ alert rules as code, routed by severity to Slack.", "P0/P1 on-call and L1–L3 escalation."]}, {"d": "HomeRun", "t": "More at HomeRun", "l": ["Least-privilege GCP access", "Expose an API in minutes", "Database access and migrations, with approval", "Quick release", "Documents", "Release governance", "Pre-prod environments and tickets"]}];
-document.querySelectorAll("[data-work]").forEach(b=>b.addEventListener("click",()=>openBox(WORK[b.dataset.work],b)));
+const WORK=[{"n": "Production observability", "c": "observability", "p": "<b>120+ alert rules as code</b>, 14 dashboards, and on-call that reaches the right person. HomeRun.", "d": "HomeRun · Grafana, Prometheus, Kafka, Redis", "t": "Production observability and on-call", "l": ["Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters.", "14 dashboards and 120+ alert rules as code, routed by severity to Slack.", "P0/P1 on-call and L1–L3 escalation."]},
+ {"n": "Simba", "c": "simba", "p": "<b>1 hour to 1 click</b> to get a database. Access and migrations with guardrails, at Aspora.", "href": "case-simba.html?work"},
+ {"n": "North Star", "c": "north-star", "p": "The self-serve developer portal <b>20+ engineers</b> use at HomeRun.", "href": "case-north-star.html?work"},
+ {"n": "Graviton move", "c": "graviton", "p": "<b>$3,200 saved a month</b>. A production RDS migration with no availability loss, at Aspora.", "d": "Aspora · AWS, RDS, Terraform", "t": "RDS to Graviton migration", "l": ["Planned and co-executed a production RDS migration to AWS Graviton.", "Cut about $3,200 a month with no availability loss."]},
+ {"n": "More at HomeRun", "c": "homerun", "p": "<b>Seven more tools</b> for access, releases and environments.", "d": "HomeRun", "t": "More at HomeRun", "l": ["Least-privilege GCP access", "Expose an API in minutes", "Database access and migrations, with approval", "Quick release", "Documents", "Release governance", "Pre-prod environments and tickets"]}];
+let wi=2;
+const covers=WORK.map((w,i)=>{const b=document.createElement("button");b.className="cv";b.type="button";b.setAttribute("aria-label",w.n);b.innerHTML=`<img src="covers/${w.c}.svg" alt="" draggable="false">`;b.onclick=()=>i===wi?$("wopen").click():pick(i);$("flow").append(b);return b});
+function pick(i){wi=Math.max(0,Math.min(WORK.length-1,i));const w=WORK[wi];
+  covers.forEach((b,j)=>{const o=j-wi,s=Math.sign(o),a=Math.abs(o);b.style.cssText=`--x:${s*(46+a*32)}%;--z:${o?-90-a*30:0}px;--r:${-s*52}deg;z-index:${9-a}`;b.toggleAttribute("aria-current",!o)});
+  $("now").innerHTML=`<h3>${w.n}</h3><p>${w.p}</p>`+(w.href?`<a id="wopen" href="${w.href}">Read the case study</a>`:`<button id="wopen" type="button">Know more</button>`);
+  if(!w.href)$("wopen").onclick=e=>openBox(w,e.currentTarget);
+  $("wprev").disabled=!wi;$("wnext").disabled=wi===WORK.length-1}
+$("wprev").onclick=()=>pick(wi-1);$("wnext").onclick=()=>pick(wi+1);pick(wi);
+$("work").addEventListener("keydown",e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();pick(wi+d);if(e.target.matches(".cv"))covers[wi].focus({preventScroll:true})}});
+let sx=null;$("flow").addEventListener("pointerdown",e=>sx=e.clientX);
+addEventListener("pointerup",e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){pick(wi-Math.sign(d));const eat=c=>c.stopPropagation();addEventListener("click",eat,true);setTimeout(()=>removeEventListener("click",eat,true))}});   // a swipe is not also a click
 bk.addEventListener("click",()=>openBox(ROLES[curStop],bk));$("rx").addEventListener("click",closeBox);scrim.addEventListener("click",closeBox);
 addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()});
 function resetWalk(){wtok++;closeBox();hush();ghost=null;pose={s:"walk",f:0};face=1;pos=2;paint();mark(-1);curStop=-1;wctl.textContent="skip →";wctl.hidden=false}
@@ -516,7 +533,7 @@ sizeWalker();addEventListener("resize",sizeWalker);for(const k in SHEET)SHEET[k]
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const hero=document.querySelector(".hero");
 if(!calm){
-  const rvs=[...document.querySelectorAll(".s .k,.s h2,.s .stats,.s .big+p,.s .also,.s .proj,.s .tl,.s .rl,.foot .k,.foot .stack,.foot a.big,.foot p")];
+  const rvs=[...document.querySelectorAll(".s .k,.s h2,.s .stats,.s .lead,.s .now,.s .proj,.s .tl,.s .rl,.foot .k,.foot .stack,.foot a.big,.foot p")];
   rvs.forEach(e=>{const sib=[...e.parentNode.children].indexOf(e);e.style.setProperty("--d",Math.min(sib,5)*.09+"s");e.classList.add("rv")});
   // each scene waits, then plays once when it fills the screen; it resets when you leave
   const so=new IntersectionObserver(es=>es.forEach(x=>{const sc=x.target;
@@ -585,10 +602,11 @@ hf.addEventListener("click",()=>sfx.pop());
 $("pnext").addEventListener("click",()=>sfx.chunk());
 // the live pond only runs while its scene is on screen
 const pondEl=$("pond"),view=$("pondview");
-let pondWait;
+let pondWait,pondOn=false;
+addEventListener("message",e=>{if(e.source===view.contentWindow&&e.data==="pond"&&pondOn)view.classList.add("on")});   // a picture of the pond shows until the live one has drawn
 function pondShow(){clearTimeout(pondWait);const on=S[cur][1]==="projects";
-  if(on){const w=pondEl.clientWidth,h=pondEl.clientHeight,k=w<500?1:w/1200;view.style.width=w/k+"px";view.style.height=h/k+"px";view.style.transform=`scale(${k})`;if(!view.hasAttribute("src"))pondWait=setTimeout(()=>{view.src="pond.html?preview"},1000)}   // starting WebGL stalls the page, so wait until the scroll has settled
-  else if(view.hasAttribute("src")){view.removeAttribute("src");view.contentWindow?.location.replace("about:blank")}}
+  if(on){const w=pondEl.clientWidth,h=pondEl.clientHeight,k=w<500?1:w/1200;view.style.width=w/k+"px";view.style.height=h/k+"px";view.style.transform=`scale(${k})`;if(!pondOn)pondWait=setTimeout(()=>{pondOn=true;view.contentWindow.location.replace("pond.html?preview")},1000)}   // starting WebGL stalls the page, so wait until the scroll has settled
+  else if(pondOn){pondOn=false;view.classList.remove("on");view.contentWindow.location.replace("about:blank")}}   // replace, not src: otherwise every visit adds a step to the Back button
 addEventListener("resize",()=>setTimeout(pondShow,90));
 // About scene: words light up one by one; the laptop on Home shows the same paragraph in miniature
 const bye=$("bye"),fillP=$("fill"),mini=fillP.cloneNode(true);mini.removeAttribute("id");$("lscr").appendChild(mini);

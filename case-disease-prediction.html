@@ -1,133 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<title>Disease Prediction System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disease Prediction · Kanishk Khandelwal</title>
 <meta name="description" content="Case study: an event-driven, microservices health-prediction platform.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235B3FA0'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;450;500;600;700&display=swap">
-<style>
-  :root{
-    --bg-1:#EEF0F8;--bg-2:#E8E9F4;--bg-3:#EDE8F2;
-    --surface:#FFFFFF;--surface-soft:#F6F7FC;
-    --line:#E5E7F1;--line-2:#D8DBEA;
-    --text:#2A2F40;--muted:#666E85;--faint:#98A0B4;
-    --indigo:#6E77E0;--indigo-deep:#565FCB;--coral:#F2916F;--mint:#57C4A8;--lilac:#B9A7EE;
-    --maxw:1080px;--pad:clamp(18px,4.5vw,48px);
-    --shadow-sm:0 2px 8px -3px rgba(60,70,120,.16);
-    --shadow:0 18px 44px -26px rgba(60,70,120,.42);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;color:var(--text);background:linear-gradient(168deg,var(--bg-1),var(--bg-2) 55%,var(--bg-3));
-    background-attachment:fixed;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16.5px;line-height:1.62;
-    font-weight:450;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
-  a{color:inherit}
-  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.06;margin:0;text-wrap:balance}
-  .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo-deep);
-    display:inline-flex;align-items:center;gap:11px;margin:0 0 16px}
-  .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--indigo),var(--lilac))}
-
-  header.nav{position:sticky;top:0;z-index:20;background:rgba(244,245,251,.72);
-    backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(216,219,234,.7)}
-  .nav-in{max-width:var(--maxw);margin:0 auto;padding:13px var(--pad);display:flex;align-items:center;gap:14px}
-  .nav a{text-decoration:none}
-  .back{font-size:14px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:7px}
-  .back:hover{color:var(--indigo-deep)}
-  .nav .gh{margin-left:auto;font-size:14px;font-weight:600;color:var(--text);border:1px solid var(--line-2);
-    background:var(--surface);padding:8px 15px;border-radius:11px;transition:.2s}
-  .nav .gh:hover{border-color:var(--indigo);color:var(--indigo-deep)}
-
-  .hero{padding-top:clamp(40px,7vw,72px);padding-bottom:clamp(28px,5vw,48px)}
-  .hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:600;letter-spacing:-.02em;margin-top:6px}
-  .hero .sub{max-width:60ch;color:var(--muted);font-size:clamp(1.05rem,1.7vw,1.22rem);margin:20px 0 0}
-  .hero .sub b{color:var(--text);font-weight:600}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .tag{font-size:12.5px;font-weight:500;color:var(--indigo-deep);border:1px solid var(--line-2);
-    background:var(--surface);padding:6px 12px;border-radius:999px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .btn{font-size:14.5px;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:12px;
-    display:inline-flex;align-items:center;gap:9px;transition:transform .16s,box-shadow .22s}
-  .btn.primary{background:linear-gradient(135deg,var(--indigo),var(--indigo-deep));color:#fff;box-shadow:0 12px 26px -12px rgba(86,95,203,.7)}
-  .btn.primary:hover{transform:translateY(-1px)}
-  .btn.ghost{background:var(--surface);border:1px solid var(--line-2);color:var(--text)}
-  .btn.ghost:hover{border-color:var(--indigo);color:var(--indigo-deep)}
-
-  section{padding-block:clamp(30px,5vw,52px)}
-  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px;box-shadow:var(--shadow-sm)}
-  .stat .n{font-family:"Fraunces",serif;font-weight:600;font-size:1.7rem;letter-spacing:-.02em;line-height:1}
-  .stat .l{margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:500}
-  @media(max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr)}}
-
-  .prose{max-width:68ch}
-  .prose h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px}
-  .prose p{color:var(--muted);margin:0 0 16px}
-  .prose p b{color:var(--text);font-weight:600}
-
-  .diagram{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3.5vw,38px);box-shadow:var(--shadow)}
-  .diagram .cap{font-size:12.5px;color:var(--faint);font-weight:500;margin-top:20px;text-align:center}
-  .arch{display:flex;flex-direction:column;gap:20px}
-  .arch .tier{display:flex;align-items:stretch;justify-content:center;gap:10px;flex-wrap:wrap}
-  .node{background:var(--surface-soft);border:1px solid var(--line-2);border-left:4px solid var(--indigo);border-radius:12px;padding:13px 17px;font-weight:600;font-size:.94rem;color:var(--text);display:flex;flex-direction:column;gap:2px;min-width:118px}
-  .node small{font-weight:500;font-size:.74rem;color:var(--muted)}
-  .node.i{border-left-color:var(--indigo)}.node.c{border-left-color:var(--coral)}.node.m{border-left-color:var(--mint)}.node.l{border-left-color:var(--lilac)}.node.a{border-left-color:#E0A24C}
-  .arch .arrow{display:flex;align-items:center;color:var(--indigo);font-size:1.3rem;font-weight:700}
-  .arch .sub-label{text-align:center;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:-6px}
-  .arch .sub .node{background:#fff;border-left-width:3px;font-size:.86rem;min-width:104px}
-  @media(max-width:600px){.arch .tier{flex-direction:column;align-items:center}.arch .arrow{transform:rotate(90deg)}.arch .sub{flex-direction:row;flex-wrap:wrap}.arch .sub .arrow{display:none}}
-
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
-  .svc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm)}
-  .svc .h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .svc .dot{width:11px;height:11px;border-radius:50%}
-  .svc h3{font-size:1.12rem;font-weight:600}
-  .svc .port{font-size:11.5px;color:var(--faint);font-weight:500;margin-left:auto}
-  .svc p{color:var(--muted);font-size:.93rem;margin:0}
-  @media(max-width:820px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
-
-  .highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .hl{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow-sm)}
-  .hl h3{font-size:1.12rem;font-weight:600;margin-bottom:8px}
-  .hl h3 span{color:var(--coral)}
-  .hl p{color:var(--muted);font-size:.94rem;margin:0}
-  @media(max-width:680px){.highlights{grid-template-columns:1fr}}
-
-  .stack{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font-size:12.5px;font-weight:500;color:var(--text);border:1px solid var(--line-2);background:var(--surface);padding:6px 12px;border-radius:9px}
-
-  .note{background:linear-gradient(120deg,rgba(110,119,224,.08),rgba(242,145,111,.06));
-    border:1px solid var(--line-2);border-radius:16px;padding:18px 22px;font-size:.93rem;color:var(--muted)}
-  .note b{color:var(--text)}
-
-  footer{border-top:1px solid var(--line);padding:26px var(--pad);font-size:13.5px;color:var(--faint);
-    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  footer a{color:var(--muted);text-decoration:none}
-  footer a:hover{color:var(--indigo-deep)}
-</style>
-
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css" blocking="render">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+</head>
+<body>
 <header class="nav">
   <div class="nav-in">
-    <a class="back" href="index.html">← Back to portfolio</a>
+    <a class="back" href="pond.html">← Back to the pond</a>
     <a class="gh" href="https://github.com/Kanishk9828/Disease_Prediction" target="_blank" rel="noopener">View on GitHub ↗</a>
   </div>
 </header>
 
 <main>
   <section class="hero wrap">
+    <img class="cover" src="covers/disease-prediction.svg" alt="" width="300" height="300">
     <p class="eyebrow">Case study · Healthcare · ML platform</p>
     <h1>Disease Prediction System</h1>
-    <p class="sub">A health application that predicts likely conditions from a patient's symptoms, then <b>recommends drugs, flags dangerous interactions, and answers follow-up questions</b> — built as <b>six independent microservices</b> wired together with JWT auth and a Kafka event pipeline.</p>
+    <p class="sub">A health application that predicts likely conditions from a patient's symptoms, then <b>recommends drugs, flags dangerous interactions, and answers follow-up questions</b>, built as <b>six independent microservices</b> wired together with JWT auth and a Kafka event pipeline.</p>
     <div class="tags">
       <span class="tag">Microservices</span><span class="tag">FastAPI</span><span class="tag">Apache Kafka</span>
       <span class="tag">TensorFlow / Keras</span><span class="tag">React</span><span class="tag">Docker Compose</span><span class="tag">JWT Auth</span>
     </div>
     <div class="cta">
       <a class="btn primary" href="https://kanishk-disease-prediction.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-      <a class="btn ghost" href="https://github.com/Kanishk9828/Disease_Prediction" target="_blank" rel="noopener">Read the code →</a>
-      <a class="btn ghost" href="index.html">Back to portfolio</a>
-    </div>
-    <p style="margin-top:14px;font-size:14px;opacity:.75">The demo is a lighter version that runs as one small service, without Kafka. The full setup is in the code. Not medical advice.</p>
+      <a class="btn ghost" href="https://github.com/Kanishk9828/Disease_Prediction" target="_blank" rel="noopener">Read the code ↗</a>
+          </div>
+    <p class="demo-note">The demo is a lighter version that runs as one small service, without Kafka. The full setup is in the code. Not medical advice.</p>
   </section>
 
   <section class="wrap">
@@ -142,8 +49,8 @@
   <section class="wrap">
     <div class="prose">
       <h2>The idea</h2>
-      <p>Symptom checkers usually stop at a guess. I wanted one that behaved like a small clinical assistant: take a set of symptoms, <b>predict the most likely diseases with a trained model</b>, then immediately follow through — <b>suggest medications, warn about drug–drug interactions, and let the user ask natural-language questions</b> about the result.</p>
-      <p>Rather than a single monolith, I split each responsibility into its own service so they could scale, fail, and be reasoned about independently — the way real backend systems are built. The prediction and recommendation halves are deliberately <b>decoupled through Kafka</b>, so a prediction simply publishes an event and the recommendation service reacts to it.</p>
+      <p>Symptom checkers usually stop at a guess. I wanted one that behaved like a small clinical assistant: take a set of symptoms, <b>predict the most likely diseases with a trained model</b>, then immediately follow through: <b>suggest medications, warn about drug–drug interactions, and let the user ask natural-language questions</b> about the result.</p>
+      <p>Rather than a single monolith, I split each responsibility into its own service so they could scale, fail, and be reasoned about independently, the way real backend systems are built. The prediction and recommendation halves are deliberately <b>decoupled through Kafka</b>, so a prediction simply publishes an event and the recommendation service reacts to it.</p>
     </div>
   </section>
 
@@ -152,20 +59,20 @@
     <div class="diagram">
       <div class="arch">
         <div class="tier">
-          <div class="node i">React SPA<small>:3000 · Vite</small></div>
+          <div class="node">React SPA<small>:3000</small></div>
           <span class="arrow">→</span>
-          <div class="node c">Prediction<small>FastAPI · Keras</small></div>
+          <div class="node">Prediction<small>FastAPI · Keras</small></div>
           <span class="arrow">→</span>
-          <div class="node i">Apache Kafka<small>event bus</small></div>
+          <div class="node">Apache Kafka<small>event bus</small></div>
           <span class="arrow">→</span>
-          <div class="node m">Drug Rec<small>Kafka consumer</small></div>
+          <div class="node">Drug Rec<small>Kafka consumer</small></div>
         </div>
         <div class="sub-label">supporting services</div>
         <div class="tier sub">
-          <div class="node a">Auth<small>JWT · bcrypt</small></div>
-          <div class="node l">Chatbot<small>LLM + medical API</small></div>
-          <div class="node c">Drug Interactions<small>checker</small></div>
-          <div class="node i">Model store<small>.h5 · mlb.pkl · data</small></div>
+          <div class="node">Auth<small>JWT · bcrypt</small></div>
+          <div class="node">Look-up<small>Wikipedia + RxNorm</small></div>
+          <div class="node">Drug Interactions<small>checker</small></div>
+          <div class="node">Model store<small>.h5 · mlb.pkl · data</small></div>
         </div>
       </div>
       <div class="cap">Auth gates every request; prediction and recommendation are decoupled over Kafka.</div>
@@ -175,28 +82,28 @@
   <section class="wrap">
     <p class="eyebrow">The services</p>
     <div class="svc-grid">
-      <div class="svc"><div class="h"><span class="dot" style="background:var(--indigo)"></span><h3>user-auth-service</h3><span class="port">:8002</span></div>
+      <div class="svc"><div class="h"><h3>user-auth-service</h3><span class="port">:8002</span></div>
         <p>Signup/login issuing <b>JWT</b> tokens; passwords stored as <b>bcrypt</b> hashes. Every downstream service verifies the token before doing work.</p></div>
-      <div class="svc"><div class="h"><span class="dot" style="background:var(--coral)"></span><h3>disease-prediction-service</h3><span class="port">:8000</span></div>
+      <div class="svc"><div class="h"><h3>disease-prediction-service</h3><span class="port">:8000</span></div>
         <p>Loads a trained <b>Keras</b> model + <b>MultiLabelBinarizer</b>, turns symptoms into a multi-hot vector, predicts diseases, saves history, and publishes a Kafka event.</p></div>
-      <div class="svc"><div class="h"><span class="dot" style="background:var(--mint)"></span><h3>drug-recommendation-service</h3></div>
+      <div class="svc"><div class="h"><h3>drug-recommendation-service</h3></div>
         <p>A <b>Kafka consumer</b> that reacts to prediction events and maps diseases to recommended medications from curated CSV datasets.</p></div>
-      <div class="svc"><div class="h"><span class="dot" style="background:var(--lilac)"></span><h3>drug-interaction-service</h3></div>
+      <div class="svc"><div class="h"><h3>drug-interaction-service</h3></div>
         <p>Checks a chosen set of drugs against a known-interactions dataset and flags dangerous combinations before they reach the user.</p></div>
-      <div class="svc"><div class="h"><span class="dot" style="background:var(--indigo-deep)"></span><h3>chatbot-service</h3></div>
-        <p>An <b>LLM-backed</b> assistant with an intent detector and an external medical API for real-time, natural-language health questions.</p></div>
-      <div class="svc"><div class="h"><span class="dot" style="background:#E5A94F"></span><h3>React frontend</h3><span class="port">:3000</span></div>
-        <p>SPA with login, symptom entry, results, interaction checks, chatbot, and per-user history — talking to the services over a CORS-whitelisted API.</p></div>
+      <div class="svc"><div class="h"><h3>chatbot-service</h3></div>
+        <p>Spots what a question is about from its <b>keywords</b>, then looks up illnesses and symptoms on Wikipedia and medicines in the RxNorm drug directory.</p></div>
+      <div class="svc"><div class="h"><h3>React frontend</h3><span class="port">:3000</span></div>
+        <p>SPA with login, symptom entry, results, interaction checks, chatbot, and per-user history, talking to the services over a CORS-whitelisted API.</p></div>
     </div>
   </section>
 
   <section class="wrap">
     <p class="eyebrow">Engineering highlights</p>
     <div class="highlights">
-      <div class="hl"><h3><span>◆</span> Event-driven decoupling</h3><p>Prediction doesn't call recommendation directly — it publishes to Kafka. Either side can restart or scale without breaking the other, and new consumers can be added without touching the predictor.</p></div>
-      <div class="hl"><h3><span>◇</span> Auth as a boundary</h3><p>A dedicated auth service issues JWTs; the prediction API validates them with python-jose on every call. Security lives in one place, not scattered across endpoints.</p></div>
-      <div class="hl"><h3><span>❖</span> Reproducible model serving</h3><p>The model, label binarizer, and symptom datasets ship with the service; a training script (<code>train_and_export.py</code>) regenerates them, so inference is deterministic and reproducible.</p></div>
-      <div class="hl"><h3><span>✦</span> One-command environment</h3><p>Kafka + Zookeeper are declared in <code>docker-compose.yml</code>, and a <code>run_services.py</code> launcher brings the FastAPI services up together for local development.</p></div>
+      <div class="hl"><h3>Event-driven decoupling</h3><p>Prediction doesn't call recommendation directly: it publishes to Kafka. Either side can restart or scale without breaking the other, and new consumers can be added without touching the predictor.</p></div>
+      <div class="hl"><h3>Auth as a boundary</h3><p>A dedicated auth service issues JWTs; the prediction API validates them with python-jose on every call. Security lives in one place, not scattered across endpoints.</p></div>
+      <div class="hl"><h3>Reproducible model serving</h3><p>The model, label binarizer, and symptom datasets ship with the service; a training script (<code>train_and_export.py</code>) regenerates them, so inference is deterministic and reproducible.</p></div>
+      <div class="hl"><h3>One-command environment</h3><p>Kafka + Zookeeper are declared in <code>docker-compose.yml</code>, and a <code>run_services.py</code> launcher brings the FastAPI services up together for local development.</p></div>
     </div>
   </section>
 
@@ -216,5 +123,7 @@
 
 <footer>
   <span>Case study · Disease Prediction System · Kanishk Khandelwal</span>
-  <span><a href="https://github.com/Kanishk9828/Disease_Prediction" target="_blank" rel="noopener">GitHub</a> · <a href="index.html">Portfolio</a></span>
+  <span><a href="https://github.com/Kanishk9828/Disease_Prediction" target="_blank" rel="noopener">GitHub</a> · <a href="index.html#projects">Portfolio</a></span>
 </footer>
+</body>
+</html>
