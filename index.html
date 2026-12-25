@@ -131,7 +131,6 @@ a{color:inherit}
  .pod .scr{cursor:pointer}.pod .scr::after{display:none}
  .pod .scr strong{font-size:15px}.pod .wheel i{font-size:6px}
 }
-}
 /* scenes */
 html{scroll-snap-type:y mandatory}
 .hero,.s,.foot{scroll-snap-align:start;scroll-snap-stop:always}
@@ -157,7 +156,7 @@ html{scroll-snap-type:y mandatory}
 .detail>*{animation:up .45s cubic-bezier(.3,1.3,.5,1) both}
 .stage{height:300px}.c2{height:275px}.disc2{width:200px;height:200px}
 .rc{cursor:pointer}
-@media(max-width:760px),(max-height:700px){html{scroll-snap-type:y proximity}.hero,.s,.foot{scroll-snap-stop:normal}}
+@media(max-height:500px){html{scroll-snap-type:y proximity}.hero,.s,.foot{scroll-snap-stop:normal}}
 @media(max-width:760px){.s{padding-top:56px;padding-bottom:56px}.stage{height:240px}.c2{height:220px}.disc2{width:160px;height:160px}}
 /* path scene: bubble, box */
 .walker{--h:252px;position:absolute;left:0;bottom:30px;pointer-events:none;will-change:transform}
@@ -395,7 +394,8 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 <script>
 // every scene shrinks to fit the window, so one scroll gesture = one whole scene
 document.querySelectorAll(".s:not(.about),.foot").forEach(sc=>{const f=document.createElement("div");f.className="fit";[...sc.children].forEach(c=>{if(!c.classList.contains("wctl"))f.appendChild(c)});sc.appendChild(f)});
-function fit(){document.querySelectorAll(".fit").forEach(f=>{f.style.zoom=1;const cs=getComputedStyle(f.parentNode),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),nat=f.offsetHeight,avail=innerHeight-pad;f.style.zoom=nat>avail?Math.max(.55,avail/nat):1})}
+function fit(){const vh=document.querySelector(".hero").offsetHeight;   // not innerHeight: that changes while a phone's address bar slides away
+  document.querySelectorAll(".fit").forEach(f=>{f.style.zoom=1;const cs=getComputedStyle(f.parentNode),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),nat=f.offsetHeight,avail=vh-pad;f.style.zoom=nat>avail?Math.max(.55,avail/nat):1})}
 fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(()=>setTimeout(fit,60));addEventListener("load",()=>{fit();setTimeout(fit,300);setTimeout(fit,1200)});
 const S=[["Home","home"],["About","about"],["Work","work"],["Projects","projects"],["Path","roles"],["Contact","contact"]];
 let cur=0;const $=id=>document.getElementById(id),t=$("pt"),n=$("pn");
@@ -636,23 +636,26 @@ addEventListener("resize",()=>setTimeout(aimBeam,80));addEventListener("load",()
 const scenes=[...document.querySelectorAll(".hero,.s,.foot")];
 const curScene=()=>{let best=-1,bi=0;scenes.forEach((x,i)=>{const r=x.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));if(vis>best){best=vis;bi=i}});return bi};
 const pageTo=i=>{if(zooming)return;i=Math.max(0,Math.min(scenes.length-1,i));const from=curScene();if(!calm&&from+i===1&&from!==i)return void zoom(i===1);scenes[i].scrollIntoView({behavior:calm?"auto":"smooth"})};
-let wAcc=0,wLast=0,wPrev=0,wAnim=0,wLocked=false,wUntil=0,wTimer,wMag=0;
+let wAcc=0,wLast=0,wPrev=0,wGap=0,wAnim=0,wTo=0,wLocked=false,wUntil=0,wTimer,wPeak=0,wLow=0,wMag=0,wDir=0;
+const wHold=ms=>{wLocked=true;clearTimeout(wTimer);wTimer=setTimeout(()=>{wLocked=false},ms)};
 addEventListener("wheel",e=>{if(e.ctrlKey||!rbox.hidden)return;
   const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(!dy)return;
-  const ci=curScene(),r=scenes[ci].getBoundingClientRect();
-  const now=performance.now(),mag=Math.abs(dy),gap=e.timeStamp-wPrev;wPrev=e.timeStamp;
+  const now=performance.now(),mag=Math.abs(dy),gap=e.timeStamp-wPrev,notches=gap>40&&wGap>40&&mag>=wMag*.95;wPrev=e.timeStamp;wGap=gap;wMag=mag;   // a mouse wheel sends spaced-out steps, a trackpad a dense stream
+  const ci=now<wAnim?wTo:curScene(),r=scenes[ci].getBoundingClientRect();
   const tall=r.height>innerHeight+40;                                     // only a scene that is really taller than the window scrolls normally
   if(now>wAnim&&tall&&((dy>0&&r.bottom>innerHeight+8)||(dy<0&&r.top<-8)))return;
   e.preventDefault();
-  if(zooming){wLocked=true;wUntil=now+300;wMag=mag;clearTimeout(wTimer);wTimer=setTimeout(()=>{wLocked=false},250);return}   // momentum left over from the zoom must not page again
+  if(Math.abs(e.deltaX)>mag)return;                                       // a sideways swipe is not a page turn
+  if(zooming){wUntil=now+300;wPeak=wLow=mag;wHold(250);return}            // momentum left over from the zoom must not page again
   if(wLocked){
-    // momentum arrives as a steady stream; a new gesture starts after a pause (or a clearly harder flick)
-    const fresh=now>wUntil&&(gap>90||(mag>=60&&mag>wMag*2.5));
-    wMag=mag;
-    if(!fresh){clearTimeout(wTimer);wTimer=setTimeout(()=>{wLocked=false},180);return}
+    // momentum only fades, so a new swipe shows as a clear rise after a fall, a change of direction, or a pause
+    if(now<wUntil&&mag>wPeak)wPeak=wLow=mag;
+    const rise=wLow<wPeak*.5&&mag>wLow*2&&mag>wLow+12,turn=mag>=8&&Math.sign(dy)!==wDir;
+    wLow=Math.min(wLow,mag);
+    if(now<wUntil||!(gap>90||rise||turn||(notches&&now>wAnim)))return void wHold(Math.max(180,wUntil-now));
     wLocked=false;wAcc=0}
   wAcc=wAcc*Math.exp(-(now-wLast)/900)+dy;wLast=now;                      // leaky count: slow, light scrolling still adds up
-  if(Math.abs(wAcc)>=8){pageTo(ci+Math.sign(wAcc));wAnim=now+750;wAcc=0;wLocked=true;wMag=mag;wUntil=now+450;wTimer=setTimeout(()=>{wLocked=false},700)}},{passive:false});
+  if(Math.abs(wAcc)>=8){wDir=Math.sign(wAcc);wTo=Math.max(0,Math.min(scenes.length-1,ci+wDir));pageTo(wTo);wAnim=now+750;wAcc=0;wPeak=wLow=mag;wUntil=now+450;wHold(700)}},{passive:false});
 addEventListener("keydown",e=>{if(!rbox.hidden||e.target.closest?.("input,textarea,button,a,summary,.wheel,details,.deck"))return;
   const k=e.key,ci=curScene();
   if(k==="ArrowDown"||k==="PageDown"||k===" "){e.preventDefault();pageTo(ci+1)}
