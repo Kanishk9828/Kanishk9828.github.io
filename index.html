@@ -243,7 +243,8 @@ section.s{position:relative}
 @media(min-width:1000px){section.s{max-width:1360px;padding-right:220px}}
 /* hero: the laptop shows the About scene in miniature; scrolling zooms into it */
 .intro b{font-size:clamp(28px,3vw,44px);line-height:1.05}
-.intro{max-width:min(270px,20vw)}
+.intro{max-width:min(270px,20vw);z-index:2}
+.cvl{display:block;width:max-content;padding:12px 0;color:var(--accent);font-weight:500;text-underline-offset:4px}
 .homefig{transform-origin:49.9% 66.7%}
 .homefig canvas{position:absolute;left:14.84%;top:0;height:100%;aspect-ratio:720/1280;pointer-events:none}
 .lscr{position:absolute;left:30%;top:56.7%;width:40%;height:20.4%;overflow:hidden;background:#FBF3F1}
@@ -253,7 +254,7 @@ section.s{position:relative}
 .fill>*{opacity:.16;transition:opacity .45s}.fill>.lit{opacity:1}
 .fill em{font:italic 400 1.08em/1 var(--serif);color:#5B3FA0}
 .fill .pill{background:#E7DEF5;color:#5B3FA0;border-radius:99px;padding:0 .4em}
-.fill .face{display:inline-block;height:1.15em;vertical-align:-.24em;background:url(home.png) -1em -.224em/2.99em auto no-repeat;width:.97em}
+.fill .face{display:inline-block;height:1.15em;vertical-align:-.24em;background:url(face.webp) center/100% 100% no-repeat;width:.97em}
 section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 .about .fill{width:80vw}
 @media(min-width:761px){.about .fill{width:calc(100vw - 440px)}.fill{font-size:min(3.6vw,6.2vh,(100vw - 440px)*.049)}}
@@ -318,13 +319,13 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 <section class="hero" id="home">
   <div class="disc" aria-hidden="true"></div>
   <div class="hi" id="hi" aria-hidden="true">hi!</div>
-  <div class="intro"><b role="heading" aria-level="1">I build platforms that <i>remove manual work.</i></b>DevOps &amp; AI engineer, Bangalore</div>
+  <div class="intro"><b role="heading" aria-level="1">I build platforms that <i>remove manual work.</i></b>DevOps &amp; AI engineer, Bangalore<a class="cvl" href="Kanishk-Khandelwal-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div>
   <div class="char homefig" id="homefig" role="img" aria-label="Kanishk holding a laptop; the screen shows his introduction">
     <canvas id="head" width="720" height="1280"></canvas>
     <div class="lscr" id="lscr" aria-hidden="true"></div>
   </div>
   <aside class="pod" aria-label="Section navigation">
-    <img class="podimg" src="ipod.png" alt="" width="420" height="703">
+    <img class="podimg" src="ipod.webp" alt="" width="420" height="703">
     <div class="scr" aria-live="polite"><small id="pn">1 / 6</small><strong id="pt">Home</strong></div>
     <div class="wheel" id="wheel" role="group" aria-label="Click wheel: drag around to move between sections"><div class="knob" id="knob"></div><i class="t">MENU</i><i class="b">MAIL</i><i class="l">◀◀</i><i class="r">▶▶</i><button id="mid" aria-label="Open what is on screen"></button></div>
   </aside>
@@ -332,7 +333,7 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 </section>
 
 <section class="s about" id="about">
-  <p class="fill" id="fill"><span>hi,</span> <span>I'm</span> <span class="face" role="presentation"></span> <span>Kanishk,</span> <span>a</span> <span class="pill">DevOps</span> <span>&amp;</span> <span class="pill">AI</span> <span>engineer</span> <span>in</span> <span>Bangalore.</span> <span>I</span> <span>build</span> <span>self-serve</span> <span>platforms</span> <span>that</span> <em>remove</em> <em>manual</em> <em>work.</em> <span>At</span> <em>HomeRun</em> <span>I</span> <span>work</span> <span>on</span> <span>North</span> <span>Star,</span> <span>the</span> <span>portal</span> <span>20+</span> <span>engineers</span> <span>use</span> <span>for</span> <span>access,</span> <span>databases</span> <span>and</span> <span>deploys.</span> <span>Before</span> <span>that,</span> <span>at</span> <em>Aspora,</em> <span>I</span> <span>took</span> <span>database</span> <span>provisioning</span> <span>from</span> <span>an</span> <span>hour</span> <span>of</span> <span>Terraform</span> <span>to</span> <em>one</em> <em>click.</em> <span>On</span> <span>the</span> <span>side,</span> <span>I</span> <span>build</span> <span>things</span> <span>with</span> <span>LLMs.</span></p>
+  <p class="fill" id="fill"><span>hi,</span> <span>I'm</span> <span class="face" role="presentation"></span> <span>Kanishk,</span> <span>a</span> <span class="pill">DevOps</span> <span>&amp;</span> <span class="pill">AI</span> <span>engineer</span> <span>in</span> <span>Bangalore.</span> <span>I</span> <span>build</span> <span>self-serve</span> <span>platforms</span> <span>that</span> <em>remove</em> <em>manual</em> <em>work.</em> <span>At</span> <em>HomeRun</em> <span>I</span> <span>work</span> <span>on</span> <span>North</span> <span>Star,</span> <span>the</span> <span>portal</span> <span>20+</span> <span>engineers</span> <span>use</span> <span>for</span> <span>access,</span> <span>databases</span> <span>and</span> <span>deploys.</span> <span>Before</span> <span>that,</span> <span>at</span> <em>Aspora,</em> <span>I</span> <span>took</span> <span>database</span> <span>access</span> <span>from</span> <span>an</span> <span>hour</span> <span>of</span> <span>Terraform</span> <span>to</span> <em>one</em> <em>click.</em> <span>On</span> <span>the</span> <span>side,</span> <span>I</span> <span>build</span> <span>things</span> <span>with</span> <span>LLMs.</span></p>
 </section>
 
 <section class="s" id="work">
@@ -351,7 +352,7 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
     <div class="beam" id="beam" aria-hidden="true"></div>
     <div class="pj-l">
       <div><div class="k">Things I built</div><h2>Step into my <i>pond</i>.</h2></div>
-      <div class="proj"><a class="pbody" id="pnext" href="pond.html" aria-label="Step into my pond"><img src="projector.png" alt="" width="640" height="452"><span class="glow"></span><em>click to step inside</em></a></div>
+      <div class="proj"><a class="pbody" id="pnext" href="pond.html" aria-label="Step into my pond"><img src="projector.webp" alt="" width="640" height="452"><span class="glow"></span><em>click to step inside</em></a></div>
     </div>
     <div class="screen" id="screen"><div class="pond" id="pond"><iframe id="pondview" title="Preview of the koi pond" tabindex="-1" aria-hidden="true"></iframe><a href="pond.html" aria-label="Step into my pond"><span>step inside →</span></a></div>
     </div>
@@ -387,8 +388,8 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
   <div class="k">Tools I reach for</div>
   <div class="stack"><span>GCP</span><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Python</span><span>Databricks</span></div>
   <a class="big" href="mailto:kanishkkhandelwal93@gmail.com?subject=Platform%2FDevOps%20role">Say hello →</a>
-  <p><a href="https://github.com/Kanishk9828" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <video class="bye" id="bye" muted playsinline preload="auto" aria-hidden="true"><source src="stop.webm" type="video/webm"></video>
+  <p><a href="Kanishk-Khandelwal-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://github.com/Kanishk9828" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/" target="_blank" rel="noopener">LinkedIn</a></p>
+  <video class="bye" id="bye" muted playsinline preload="none" aria-hidden="true"><source src="stop.webm" type="video/webm"></video>
 </footer>
 
 <script>
@@ -418,13 +419,14 @@ w.tabIndex=0;w.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="
 // tap the character to wave again
 const hf=$("homefig");
 // his head follows the cursor: 36 pre-rendered frames, 0 = far left, 19 = facing you, 35 = far right
-const FRONT=19,frames=[...Array(36)].map((_,i)=>{const im=new Image;im.src="turn/"+String(i).padStart(2,"0")+".webp";return im}),hx=$("head").getContext("2d");
+const headSrc=i=>"turn/"+String(i).padStart(2,"0")+".webp",FRONT=19,frames=[...Array(36)].map((_,i)=>{const im=new Image;if(i===FRONT)im.src=headSrc(i);return im}),hx=$("head").getContext("2d");
 let look=FRONT,lookTo=FRONT,drawn=-1,lastMove=-1e9;
 let nodded=0;
 // he nods on the beat while the music plays: the head dips and the neck takes up the movement, body and laptop stay still
 const nod=()=>player&&mGain.gain.value>.02?mGain.gain.value*9*(.5+.5*Math.cos((ac.currentTime-songStart)/BEAT*Math.PI*2))**2:0;
 function drawHead(dip=0){const i=Math.round(look),im=frames[i];if((i===drawn&&Math.abs(dip-nodded)<.05)||!im.complete||!im.naturalWidth)return;drawn=i;nodded=dip;hx.clearRect(0,0,720,1280);
   if(!dip)return void hx.drawImage(im,0,0);hx.drawImage(im,0,0,720,462,0,dip,720,462);hx.drawImage(im,0,462,720,46,0,462+dip,720,46-dip);hx.drawImage(im,0,508,720,772,0,508,720,772)}
+addEventListener("load",()=>{const all=matchMedia("(hover:hover)").matches;frames.forEach((im,i)=>{if(i!==FRONT&&(all||Math.abs(i-FRONT)<10))im.src=headSrc(i)})});   // a phone has no cursor to follow: he only looks around by himself
 frames[FRONT].decode().then(()=>drawHead(),()=>{});
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
   addEventListener("pointermove",e=>{lastMove=performance.now();const x=e.clientX/innerWidth*2-1;lookTo=FRONT+x*(x<0?FRONT:35-FRONT)});
@@ -434,7 +436,7 @@ const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 // Path scene: he walks to each role, says hii, waits (longer if you open "know more"), then moves on
 const tl=$("tl"),wk=$("walker"),rc=[...document.querySelectorAll(".rc")],bub=$("bub"),bt=$("bt"),bk=$("bk"),rbox=$("rbox"),scrim=$("scrim"),wctl=$("wctl");
 if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){$("bye").innerHTML="";$("bye").src="stop.mov"}
-const ROLES=[{"hi": "hii! DevWings, where it started.", "d": "Feb – Apr 2025 · DevWings", "t": "Python Developer Intern", "l": ["Full-stack work in Python, FastAPI and Docker.", "Debugged backend services for reliability.", "Added unit tests and debugging tooling across a modular codebase."]}, {"hi": "hii! AU Small Finance Bank, my GenAI internship.", "d": "May – Jul 2025 · AU Small Finance Bank", "t": "Generative AI Intern", "l": ["Python automation for compliance reports on cron and Docker: 100% automated, with error handling and logging.", "Shipped a FastAPI and PostgreSQL system that generates mock APIs and infers schemas with an LLM (AU-GPT).", "Validated against Indian banking standards."]}, {"hi": "hii! Aspora, where I became a DevOps engineer.", "d": "Dec 2025 – Sep 2026 · Aspora, GIFT City", "t": "DevOps Engineer", "l": ["Planned and co-executed a production RDS migration to AWS Graviton: about $3,200 a month saved, no availability loss.", "Built Simba, a database-operations platform: provisioning from 1 hour of Terraform to one click, guardrailed prod queries, PII masking.", "Resolved 500+ infra tickets across Amazon MSK, S3, SQS, Lambda and VPC.", "Ran Databricks ETL with config-driven onboarding; maintained Terraform for Debezium and S3 connectors and GitHub CI/CD."]}, {"hi": "hii! HomeRun, building North Star right now.", "d": "Oct 2026 – now · HomeRun, Bangalore", "t": "DevOps Engineer", "l": ["Core features of North Star, the self-serve developer portal used by 20+ engineers: RBAC, GCP access requests, audited database access, public API exposure, Quick Deploy.", "Replaced 12 broad GCP roles with 8 least-privilege ones and revoked 54 excess grants across 30 users.", "Production observability: 14 Grafana dashboards and 120+ alert rules as code, routed by severity to Slack; P0/P1 on-call.", "Branch-protection rulesets and deploy workflows across 8 backend repos; 80 DevOps tickets resolved."]}],STOPS=[12.5,37.5,62.5,87.5];let wtok=0,boxOpen=false,curStop=-1;
+const ROLES=[{"hi": "hii! DevWings, where it started.", "d": "Feb – Apr 2025 · DevWings", "t": "Python Developer Intern", "l": ["Full-stack work in Python, FastAPI and Docker.", "Debugged backend services for reliability.", "Added unit tests and debugging tooling across a modular codebase."]}, {"hi": "hii! AU Small Finance Bank, my GenAI internship.", "d": "May – Jul 2025 · AU Small Finance Bank", "t": "Generative AI Intern", "l": ["Python automation for compliance reports on cron and Docker: 100% automated, with error handling and logging.", "Shipped a FastAPI and PostgreSQL system that generates mock APIs and infers schemas with an LLM (AU-GPT).", "Validated against Indian banking standards."]}, {"hi": "hii! Aspora, where I became a DevOps engineer.", "d": "Dec 2025 – Sep 2026 · Aspora, GIFT City", "t": "DevOps Engineer", "l": ["Planned and co-executed a production RDS migration to AWS Graviton: about $3,200 a month saved, no availability loss.", "Built Simba, a database-operations platform: database access from 1 hour of Terraform to one click, guardrailed prod queries, PII masking.", "Resolved 500+ infra tickets across Amazon MSK, S3, SQS, Lambda and VPC.", "Ran Databricks ETL with config-driven onboarding; maintained Terraform for Debezium and S3 connectors and GitHub CI/CD."]}, {"hi": "hii! HomeRun, building North Star right now.", "d": "Oct 2026 – now · HomeRun, Bangalore", "t": "DevOps Engineer", "l": ["Core features of North Star, the self-serve developer portal used by 20+ engineers: RBAC, GCP access requests, audited database access, public API exposure, Quick Deploy.", "Replaced 12 broad GCP roles with 8 least-privilege ones and revoked 54 excess grants across 30 users.", "Production observability: 14 Grafana dashboards and 120+ alert rules as code, routed by severity to Slack; P0/P1 on-call.", "Branch-protection rulesets and deploy workflows across 8 backend repos; 80 DevOps tickets resolved."]}],STOPS=[12.5,37.5,62.5,87.5];let wtok=0,boxOpen=false,curStop=-1;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mark=i=>rc.forEach((c,j)=>c.classList.toggle("on",j===i));
 // ---- the walker. One clock drives everything: his feet decide how far he moves, so they never slide.
@@ -444,14 +446,14 @@ const mark=i=>rc.forEach((c,j)=>c.classList.toggle("on",j===i));
 const AX=171,FLOOR=624,UPF=5.35,FACING=56,TURN_END=82,WAVE_END=141,REST=142,LAST=150;
 const SHEET={walk:{src:"walk.webp",cols:12,w:344,h:640,x:0,y:0},turn:{src:"turn.webp",cols:14,w:324.1,h:631,x:-48.3,y:3.4},wave:{src:"wave.webp",cols:14,w:324.1,h:631,x:-48.3,y:3.4}};
 const BOX={l:270,r:270,t:12},wx=wk.getContext("2d");
-for(const k in SHEET){const s=SHEET[k];s.im=new Image;s.im.src=s.src;s.ok=s.im.decode().then(()=>createImageBitmap(s.im)).then(b=>{s.im=b}).catch(()=>{})}   // unpacked up front, so the first step does not stutter
+let sheets;const loadSheets=()=>sheets??=Promise.all(Object.values(SHEET).map(s=>{const im=new Image;im.src=s.src;return im.decode().then(()=>createImageBitmap(im)).then(b=>{s.im=b;paint()}).catch(()=>{})}));   // 4 MB, so not before the visitor leaves Home; unpacked ahead of the first step
 let pos=2,face=1,pose={s:"walk",f:0},ghost=null,charH=252;                                        // pos is % along the path, face 1 = right, -1 = left
 function sizeWalker(){charH=parseFloat(getComputedStyle(wk).getPropertyValue("--h"));const k=charH/640,d=Math.min(2,devicePixelRatio||1),w=(BOX.l+BOX.r)*k,H=(BOX.t+FLOOR+16)*k;wk.width=w*d;wk.height=H*d;wk.style.width=w+"px";wk.style.height=H+"px";wk.style.marginBottom=-16*k+"px";wx.setTransform(k*d,0,0,k*d,BOX.l*k*d,BOX.t*k*d);paint()}
 // Which stored picture shows pose p. The sheets hold extra in-between pictures where he moves fast: every half frame from 14 to 60 of the turn and in all of the wave.
 // "back" is six short steps from the resting pose (REST) to the end of the turn (TURN_END).
 const at=(s,f)=>s==="walk"?["walk",(Math.round(f)%68+68)%68]:s==="back"?["wave",f<.5?118:Math.min(139,134+Math.round(f))]
   :f>TURN_END+.5?["wave",Math.min(134,Math.max(0,Math.round((f-TURN_END-1)*2)))]:["turn",f<14?Math.round(f):f>60?Math.min(128,Math.round(f)+46):14+Math.round((f-14)*2)];
-function put([k,i],a){const s=SHEET[k],iw=s.im.naturalWidth??s.im.width;if(!iw)return;const cw=iw/s.cols,ch=cw*s.h/s.w;wx.globalAlpha=a;wx.drawImage(s.im,i%s.cols*cw,Math.floor(i/s.cols)*ch,cw,ch,s.x-AX,s.y,s.w,s.h)}
+function put([k,i],a){const s=SHEET[k],iw=s.im?.width;if(!iw)return;const cw=iw/s.cols,ch=cw*s.h/s.w;wx.globalAlpha=a;wx.drawImage(s.im,i%s.cols*cw,Math.floor(i/s.cols)*ch,cw,ch,s.x-AX,s.y,s.w,s.h)}
 // One sharp picture at a time: mixing two gave him see-through feet and hands. Only the slow idle sway is mixed, where neighbours are almost the same.
 function cell(p,a){wx.save();wx.globalCompositeOperation="lighter";wx.scale(p.face,1);
   if(p.s==="turn"&&p.f>=REST){const f=Math.min(LAST,p.f),e=Math.floor(f*2)/2,q=(f-e)*2;put(at("turn",e),a*(1-q));if(q)put(at("turn",e+.5),a*q)}else put(at(p.s,p.f),a);
@@ -501,7 +503,7 @@ function closeBox(){if(rbox.hidden)return;rbox.hidden=scrim.hidden=true;boxOpen=
 let boxFrom=bk;
 function openBox(r,from){if(!r)return;boxFrom=from;$("rbd").textContent=r.d;$("rbt").textContent=r.t;$("rbl").innerHTML=r.l.map(x=>"<li>"+esc(x)+"</li>").join("");rbox.hidden=scrim.hidden=false;boxOpen=true;$("rx").focus()}
 const WORK=[{"n": "Production observability", "c": "observability", "p": "<b>120+ alert rules as code</b>, 14 dashboards, and on-call that reaches the right person. HomeRun.", "d": "HomeRun · Grafana, Prometheus, Kafka, Redis", "t": "Production observability and on-call", "l": ["Grafana and Google Managed Prometheus with Kafka, Redis and PostgreSQL exporters.", "14 dashboards and 120+ alert rules as code, routed by severity to Slack.", "P0/P1 on-call and L1–L3 escalation."]},
- {"n": "Simba", "c": "simba", "p": "<b>1 hour to 1 click</b> to get a database. Access and migrations with guardrails, at Aspora.", "href": "case-simba.html?work"},
+ {"n": "Simba", "c": "simba", "p": "<b>1 hour to 1 click</b> to get database access. Queries and migrations with guardrails, at Aspora.", "href": "case-simba.html?work"},
  {"n": "North Star", "c": "north-star", "p": "The self-serve developer portal <b>20+ engineers</b> use at HomeRun.", "href": "case-north-star.html?work"},
  {"n": "Graviton move", "c": "graviton", "p": "<b>$3,200 saved a month</b>. A production RDS migration with no availability loss, at Aspora.", "d": "Aspora · AWS, RDS, Terraform", "t": "RDS to Graviton migration", "l": ["Planned and co-executed a production RDS migration to AWS Graviton.", "Cut about $3,200 a month with no availability loss."]},
  {"n": "More at HomeRun", "c": "homerun", "p": "<b>Seven more tools</b> for access, releases and environments.", "d": "HomeRun", "t": "More at HomeRun", "l": ["Least-privilege GCP access", "Expose an API in minutes", "Database access and migrations, with approval", "Quick release", "Documents", "Release governance", "Pre-prod environments and tickets"]}];
@@ -522,13 +524,13 @@ function resetWalk(){wtok++;closeBox();hush();ghost=null;pose={s:"walk",f:0};fac
 async function legTo(i,tok){resting++;hush();mark(i);return await walkTo(i,tok)&&await greet(i,tok)}
 async function hold(tok){await sleep(300);while(boxOpen||bub.matches(":hover")){await sleep(300);if(tok!==wtok)return false}return tok===wtok}
 function finished(){wctl.textContent="replay ↻"}
-async function runWalk(){resetWalk();const tok=wtok;await Promise.all(Object.values(SHEET).map(s=>s.ok));await sleep(600);if(tok!==wtok)return;
+async function runWalk(){resetWalk();const tok=wtok;await loadSheets();await sleep(600);if(tok!==wtok)return;
   for(let i=0;i<STOPS.length;i++){if(!await legTo(i,tok))return;if(i<STOPS.length-1){if(!await hold(tok))return}}finished()}
 async function skipWalk(){const tok=++wtok;closeBox();hush();blend(200);pose={s:"turn",f:TURN_END};face=1;pos=STOPS[3];finished();greet(3,tok)}
 wctl.addEventListener("click",()=>{if(wctl.textContent.startsWith("replay"))runWalk();else skipWalk()});
 rc.forEach((c,i)=>{c.tabIndex=0;c.setAttribute("role","button");const go=()=>{const tok=++wtok;closeBox();finished();legTo(i,tok)};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 if(matchMedia("(prefers-reduced-motion:reduce)").matches){pose={s:"turn",f:LAST};pos=STOPS[3];bub.style.transition="none";say(3,true);wctl.hidden=true}else resetWalk();
-sizeWalker();addEventListener("resize",sizeWalker);for(const k in SHEET)SHEET[k].ok.then(paint);
+sizeWalker();addEventListener("resize",sizeWalker);
 // motion layer
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const hero=document.querySelector(".hero");
@@ -550,7 +552,7 @@ const hi=$("hi");hf.addEventListener("click",()=>{if(calm)return;hf.animate([{tr
 // iPod: visible knob follows the drag, screen text pops, tiny haptic on each step
 const knob=$("knob");let rot=0;
 w.addEventListener("pointermove",e=>{if(last!==null){rot+=0;knob.style.rotate=(ang(e)+90)+"deg"}});
-const _set=set;set=i=>{_set(i);pondShow();t.classList.remove("tick");void t.offsetWidth;t.classList.add("tick");if(navigator.userActivation?.isActive)navigator.vibrate?.(6)};
+const _set=set;set=i=>{_set(i);if(i)loadSheets();if(i>2)bye.preload="auto";pondShow();t.classList.remove("tick");void t.offsetWidth;t.classList.add("tick");if(navigator.userActivation?.isActive)navigator.vibrate?.(6)};
 // sound: tiny synthesized sfx (Web Audio), off until the visitor turns it on
 let sOn=false,ac=null;
 const A=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());

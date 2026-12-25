@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simba · Kanishk Khandelwal</title>
-<meta name="description" content="Case study: a database-operations platform that took provisioning from an hour of Terraform to one click.">
+<meta name="description" content="Case study: a database-operations platform that took database access from an hour of Terraform to one click.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235B3FA0'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,14 +26,14 @@
     <img class="cover" src="covers/simba.svg" alt="" width="300" height="300">
     <p class="eyebrow">Case study · Internal platform · Aspora</p>
     <h1>Simba</h1>
-    <p class="sub">A <b>database-operations platform</b> I built at Aspora. Getting a database used to take about an hour of Terraform. With Simba it takes <b>one click</b>, and production data stays masked.</p>
+    <p class="sub">A <b>database-operations platform</b> I built at Aspora. Getting access to one used to take about an hour of Terraform. With Simba it takes <b>one click</b>, and production data stays masked.</p>
     <div class="tags"><span class="tag">Terraform</span><span class="tag">AWS RDS / Aurora</span><span class="tag">IAM</span><span class="tag">PostgreSQL</span></div>
     <p class="demo-note">Simba is an internal tool, so there is no public demo or code. This page describes how it works.</p>
   </section>
 
   <section class="wrap">
     <div class="stat-row">
-      <div class="stat"><div class="n">1 hr → 1 click</div><div class="l">to get a database</div></div>
+      <div class="stat"><div class="n">1 hr → 1 click</div><div class="l">to get database access</div></div>
       <div class="stat"><div class="n">Scoped</div><div class="l">a database user for each request</div></div>
       <div class="stat"><div class="n">Masked</div><div class="l">personal data in production queries</div></div>
       <div class="stat"><div class="n">1 workflow</div><div class="l">for access and migrations</div></div>
@@ -43,7 +43,7 @@
   <section class="wrap">
     <div class="prose">
       <h2>The idea</h2>
-      <p>Databases are where a small mistake costs the most, so every request went through a person: write the Terraform, review it, apply it, create the user, share the details.</p>
+      <p>Databases are where a small mistake costs the most, so every request went through a person: write the Terraform for a new user, plan it, apply it.</p>
       <p>Simba puts <b>one guardrailed workflow</b> around all of it. You request access, get a user limited to what you need, run your migrations, and query production without seeing anyone's personal data.</p>
     </div>
   </section>
@@ -52,19 +52,19 @@
     <p class="eyebrow">How a request moves</p>
     <div class="diagram">
       <div class="arch">
-        <div class="tier"><div class="node">Engineer<small>asks for a database</small></div><span class="arrow">→</span><div class="node">Simba<small>checks the guardrails</small></div><span class="arrow">→</span><div class="node">Terraform<small>provisions it</small></div><span class="arrow">→</span><div class="node">RDS / Aurora<small>ready to use</small></div></div>
+        <div class="tier"><div class="node">Engineer<small>asks for access</small></div><span class="arrow">→</span><div class="node">Simba<small>checks the guardrails</small></div><span class="arrow">→</span><div class="node">Database user<small>created in one click</small></div><span class="arrow">→</span><div class="node">RDS / Aurora<small>staging or production</small></div></div>
         <div class="sub-label">once you are in</div>
         <div class="tier sub"><div class="node">Scoped user<small>only what you need</small></div><div class="node">Migrations<small>one path for SQL</small></div><div class="node">Safe queries<small>guardrails on production</small></div><div class="node">PII masking<small>automatic</small></div></div>
       </div>
-      <div class="cap">From one click to a working database. Simplified on purpose.</div>
+      <div class="cap">From one click to working access. Simplified on purpose.</div>
     </div>
   </section>
 
   <section class="wrap">
     <p class="eyebrow">What's inside</p>
     <div class="svc-grid">
-      <div class="svc"><div class="h"><h3>Provisioning</h3></div><p>A new database from <b>one click</b>, with Terraform doing the work behind it.</p></div>
-      <div class="svc"><div class="h"><h3>Access requests</h3></div><p>Ask for a database and get a <b>user scoped</b> to it.</p></div>
+      <div class="svc"><div class="h"><h3>One-click users</h3></div><p>A database user in <b>one click</b>, instead of a Terraform plan and apply.</p></div>
+      <div class="svc"><div class="h"><h3>Access requests</h3></div><p>Ask for staging or production and get a <b>user scoped</b> to what you need.</p></div>
       <div class="svc"><div class="h"><h3>SQL migrations</h3></div><p>One streamlined way to run schema changes.</p></div>
       <div class="svc"><div class="h"><h3>Production queries</h3></div><p>Query production through <b>guardrails</b> instead of a raw connection.</p></div>
       <div class="svc"><div class="h"><h3>PII masking</h3></div><p>Personal data is <b>masked automatically</b> in the results.</p></div>
@@ -75,7 +75,7 @@
   <section class="wrap">
     <p class="eyebrow">What changed</p>
     <div class="highlights">
-      <div class="hl"><h3>From an hour to a click</h3><p>Provisioning no longer waits for someone to write and apply Terraform.</p></div>
+      <div class="hl"><h3>From an hour to a click</h3><p>Access no longer waits for someone to write and apply Terraform.</p></div>
       <div class="hl"><h3>Safer production access</h3><p>Engineers can still debug with real data, without seeing the personal parts of it.</p></div>
     </div>
   </section>
