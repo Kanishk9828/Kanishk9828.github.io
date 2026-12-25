@@ -137,8 +137,6 @@ html{scroll-snap-type:y mandatory}
 .s{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(40px,6vh,80px);padding-bottom:clamp(40px,6vh,80px)}
 .s>*{width:100%}
 .foot{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
-.foot .stack{justify-content:center}
-.foot .k{margin:0}
 .wk{width:100%}
 .wk h2{margin-bottom:clamp(20px,3.5vh,40px)}
 .wk .stats{margin-bottom:clamp(16px,3vh,34px);padding-top:18px}
@@ -211,8 +209,6 @@ h2 i{font-style:italic}
 .role .d{font-size:13px;color:var(--mute)}
 .role h3{font:500 19px/1.3 var(--serif)}
 .role p{font-size:14px;color:var(--mute);max-width:64ch;margin-top:4px}
-.stack{display:flex;flex-wrap:wrap;gap:10px;max-width:760px}
-.stack span{border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:14px}
 .foot{padding:clamp(72px,10vw,120px) var(--pad) 48px;text-align:center}
 .foot a.big{font:italic 400 clamp(26px,5vw,60px)/1.1 var(--serif);text-decoration:none;border-bottom:1px solid var(--ink)}
 .foot p{margin-top:30px;font-size:13px;color:var(--mute)}.foot p a{margin:0 10px}
@@ -223,7 +219,7 @@ h2 i{font-style:italic}
  .disc{top:58%}
  .intro{left:var(--pad);right:var(--pad);top:84px;transform:none;max-width:none}
  .intro b{font-size:34px}
- .foot{padding-bottom:130px}.nav{background:var(--bg);mix-blend-mode:normal;padding-top:14px;padding-bottom:14px}.hero{padding-top:56px}.disc{top:56%}
+ .foot{padding-bottom:24px}.nav{background:var(--bg);mix-blend-mode:normal;padding-top:14px;padding-bottom:14px}.hero{padding-top:56px}.disc{top:56%}
  .row{grid-template-columns:36px 1fr}.role{grid-template-columns:1fr}.pj{grid-template-columns:1fr;gap:24px}.beam{display:none}.screen{padding:28px 22px 70px}.rl{grid-template-columns:1fr}.rc{opacity:1}.tl{height:170px}.wk{grid-template-columns:1fr}.wk-r{position:static;order:-1}.stage{height:330px}.c2{height:300px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -296,9 +292,27 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 .wctl{right:calc(clamp(14px,2.4vw,34px) + 96px)!important;top:clamp(24px,3.2vw,42px)!important}
 @media(max-width:760px){.snd{width:58px;font-size:14px}.snd i{width:36px;height:36px;margin-bottom:5px}.wctl{right:84px!important}}
 @media(prefers-reduced-motion:reduce){.snd i{transition:none}}
-/* contact: he waves, then points up at the link */
-.bye{height:min(44vh,420px);width:auto;margin-bottom:-48px;pointer-events:none}
-.foot{padding:32px var(--pad) 0;overflow:hidden}
+/* contact: "terraform plan" adds him to your team. A faint outline waits; "yes" fills him in from the feet up, then he raises his coffee to you */
+.foot{padding:32px var(--pad);overflow:hidden}
+.dep{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"term say" "term me";grid-template-rows:auto 1fr;gap:18px clamp(28px,4vw,72px);align-items:center;width:100%;max-width:1240px;margin:auto}
+.term{grid-area:term;background:#241E24;color:#EFE6DA;border-radius:14px;box-shadow:0 34px 60px -30px rgba(47,39,41,.65);padding:0 26px 26px;text-align:left;font:500 clamp(14px,1.12vw,17px)/1.7 ui-monospace,Menlo,Consolas,monospace}
+.term .bar{display:flex;gap:8px;margin:0 -26px 18px;padding:14px 18px;background:#2F2830;border-radius:14px 14px 0 0}.term .bar i{width:11px;height:11px;border-radius:50%;background:#E0705F}.term .bar i:nth-child(2){background:#E9B949}.term .bar i:nth-child(3){background:#7DB88A}
+.ps{color:#C3A8FF}.dm{color:#AEA0A9}.st{color:#F3CB6B}.ad{color:#8FD19E}.rm{color:#F09A8B}.term s{color:#AEA0A9}
+.term .l{visibility:hidden}.cmd{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:nowrap;width:0}
+.foot.act .l{animation:ln .01s calc(.35s + var(--i)*.17s) forwards}.foot.act .l:first-child{animation-delay:.1s}.foot.act .l+.l{animation-delay:calc(1s + var(--i)*.17s)}.foot.act .cmd{animation:cmd .6s .3s steps(14) forwards}
+@keyframes ln{to{visibility:visible}}@keyframes cmd{to{width:14ch}}
+.foot.up .l{visibility:visible;animation:none}.foot.up .cmd{width:14ch;animation:none}
+.nw{white-space:nowrap}.tools button{all:unset;cursor:pointer;border-bottom:1px dotted #F3CB6B80}.tools button:hover,.tools button.on{color:#fff;border-color:#fff}.tools button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.note{min-height:3.4em;margin:.5em 0}
+.ask{font:italic 400 clamp(26px,2.5vw,38px)/1.2 var(--serif)}#yes{all:unset;cursor:pointer;margin-left:10px;padding:9px 24px;border-radius:10px;background:#8FD19E;color:#16301d;font:600 17px/1 var(--sans);vertical-align:4px;transition:background-color .2s}#yes:hover{background:#A9E3B6}#yes:active{transform:scale(.96)}#yes:focus-visible{outline:2px solid #fff;outline-offset:3px}#yes[aria-disabled=true]{opacity:.5;cursor:default}
+.log{min-height:1.7em;margin-top:14px;color:#8FD19E}
+.say{grid-area:say}.say p{margin-top:18px;font-size:15px}
+.me{grid-area:me;position:relative;height:min(48vh,425px);aspect-ratio:376/860;justify-self:center;pointer-events:none}.me>*{position:absolute;inset:0;width:100%;height:100%}
+.ghost{filter:brightness(0);opacity:.09}.still{clip-path:inset(100% 0 0 0)}.bye{visibility:hidden}
+.up .still{clip-path:inset(0);transition:clip-path 1.5s cubic-bezier(.5,0,.3,1)}.up .ghost{opacity:0;transition:opacity .3s 1.4s}.wv .still{visibility:hidden}.wv .bye{visibility:visible}
+@media(min-width:1000px){.foot{padding-right:230px}}
+@media(max-width:760px){.dep{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "term" "me";gap:16px}.term{padding:0 16px 16px;font-size:13px;line-height:1.6}.term .bar{margin:0 -16px 12px;padding:11px 14px}.say p{margin-top:12px}.me{height:190px}.ask{font-size:23px}#yes{padding:9px 18px}}
+@media(prefers-reduced-motion:reduce){.term .l{visibility:visible;animation:none}.cmd{width:auto}.up .still,.up .ghost{transition:none}}
 @media(max-width:760px){
  .intro{max-width:none}.intro b{font-size:32px}.wave{display:none}
  .homefig{height:min(70svh,160vw);max-width:none}.hero{grid-template-columns:minmax(0,1fr)}
@@ -384,11 +398,25 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 </main>
 
 <footer class="foot" id="contact">
-  <div class="k">Tools I reach for</div>
-  <div class="stack"><span>GCP</span><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>PostgreSQL</span><span>Python</span><span>Databricks</span></div>
-  <a class="big" href="mailto:kanishkkhandelwal93@gmail.com?subject=Platform%2FDevOps%20role">Say hello →</a>
-  <p><a href="Kanishk-Khandelwal-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://github.com/Kanishk9828" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <video class="bye" id="bye" muted playsinline preload="none" aria-hidden="true"><source src="stop.webm" type="video/webm"></video>
+  <div class="dep">
+    <div class="term"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="l" style="--i:0"><span class="ps">$</span> <span class="cmd">terraform plan</span></div>
+      <div class="l" style="--i:1">&nbsp;</div>
+      <div class="l" style="--i:2"><span class="dm"># engineer.kanishk will be created</span></div>
+      <div class="l" style="--i:3"><b class="ad">+</b> role: <span class="st">DevOps &amp; AI engineer</span></div>
+      <div class="l" style="--i:4"><b class="ad">+</b> based in: <span class="st">Bangalore</span></div>
+      <div class="l" style="--i:5"><b class="ad">+</b> tools: <span class="st tools" id="tools"><span class="nw"><button type="button" data-f="8 least-privilege roles instead of 12 broad ones, HomeRun">GCP</button>,</span> <span class="nw"><button type="button" data-f="production RDS moved to Graviton, about $3,200 a month saved, Aspora">AWS</button>,</span> <span class="nw"><button type="button" data-f="Debezium and S3 connector infrastructure, Aspora">Terraform</button>,</span> Kubernetes, <span class="nw"><button type="button" data-f="120+ alert rules as code, HomeRun">Prometheus</button>,</span> <span class="nw"><button type="button" data-f="14 production dashboards, HomeRun">Grafana</button>,</span> <span class="nw"><button type="button" data-f="Kafka monitoring and tooling, HomeRun">Kafka</button>,</span> <span class="nw"><button type="button" data-f="compliance report automation, AU Small Finance Bank">Docker</button>,</span> <span class="nw"><button type="button" data-f="release rules and deployments across 8 repos, HomeRun">GitHub Actions</button>,</span> <span class="nw"><button type="button" data-f="the mock API platform, AU Small Finance Bank">PostgreSQL</button>,</span> <span class="nw"><button type="button" data-f="compliance reports, automated end to end, AU Small Finance Bank">Python</button>,</span> <button type="button" data-f="ETL pipelines, new tables added by config, Aspora">Databricks</button></span></div>
+      <div class="l" style="--i:6"><b class="rm">-</b> manual work: <s>everywhere</s></div>
+      <div class="l dm note" id="tip" style="--i:7" role="status"># tap a tool to see where I used it</div>
+      <div class="l ask" style="--i:9">Add Kanishk to your team? <button type="button" id="yes">yes</button></div>
+      <div class="log" id="log" role="status"></div>
+    </div>
+    <div class="say">
+      <a class="big" href="mailto:kanishkkhandelwal93@gmail.com?subject=Platform%2FDevOps%20role">Say hello →</a>
+      <p><a href="Kanishk-Khandelwal-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://github.com/Kanishk9828" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kanishk-khandelwal-28039b226/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div class="me" aria-hidden="true"><img class="ghost" src="stand.webp" alt="" width="376" height="860" loading="lazy"><img class="still" src="stand.webp" alt="" width="376" height="860" loading="lazy"><video class="bye" id="bye" muted playsinline preload="none"><source src="cheers.webm" type="video/webm"></video></div>
+  </div>
 </footer>
 
 <script>
@@ -435,7 +463,7 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 // Path scene: he walks to each role, says hii, waits (longer if you open "know more"), then moves on
 const tl=$("tl"),wk=$("walker"),rc=[...document.querySelectorAll(".rc")],bub=$("bub"),bt=$("bt"),bk=$("bk"),rbox=$("rbox"),scrim=$("scrim"),wctl=$("wctl");
-if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){$("bye").innerHTML="";$("bye").src="stop.mov"}
+if(/^((?!chrome|android).)*safari/i.test(navigator.userAgent)){$("bye").innerHTML="";$("bye").src="cheers.mov"}
 const ROLES=[{"hi": "hii! DevWings, where it started.", "d": "Feb – Apr 2025 · DevWings", "t": "Python Developer Intern", "l": ["Full-stack work in Python, FastAPI and Docker.", "Debugged backend services for reliability.", "Added unit tests and debugging tooling across a modular codebase."]}, {"hi": "hii! AU Small Finance Bank, my GenAI internship.", "d": "May – Jul 2025 · AU Small Finance Bank", "t": "Generative AI Intern", "l": ["Python automation for compliance reports on cron and Docker: 100% automated, with error handling and logging.", "Shipped a FastAPI and PostgreSQL system that generates mock APIs and infers schemas with an LLM (AU-GPT).", "Validated against Indian banking standards."]}, {"hi": "hii! Aspora, where I became a DevOps engineer.", "d": "Dec 2025 – Sep 2026 · Aspora, GIFT City", "t": "DevOps Engineer", "l": ["Planned and co-executed a production RDS migration to AWS Graviton: about $3,200 a month saved, no availability loss.", "Built Simba, a database-operations platform: database access from 1 hour of Terraform to one click, guardrailed prod queries, PII masking.", "Resolved 500+ infra tickets across Amazon MSK, S3, SQS, Lambda and VPC.", "Ran Databricks ETL with config-driven onboarding; maintained Terraform for Debezium and S3 connectors and GitHub CI/CD."]}, {"hi": "hii! HomeRun, building North Star right now.", "d": "Oct 2026 – now · HomeRun, Bangalore", "t": "DevOps Engineer", "l": ["Core features of North Star, the self-serve developer portal used by 20+ engineers: RBAC, GCP access requests, audited database access, public API exposure, Quick Deploy.", "Replaced 12 broad GCP roles with 8 least-privilege ones and revoked 54 excess grants across 30 users.", "Production observability: 14 Grafana dashboards and 120+ alert rules as code, routed by severity to Slack; P0/P1 on-call.", "Branch-protection rulesets and deploy workflows across 8 backend repos; 80 DevOps tickets resolved."]}],STOPS=[12.5,37.5,62.5,87.5];let wtok=0,boxOpen=false,curStop=-1;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mark=i=>rc.forEach((c,j)=>c.classList.toggle("on",j===i));
@@ -535,11 +563,11 @@ sizeWalker();addEventListener("resize",sizeWalker);
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const hero=document.querySelector(".hero");
 if(!calm){
-  const rvs=[...document.querySelectorAll(".s .k,.s h2,.s .stats,.s .lead,.s .now,.s .proj,.s .tl,.s .rl,.foot .k,.foot .stack,.foot a.big,.foot p")];
+  const rvs=[...document.querySelectorAll(".s .k,.s h2,.s .stats,.s .lead,.s .now,.s .proj,.s .tl,.s .rl,.foot .term,.foot a.big,.foot p")];
   rvs.forEach(e=>{const sib=[...e.parentNode.children].indexOf(e);e.style.setProperty("--d",Math.min(sib,5)*.09+"s");e.classList.add("rv")});
   // each scene waits, then plays once when it fills the screen; it resets when you leave
   const so=new IntersectionObserver(es=>es.forEach(x=>{const sc=x.target;
-    if(x.intersectionRatio>=.25){if(!sc.classList.contains("act")){sc.classList.add("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));sc.querySelectorAll("b[data-to]").forEach(countUp);if(sc.id==="roles")runWalk();if(sc.id==="about")fillWords();if(sc.id==="projects")aimBeam();if(sc.id==="contact"){bye.currentTime=0;bye.play().catch(()=>{})}}}
+    if(x.intersectionRatio>=.25){if(!sc.classList.contains("act")){sc.classList.add("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));sc.querySelectorAll("b[data-to]").forEach(countUp);if(sc.id==="roles")runWalk();if(sc.id==="about")fillWords();if(sc.id==="projects")aimBeam();}}
     else if(x.intersectionRatio===0&&sc.classList.contains("act")){sc.classList.remove("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.remove("in"));if(sc.id==="roles")resetWalk();}}),{threshold:[0,.25]});
   document.querySelectorAll(".s,.foot").forEach(e=>so.observe(e));
   addEventListener("scroll",()=>hero.style.setProperty("--sy",Math.min(scrollY,innerHeight)),{passive:true});
@@ -610,6 +638,15 @@ function pondShow(){clearTimeout(pondWait);const on=S[cur][1]==="projects";
   if(on){const w=pondEl.clientWidth,h=pondEl.clientHeight,k=w<500?1:w/1200;view.style.width=w/k+"px";view.style.height=h/k+"px";view.style.transform=`scale(${k})`;if(!pondOn)pondWait=setTimeout(()=>{pondOn=true;view.contentWindow.location.replace("pond.html?preview")},1000)}   // starting WebGL stalls the page, so wait until the scroll has settled
   else if(pondOn){pondOn=false;view.classList.remove("on");view.contentWindow.location.replace("about:blank")}}   // replace, not src: otherwise every visit adds a step to the Back button
 addEventListener("resize",()=>setTimeout(pondShow,90));
+// Contact scene: "yes" deploys him; the terminal lines themselves are plain CSS
+const foot=$("contact"),yes=$("yes"),log=$("log");let busy=false;
+async function deploy(){if(busy)return;busy=true;yes.setAttribute("aria-disabled","true");sfx.chunk();
+  if(foot.classList.contains("up")){foot.classList.remove("up","wv");bye.pause();foot.classList.add("act");await sleep(250)}
+  log.textContent="engineer.kanishk: creating...";foot.classList.add("up");await sleep(calm?0:1550);
+  log.textContent="Apply complete! 1 engineer added.";sfx.pop();yes.textContent="again";yes.removeAttribute("aria-disabled");busy=false;
+  if(!calm){bye.currentTime=0;bye.play().then(()=>foot.classList.add("wv")).catch(()=>{})}}                      // the still picture stays if the video cannot play
+yes.addEventListener("click",deploy);
+$("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("tools").querySelector(".on")?.classList.remove("on");b.classList.add("on");$("tip").textContent="# "+b.textContent+": "+b.dataset.f});
 // About scene: words light up one by one; the laptop on Home shows the same paragraph in miniature
 const bye=$("bye"),fillP=$("fill"),mini=fillP.cloneNode(true);mini.removeAttribute("id");$("lscr").appendChild(mini);
 const words=[...fillP.children].map((x,i)=>[x,mini.children[i]]),light=n=>words.forEach((p,i)=>p.forEach(x=>x.classList.toggle("lit",i<n)));
