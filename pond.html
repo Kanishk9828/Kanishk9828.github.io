@@ -95,7 +95,7 @@ const [KOI,LEAF]=await Promise.all([ART.koi,ART.pads].map(l=>Promise.all(l.map(l
 await Promise.race([Promise.all(['400 90px "Instrument Serif"','italic 400 90px "Instrument Serif"','400 20px "Hanken Grotesk"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
 
 let W,H,D,small,scene,fbo,wave=tex(null,false),title,gw,gh,h0,h1;
-function size(){W=innerWidth;H=innerHeight;small=W<760;D=Math.min(preview?1:1.75,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
+function size(){W=innerWidth;H=innerHeight;small=W<760;D=Math.min(preview?1:small?1.25:1.75,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
   if(scene)gl.deleteTexture(scene);scene=tex(null,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cv.width,cv.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);fbo=fbo||gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,scene,0);
   const c=Math.max(4,Math.sqrt(W*H/42000));gw=Math.round(W/c);gh=Math.round(H/c);h0=new Float32Array(gw*gh);h1=new Float32Array(gw*gh);
   const k=document.createElement("canvas"),x=k.getContext("2d"),fs=small?W*.165:Math.min(W*.125,H*.24);k.width=W*D;k.height=fs*1.9*D;x.scale(D,D);x.textBaseline="alphabetic";x.shadowColor="#0008";x.shadowBlur=14;

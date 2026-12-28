@@ -322,6 +322,18 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
  .proj .pbody{width:150px}.pj-l{gap:14px}
 }
 @media(prefers-reduced-motion:reduce){body,.fill>*{transition:none}.cv,.cv img{transition:none}.beam{animation:none}@view-transition{navigation:none}}
+
+/* phones and tablets: the page scrolls inside <body>, so the address bar stays put and every scene keeps its size */
+@media(hover:none){html{height:100%;overflow:hidden}body{height:100svh;overflow:hidden auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior-y:none}.pod .podimg,.proj .pbody img{filter:none}}
+@media(hover:none) and (max-height:500px){body{scroll-snap-type:y proximity}}
+@media(max-width:760px){
+ .pod{width:74px;top:calc(100svh - 70px);transition:top .4s cubic-bezier(.3,1.3,.5,1),clip-path .4s,width .3s}
+ .pod.open{width:138px;top:calc(100svh - 252px)}
+ .pod:not(.open) .scr small{display:none}.pod:not(.open) .scr strong{font-size:13px;margin:0}.pod.open .wheel i{font-size:8px}
+ .rl{gap:11px}.rc{padding-top:10px}.rc .d{margin-bottom:3px}
+ .tl{height:286px}.bub{bottom:192px;max-width:64vw;padding:8px 14px 10px;transform:translateX(calc(-1*var(--p,12.5%))) scale(.6);transform-origin:var(--p,12.5%) 100%}.bub.show{transform:translateX(calc(-1*var(--p,12.5%))) scale(1)}.bub::after{left:var(--p,12.5%)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.pod{transition:none}}
 </style>
 </head>
 <body>
@@ -420,6 +432,8 @@ section.s.about{max-width:none;padding:0;align-items:center;background:#FBF3F1}
 </footer>
 
 <script>
+const touch=matchMedia("(hover:none)").matches;
+if(touch){let rw=innerWidth;addEventListener("resize",e=>{if(innerWidth===rw)e.stopImmediatePropagation();rw=innerWidth})}   // only the address bar or keyboard moved: nothing to lay out again
 // every scene shrinks to fit the window, so one scroll gesture = one whole scene
 document.querySelectorAll(".s:not(.about),.foot").forEach(sc=>{const f=document.createElement("div");f.className="fit";[...sc.children].forEach(c=>{if(!c.classList.contains("wctl"))f.appendChild(c)});sc.appendChild(f)});
 function fit(){const vh=document.querySelector(".hero").offsetHeight;   // not innerHeight: that changes while a phone's address bar slides away
@@ -472,9 +486,10 @@ const mark=i=>rc.forEach((c,j)=>c.classList.toggle("on",j===i));
 // The in-between pictures were made with RIFE (github.com/nihui/rife-ncnn-vulkan).
 // All in "units" of the footage: he is 640 units tall, his feet are centred on x = AX and stand on y = FLOOR.
 const AX=171,FLOOR=624,UPF=5.35,FACING=56,TURN_END=82,WAVE_END=141,REST=142,LAST=150;
-const SHEET={walk:{src:"walk.webp",cols:12,w:344,h:640,x:0,y:0},turn:{src:"turn.webp",cols:14,w:324.1,h:631,x:-48.3,y:3.4},wave:{src:"wave.webp",cols:14,w:324.1,h:631,x:-48.3,y:3.4}};
+const size=touch?"-s":"";                                                                          // the full sheets need ~180 MB once unpacked, too much for a phone
+const SHEET={walk:{src:`walk${size}.webp`,cols:12,w:344,h:640,x:0,y:0},turn:{src:`turn${size}.webp`,cols:14,w:324.1,h:631,x:-48.3,y:3.4},wave:{src:`wave${size}.webp`,cols:14,w:324.1,h:631,x:-48.3,y:3.4}};
 const BOX={l:270,r:270,t:12},wx=wk.getContext("2d");
-let sheets;const loadSheets=()=>sheets??=Promise.all(Object.values(SHEET).map(s=>{const im=new Image;im.src=s.src;return im.decode().then(()=>createImageBitmap(im)).then(b=>{s.im=b;paint()}).catch(()=>{})}));   // 4 MB, so not before the visitor leaves Home; unpacked ahead of the first step
+let sheets;const loadSheets=()=>sheets??=Promise.all(Object.values(SHEET).map(s=>{const im=new Image,big=()=>{im.src=s.src;return im.decode().then(()=>createImageBitmap(im))};return (touch?fetch(s.src).then(r=>r.blob()).then(b=>createImageBitmap(b)).catch(big):big()).then(b=>{s.im=b;paint()}).catch(()=>{})}));   // 4 MB, so not before the visitor leaves Home; unpacked ahead of the first step
 let pos=2,face=1,pose={s:"walk",f:0},ghost=null,charH=252;                                        // pos is % along the path, face 1 = right, -1 = left
 function sizeWalker(){charH=parseFloat(getComputedStyle(wk).getPropertyValue("--h"));const k=charH/640,d=Math.min(2,devicePixelRatio||1),w=(BOX.l+BOX.r)*k,H=(BOX.t+FLOOR+16)*k;wk.width=w*d;wk.height=H*d;wk.style.width=w+"px";wk.style.height=H+"px";wk.style.marginBottom=-16*k+"px";wx.setTransform(k*d,0,0,k*d,BOX.l*k*d,BOX.t*k*d);paint()}
 // Which stored picture shows pose p. The sheets hold extra in-between pictures where he moves fast: every half frame from 14 to 60 of the turn and in all of the wave.
@@ -519,7 +534,7 @@ async function walkTo(i,tok){const to=STOPS[i];if(Math.abs(to-pos)<.4)return tru
   if(!await turnSide(tok,Math.sign(to-pos)))return false;
   const from=pose.f,dist=Math.abs(to-pos),natural=dist/upf();let frames=Math.round((from+natural)/68)*68-from;if(frames<10||Math.abs(frames/natural-1)>.22)frames=Math.max(1,Math.round((from+natural)/34))*34-from;if(frames<10)frames+=34;   // whole steps, so he arrives with his feet together
   start=pos;return stride(tok,from,frames,dist/frames,53*Math.min(1.9,Math.max(1,frames/170)))}
-function say(i,instant){curStop=i;mark(i);bub.style.left=STOPS[i]+"%";bt.textContent=ROLES[i].hi;if(instant)bub.classList.add("show")}
+function say(i,instant){curStop=i;mark(i);bub.style.left=STOPS[i]+"%";bub.style.setProperty("--p",STOPS[i]+"%");bt.textContent=ROLES[i].hi;if(instant)bub.classList.add("show")}
 async function greet(i,tok){if(pose.s==="walk"){if(pose.f%68>.5)blend(140);pose={s:"turn",f:0}}else if(!await toFront(tok))return false;
   if(pose.f<FACING&&!await play(tok,FACING,62))return false;
   say(i);bub.classList.add("show");if(!await play(tok,TURN_END,62,0))return false;                    // the bubble opens as he meets your eye, then he waves
@@ -570,7 +585,7 @@ if(!calm){
     if(x.intersectionRatio>=.25){if(!sc.classList.contains("act")){sc.classList.add("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));sc.querySelectorAll("b[data-to]").forEach(countUp);if(sc.id==="roles")runWalk();if(sc.id==="about")fillWords();if(sc.id==="projects")aimBeam();}}
     else if(x.intersectionRatio===0&&sc.classList.contains("act")){sc.classList.remove("act");sc.querySelectorAll(".rv").forEach(e=>e.classList.remove("in"));if(sc.id==="roles")resetWalk();}}),{threshold:[0,.25]});
   document.querySelectorAll(".s,.foot").forEach(e=>so.observe(e));
-  addEventListener("scroll",()=>hero.style.setProperty("--sy",Math.min(scrollY,innerHeight)),{passive:true});
+  if(!touch)addEventListener("scroll",()=>hero.style.setProperty("--sy",Math.min(scrollY,innerHeight)),{passive:true});
 }
 function countUp(b){const to=+b.dataset.to,dec=+(b.dataset.dec||0),pre=b.dataset.pre||"",suf=b.dataset.suf||"",t0=performance.now();
   (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1000)),e=1-Math.pow(1-p,3);b.textContent=pre+(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
@@ -580,7 +595,7 @@ const hi=$("hi");hf.addEventListener("click",()=>{if(calm)return;hf.animate([{tr
 // iPod: visible knob follows the drag, screen text pops, tiny haptic on each step
 const knob=$("knob");let rot=0;
 w.addEventListener("pointermove",e=>{if(last!==null){rot+=0;knob.style.rotate=(ang(e)+90)+"deg"}});
-const _set=set;set=i=>{_set(i);if(i)loadSheets();if(i>2)bye.preload="auto";pondShow();t.classList.remove("tick");void t.offsetWidth;t.classList.add("tick");if(navigator.userActivation?.isActive)navigator.vibrate?.(6)};
+const _set=set;set=i=>{_set(i);if(i>(touch?2:0))loadSheets();if(i>2)bye.preload="auto";pondShow();t.classList.remove("tick");void t.offsetWidth;t.classList.add("tick");if(navigator.userActivation?.isActive)navigator.vibrate?.(6)};
 // sound: tiny synthesized sfx (Web Audio), off until the visitor turns it on
 let sOn=false,ac=null;
 const A=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
@@ -634,7 +649,8 @@ $("pnext").addEventListener("click",()=>sfx.chunk());
 const pondEl=$("pond"),view=$("pondview");
 let pondWait,pondOn=false;
 addEventListener("message",e=>{if(e.source===view.contentWindow&&e.data==="pond"&&pondOn)view.classList.add("on")});   // a picture of the pond shows until the live one has drawn
-function pondShow(){clearTimeout(pondWait);const on=S[cur][1]==="projects";
+function pondShow(){if(touch)return;                                                                // a phone keeps the picture; the live pond opens on tap
+  clearTimeout(pondWait);const on=S[cur][1]==="projects";
   if(on){const w=pondEl.clientWidth,h=pondEl.clientHeight,k=w<500?1:w/1200;view.style.width=w/k+"px";view.style.height=h/k+"px";view.style.transform=`scale(${k})`;if(!pondOn)pondWait=setTimeout(()=>{pondOn=true;view.contentWindow.location.replace("pond.html?preview")},1000)}   // starting WebGL stalls the page, so wait until the scroll has settled
   else if(pondOn){pondOn=false;view.classList.remove("on");view.contentWindow.location.replace("about:blank")}}   // replace, not src: otherwise every visit adds a step to the Back button
 addEventListener("resize",()=>setTimeout(pondShow,90));
@@ -693,6 +709,8 @@ addEventListener("wheel",e=>{if(e.ctrlKey||!rbox.hidden)return;
     wLocked=false;wAcc=0}
   wAcc=wAcc*Math.exp(-(now-wLast)/900)+dy;wLast=now;                      // leaky count: slow, light scrolling still adds up
   if(Math.abs(wAcc)>=8){wDir=Math.sign(wAcc);wTo=Math.max(0,Math.min(scenes.length-1,ci+wDir));pageTo(wTo);wAnim=now+750;wAcc=0;wPeak=wLow=mag;wUntil=now+450;wHold(700)}},{passive:false});
+if(touch){addEventListener("pagehide",()=>{try{sessionStorage.scene=cur}catch{}});                    // browsers do not restore a scroller inside the page on Back
+  if(!location.hash&&performance.getEntriesByType("navigation")[0]?.type==="back_forward")try{scenes[+sessionStorage.scene||0].scrollIntoView({behavior:"instant"})}catch{}}
 addEventListener("keydown",e=>{if(!rbox.hidden||e.target.closest?.("input,textarea,button,a,summary,.wheel,details,.deck"))return;
   const k=e.key,ci=curScene();
   if(k==="ArrowDown"||k==="PageDown"||k===" "){e.preventDefault();pageTo(ci+1)}
